@@ -22,6 +22,141 @@ header{text-align:center;padding:16px 0 20px;border-bottom:1px solid var(--borde
 .natcash-box{background:#0f1c18;border:1px solid #065f46}.phone-num{font-size:1.45rem;font-weight:800;color:var(--green);margin:8px 0}.yt-btn{display:block;background:#dc2626;color:white;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold;margin-top:10px}
 .modal{display:none;position:fixed;inset:0;background:#000d;z-index:100;padding:14px;overflow:auto}.modal-content{max-width:460px;margin:22px auto;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:17px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.close-btn{background:none;border:0;color:white;font-size:1.2rem}.status-badge{padding:3px 7px;border-radius:5px;font-size:.72rem;font-weight:bold}.done{background:#064e3b;color:#6ee7b7}.pending{background:#78350f;color:#fcd34d}.refused{background:#7f1d1d;color:#fca5a5}.adm-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.adm-btn{border:0;padding:7px 9px;border-radius:6px;font-weight:bold;color:white;font-size:.74rem}.price-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0f0d15;padding:9px;border-radius:8px;margin-bottom:7px}.price-row input{width:95px;margin:0;text-align:right}.preview-img{width:100%;max-height:170px;object-fit:cover;border-radius:9px;display:none;margin:8px 0}.err-msg{color:#f87171;display:none;margin:8px 0;font-size:.8rem}
 @media(max-width:370px){.admin-tabs{grid-template-columns:repeat(2,1fr)}}
+
+/* --- NOVA DIAMOND: premium visual polish --- */
+:root{
+  --bg:#090914;
+  --card:#151526;
+  --border:#302d49;
+  --purple:#7c3aed;
+  --gold:#ffc247;
+  --green:#10b981;
+  --red:#ef4444;
+  --text:#f7f7ff;
+  --muted:#aaa9c2;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(124,58,237,.22),transparent 42%),
+    radial-gradient(ellipse at 100% 38%,rgba(14,165,233,.07),transparent 32%),
+    var(--bg);
+  color:var(--text);
+}
+.container{max-width:520px;padding:17px}
+header{border-bottom:1px solid rgba(167,139,250,.22)}
+.brand{
+  background:linear-gradient(90deg,#fff 5%,#c4b5fd 48%,#67e8f9 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:.35px;text-shadow:0 5px 24px rgba(124,58,237,.15)
+}
+.subtitle{color:#aaa8c5}
+.hero{
+  background:linear-gradient(135deg,#32106b 0%,#24164f 48%,#10263d 100%);
+  border:1px solid rgba(167,139,250,.48);
+  box-shadow:0 14px 36px rgba(64,30,130,.22),inset 0 1px rgba(255,255,255,.08);
+  border-radius:20px;padding:23px 17px
+}
+.hero h1{letter-spacing:-.5px}
+.promo-pill{
+  background:linear-gradient(100deg,#6d28d9,#9333ea 55%,#2563eb);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 5px 18px rgba(124,58,237,.25)
+}
+.reward-banner{
+  background:linear-gradient(135deg,#3a2107,#24170d);
+  border:1px solid rgba(255,194,71,.7);
+  box-shadow:0 10px 26px rgba(245,158,11,.08)
+}
+.features{gap:9px}
+.feat-box{
+  background:linear-gradient(155deg,#1b1a30,#121220);
+  border:1px solid #34314d;border-radius:15px;
+  box-shadow:0 7px 18px rgba(0,0,0,.16)
+}
+.tabs,.admin-tabs{gap:8px}
+button{
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease,border-color .16s ease
+}
+button:active{transform:scale(.975)}
+.tab-btn{
+  background:linear-gradient(145deg,#1b1a2d,#141321);
+  border:1px solid #39354f;border-radius:12px;padding:12px 6px
+}
+.tab-btn.active{
+  background:linear-gradient(110deg,#7c3aed,#9333ea 55%,#4f46e5);
+  border-color:#a78bfa;box-shadow:0 6px 18px rgba(124,58,237,.3)
+}
+.card{
+  background:linear-gradient(155deg,#1b1a2c,#13121f);
+  border:1px solid #39354f;border-radius:17px;padding:15px 10px;
+  box-shadow:0 8px 22px rgba(0,0,0,.17);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease
+}
+.card:active{transform:translateY(1px)}
+.card.selected{
+  border:1.5px solid #a78bfa;
+  background:linear-gradient(145deg,#292044,#19172b);
+  box-shadow:0 0 0 2px rgba(139,92,246,.13),0 10px 24px rgba(124,58,237,.15)
+}
+.gem{filter:drop-shadow(0 5px 8px rgba(56,189,248,.2))}
+.prod-price{color:#ffc247;text-shadow:0 2px 12px rgba(255,194,71,.12)}
+.buy-btn,.submit-btn{
+  background:linear-gradient(110deg,#7c3aed 0%,#9333ea 52%,#4f46e5 100%);
+  color:#fff;border:1px solid rgba(255,255,255,.16);
+  padding:13px 12px;border-radius:12px;font-size:.9rem;
+  box-shadow:0 7px 18px rgba(124,58,237,.27),inset 0 1px rgba(255,255,255,.16);
+  letter-spacing:.1px
+}
+.buy-btn:hover,.submit-btn:hover{filter:brightness(1.12);box-shadow:0 9px 23px rgba(124,58,237,.38)}
+.sell-cta{
+  background:linear-gradient(135deg,#064e3b,#073b35);
+  border:1px solid rgba(52,211,153,.65);border-radius:18px;
+  box-shadow:0 9px 24px rgba(16,185,129,.1)
+}
+.sell-btn{
+  background:linear-gradient(110deg,#10b981,#34d399 55%,#06b6d4);
+  color:#062c27;border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;padding:13px;font-size:.9rem;
+  box-shadow:0 7px 17px rgba(16,185,129,.2)
+}
+.box{
+  background:linear-gradient(155deg,#191827,#13121f);
+  border:1px solid #302d46;border-radius:17px;
+  box-shadow:0 8px 22px rgba(0,0,0,.12)
+}
+input,select,textarea{
+  background:#0d0c18;border:1px solid #353149;border-radius:11px;
+  padding:13px;color:#fff;outline:none
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#9b7af5;box-shadow:0 0 0 3px rgba(124,58,237,.16)
+}
+.natcash-box{
+  background:linear-gradient(145deg,#10271f,#0d1b1a);
+  border:1px solid rgba(16,185,129,.48);border-radius:17px
+}
+.phone-num{color:#34d399;text-shadow:0 3px 16px rgba(16,185,129,.16)}
+.yt-btn{
+  background:linear-gradient(100deg,#b91c1c,#ef2929 55%,#dc2626);
+  border:1px solid rgba(255,255,255,.15);border-radius:12px;
+  box-shadow:0 7px 18px rgba(220,38,38,.18)
+}
+.modal-content{
+  background:linear-gradient(155deg,#1b1a2c,#12121f);
+  border:1px solid #45405f;border-radius:18px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4)
+}
+.adm-btn{border-radius:9px}
+.leader-row,.order-item,.price-row,.summary-box{
+  background:#11101d;border:1px solid #302d46;border-radius:11px
+}
+.status-badge{border-radius:7px}
+@media(hover:hover){
+  .card:hover{transform:translateY(-3px);border-color:#7660ad;box-shadow:0 13px 26px rgba(0,0,0,.24)}
+  .feat-box:hover{border-color:#62518f}
+  .tab-btn:hover{border-color:#8b6bd0}
+}
+
 </style>
 </head>
 <body>
