@@ -1,924 +1,103 @@
 <!DOCTYPE html>
 <html lang="ht">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NOVA DIAMOND HAITI - Free Fire Top Up & Kont FF</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#08051d">
-  <link rel="apple-touch-icon" href="icon-512.png">
-  <style>
-    :root {
-      --bg: #0f0d15;
-      --card: #181522;
-      --card-border: #2a2538;
-      --purple: #7c3aed;
-      --purple-hover: #6d28d9;
-      --gold: #f59e0b;
-      --green: #10b981;
-      --red: #ef4444;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
-    .container { max-width: 480px; margin: 0 auto; padding: 16px; }
-
-    header { text-align: center; padding: 16px 0 20px; border-bottom: 1px solid var(--card-border); margin-bottom: 18px; }
-    .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 800; cursor: pointer; }
-    .subtitle { font-size: 0.72rem; color: var(--muted); letter-spacing: 2px; margin-top: 4px; text-transform: uppercase; }
-
-    .hero { background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 55%, #0f172a 100%); border: 1px solid #4c1d95; border-radius: 16px; padding: 20px 16px; text-align: center; margin-bottom: 18px; }
-    .badge-top { font-size: 0.72rem; font-weight: 700; color: #c4b5fd; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
-    .hero h1 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 10px; color: #fff; }
-    .hero p { font-size: 0.88rem; color: #d1d5db; line-height: 1.45; margin-bottom: 14px; }
-    .promo-pill { display: inline-block; background: rgba(124, 58, 237, 0.25); border: 1px solid #8b5cf6; color: #ede9fe; font-size: 0.8rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; }
-
-    .reward-banner { background: linear-gradient(135deg, #451a03 0%, #78350f 100%); border: 1px solid #f59e0b; border-radius: 14px; padding: 14px; margin-bottom: 18px; }
-    .reward-title { font-size: 0.95rem; font-weight: 800; color: #fde68a; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-    .reward-desc { font-size: 0.8rem; color: #fef3c7; line-height: 1.4; margin-bottom: 10px; }
-    .leader-row { background: rgba(15, 13, 21, 0.75); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 10px; padding: 9px 11px; margin-bottom: 6px; font-size: 0.8rem; }
-    .prog-bar { width: 100%; height: 7px; background: #27272a; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #10b981); border-radius: 999px; }
-
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px; }
-    .feat-box { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 6px; text-align: center; font-size: 0.76rem; font-weight: 600; }
-    .feat-icon { font-size: 1.2rem; display: block; margin-bottom: 4px; }
-
-    .sec-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-    .step-num { background: var(--text); color: var(--bg); width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800; }
-
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .tab-btn { background: var(--card); border: 1px solid var(--card-border); color: var(--text); padding: 10px 6px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
-    .tab-btn.active { background: var(--purple); border-color: #a78bfa; color: #fff; }
-
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
-    .card { background: var(--card); border: 2px solid var(--card-border); border-radius: 14px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-    .card.selected { border-color: #a855f7; background: #221b35; }
-    .gem { font-size: 2.2rem; margin-bottom: 8px; display: block; }
-    .acc-img { width: 100%; height: 115px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--card-border); }
-    .prod-name { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
-    .acc-desc { font-size: 0.74rem; color: var(--muted); margin-bottom: 8px; line-height: 1.3; }
-    .prod-price { font-size: 1.25rem; font-weight: 800; color: var(--gold); margin-bottom: 10px; }
-    .prod-price span { font-size: 0.76rem; color: var(--text); font-weight: 600; }
-    .buy-btn { width: 100%; background: var(--purple); color: white; border: none; padding: 9px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
-
-    .sell-cta { background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); border: 1px solid #10b981; border-radius: 14px; padding: 16px; margin-bottom: 22px; text-align: center; }
-    .sell-btn { background: #10b981; color: #052e16; border: none; padding: 12px 16px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; cursor: pointer; width: 100%; margin-top: 10px; }
-
-    .box { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; margin-bottom: 20px; }
-    label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; color: #e5e7eb; }
-    input, select, textarea { width: 100%; background: #0f0d15; border: 1px solid var(--card-border); color: var(--text); padding: 12px; border-radius: 10px; font-size: 0.92rem; margin-bottom: 14px; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--purple); }
-    .hint { font-size: 0.76rem; color: var(--muted); margin-top: -8px; margin-bottom: 14px; }
-    .summary-box { background: #12101a; border: 1px dashed var(--card-border); padding: 12px; border-radius: 10px; font-size: 0.88rem; color: #d1d5db; }
-
-    .natcash-box { background: #0f1c18; border: 1px solid #065f46; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
-    .phone-num { font-size: 1.55rem; font-weight: 800; color: var(--green); letter-spacing: 0.5px; margin: 8px 0 4px; }
-    .submit-btn { width: 100%; background: var(--purple); color: white; border: none; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
-    .submit-btn:hover { background: var(--purple-hover); }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .yt-btn { display: block; width: 100%; background: #dc2626; color: white; text-align: center; text-decoration: none; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; margin-top: 8px; }
-
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; padding: 16px; overflow-y: auto; }
-    .modal-content { max-width: 460px; margin: 24px auto; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; }
-    .order-item { background: #0f0d15; border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 0.84rem; }
-    .status-badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
-    .pending { background: rgba(245, 158, 11, 0.2); color: var(--gold); }
-    .done { background: rgba(16, 185, 129, 0.2); color: var(--green); }
-    .refused { background: rgba(239, 68, 68, 0.2); color: var(--red); }
-    .adm-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .adm-btn { border: none; padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer; color: white; }
-    .err-msg { color: var(--red); font-size: 0.82rem; margin-bottom: 10px; display: none; font-weight: 600; }
-    .admin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
-    .price-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #0f0d15; padding: 10px; border-radius: 8px; margin-bottom: 8px; }
-    .price-row input { width: 95px; margin-bottom: 0; padding: 6px 8px; text-align: right; }
-    .preview-img { width: 100%; max-height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; display: none; border: 1px solid var(--card-border); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA DIAMOND HAITI - Free Fire Top Up & Kont FF</title>
+<meta name="theme-color" content="#08051d">
+<style>
+:root{--bg:#0f0d15;--card:#181522;--border:#2a2538;--purple:#7c3aed;--gold:#f59e0b;--green:#10b981;--red:#ef4444;--text:#f3f4f6;--muted:#9ca3af}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:var(--bg);color:var(--text);padding-bottom:40px}.container{max-width:480px;margin:auto;padding:16px}
+header{text-align:center;padding:16px 0 20px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.brand{font-size:1.35rem;font-weight:800;cursor:pointer}.subtitle{font-size:.72rem;color:var(--muted);letter-spacing:2px;margin-top:5px}
+.hero{background:linear-gradient(135deg,#2e1065,#1e1b4b,#0f172a);border:1px solid #4c1d95;border-radius:16px;padding:20px 16px;text-align:center;margin-bottom:18px}
+.hero h1{font-size:1.5rem;margin:8px 0}.hero p{font-size:.88rem;color:#d1d5db;line-height:1.5;margin-bottom:12px}.promo-pill{display:inline-block;background:#4c1d95;padding:8px 14px;border-radius:20px;font-size:.8rem}
+.reward-banner,.box,.natcash-box,.sell-cta{border-radius:14px;padding:15px;margin-bottom:18px}.reward-banner{background:#451a03;border:1px solid var(--gold)}.reward-title{font-weight:800;color:#fde68a;margin-bottom:6px}.reward-desc{font-size:.8rem;color:#fef3c7;margin-bottom:10px}.leader-row,.order-item{background:#0f0d15;border:1px solid var(--border);border-radius:10px;padding:10px;margin:7px 0;font-size:.82rem}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}.feat-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 5px;text-align:center;font-size:.76rem;font-weight:bold}.feat-icon{display:block;font-size:1.2rem;margin-bottom:4px}
+.sec-title{font-size:1.03rem;font-weight:700;margin:18px 0 12px}.step-num{background:white;color:#111;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.tabs,.admin-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}.admin-tabs{grid-template-columns:repeat(4,1fr)}button{cursor:pointer}.tab-btn{background:var(--card);border:1px solid var(--border);color:white;padding:10px 5px;border-radius:9px;font-weight:bold;font-size:.78rem}.tab-btn.active{background:var(--purple)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:20px}.card{background:var(--card);border:2px solid var(--border);border-radius:13px;padding:12px 9px;text-align:center;cursor:pointer}.card.selected{border-color:#a855f7;background:#221b35}.gem{font-size:2rem;display:block;margin-bottom:7px}.acc-img{width:100%;height:115px;object-fit:cover;border-radius:9px;margin-bottom:7px}.prod-name{font-size:.88rem;font-weight:bold;margin-bottom:5px}.acc-desc{font-size:.72rem;color:var(--muted);margin-bottom:7px}.prod-price{font-size:1.2rem;color:var(--gold);font-weight:800;margin:8px 0}.prod-price span{font-size:.75rem;color:white}.buy-btn,.submit-btn{width:100%;background:var(--purple);color:white;border:0;padding:11px;border-radius:8px;font-weight:bold}.sell-cta{background:#064e3b;border:1px solid var(--green);text-align:center}.sell-btn{background:var(--green);color:#052e16;border:0;padding:11px;border-radius:9px;font-weight:bold;width:100%;margin-top:10px}
+.box{background:var(--card);border:1px solid var(--border)}label{display:block;font-size:.82rem;font-weight:bold;margin:8px 0 5px}input,select,textarea{width:100%;background:#0f0d15;border:1px solid var(--border);color:white;padding:11px;border-radius:9px;margin-bottom:10px}input[type=checkbox]{width:auto}.hint{font-size:.74rem;color:var(--muted);margin:0 0 12px}.summary-box{background:#12101a;border:1px dashed var(--border);padding:11px;border-radius:9px;font-size:.85rem}
+.natcash-box{background:#0f1c18;border:1px solid #065f46}.phone-num{font-size:1.45rem;font-weight:800;color:var(--green);margin:8px 0}.yt-btn{display:block;background:#dc2626;color:white;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold;margin-top:10px}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:100;padding:14px;overflow:auto}.modal-content{max-width:460px;margin:22px auto;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:17px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.close-btn{background:none;border:0;color:white;font-size:1.2rem}.status-badge{padding:3px 7px;border-radius:5px;font-size:.72rem;font-weight:bold}.done{background:#064e3b;color:#6ee7b7}.pending{background:#78350f;color:#fcd34d}.refused{background:#7f1d1d;color:#fca5a5}.adm-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.adm-btn{border:0;padding:7px 9px;border-radius:6px;font-weight:bold;color:white;font-size:.74rem}.price-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0f0d15;padding:9px;border-radius:8px;margin-bottom:7px}.price-row input{width:95px;margin:0;text-align:right}.preview-img{width:100%;max-height:170px;object-fit:cover;border-radius:9px;display:none;margin:8px 0}.err-msg{color:#f87171;display:none;margin:8px 0;font-size:.8rem}
+@media(max-width:370px){.admin-tabs{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
-
 <div class="container">
-  <header>
-    <div class="brand" id="secretAdminTrigger">💎 NOVA DIAMOND HAITI</div>
-    <div class="subtitle">FREE FIRE TOP UP • VANT & ACHTE KONT FF</div>
-  </header>
-
-  <div class="hero">
-    <div class="badge-top">BOUTIK GAMING AYISYEN</div>
-    <h1>Tout sa w bezwen pou jwèt ou 🔥</h1>
-    <p>Achte dyaman, Booyah Pass, oswa achte ak vann kont Free Fire an tout sekirite.</p>
-    <div class="promo-pill">🎁 10% rabè ak kòd promo aktif (NOVA10)</div>
-  </div>
-
-  <!-- BANYÈ REKONPANS 600+ KÒMAND NAN SEMÈN NAN -->
-  <div class="reward-banner">
-    <div class="reward-title">🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !</div>
-    <div class="reward-desc">
-      Chak jwè ki fè <strong>plis ke 600 kòmand</strong> nan semèn nan ap resevwa yon gwo rekonpans espesyal nan men NOVA DIAMOND HAITI !
-    </div>
-    <div id="weeklyLeaderboard">
-      <p style="font-size:0.78rem; color:#fde68a;">Ap chaje klasman semèn nan...</p>
-    </div>
-  </div>
-
-  <div class="features">
-    <div class="feat-box"><span class="feat-icon">💎</span>Top Up</div>
-    <div class="feat-box"><span class="feat-icon">🎮</span>Kont FF</div>
-    <div class="feat-box"><span class="feat-icon">🛡️</span>100% Sekirize</div>
-  </div>
-
-  <div class="sec-title"><span class="step-num">1</span> Chwazi kategori</div>
-  <div class="tabs">
-    <button class="tab-btn active" id="tab-dyaman" onclick="switchTab('dyaman')">💎 Dyaman</button>
-    <button class="tab-btn" id="tab-pass" onclick="switchTab('pass')">🎟️ Pass</button>
-    <button class="tab-btn" id="tab-kont" onclick="switchTab('kont')">🎮 Kont FF</button>
-  </div>
-
-  <div class="grid" id="product-grid">
-    <p style="color:#9ca3af; font-size:0.85rem;">Chajman pwodwi yo...</p>
-  </div>
-
-  <!-- BOUTON POU KLIYAN KI VLE VANN KONT YO -->
-  <div class="sell-cta">
-    <div style="font-weight:800; font-size:0.98rem; color:#a7f3d0;">💸 Ou gen yon kont Free Fire ou vle vann ?</div>
-    <p style="font-size:0.8rem; color:#d1fae5; margin-top:4px;">Voye foto kont lan ak pri w vle vann li a pou nou pibliye l sou sit la !</p>
-    <button class="sell-btn" onclick="openSellModal()">📸 VANN KONT FF OU LA</button>
-  </div>
-
-  <div class="sec-title"><span class="step-num">2</span> Enfòmasyon kliyan</div>
-  <div class="box">
-    <label>Non kont / non jwè (oswa WhatsApp si w ap achte kont)</label>
-    <input type="text" id="playerName" placeholder="Non jwè Free Fire oswa nimewo WhatsApp">
-
-    <label>ID jwè</label>
-    <input type="text" id="playerId" placeholder="Antre ID jwè ou">
-
-    <label>Kòd promo YouTube</label>
-    <input type="text" id="promoCode" placeholder="Antre kòd promo (ex: NOVA10)" oninput="updateSummary()">
-    <div class="hint">Gade videyo sou chanèl YouTube NOVA DIAMOND HAITI pou jwenn kòd promo.</div>
-
-    <div class="summary-box" id="summaryText">Chwazi yon pwodwi oswa yon kont FF pou wè pri a.</div>
-  </div>
-
-  <div class="sec-title"><span class="step-num">3</span> Peman NatCash</div>
-  <div class="natcash-box">
-    <p style="font-size:0.85rem; color:#d1fae5;">Voye montan egzak la sou nimewo NatCash ki anba a, epi antre referans tranzaksyon an.</p>
-    <div class="phone-num">+50956441805</div>
-    <p style="font-size:0.8rem; color:#a7f3d0; margin-bottom:14px;">Non reseptè: NOVA DIAMOND HAITI</p>
-
-    <label>Referans tranzaksyon NatCash</label>
-    <input type="text" id="txRef" placeholder="Nimewo / referans tranzaksyon">
-
-    <button class="submit-btn" id="submitBtn" onclick="submitOrder()">✔️ SOUMÈT KÒMAND</button>
-    <p style="font-size:0.76rem; color:#9ca3af; margin-top:10px; line-height:1.4;">
-      Kòmand lan rete an atant jiskaske administratè a verifye peman an. Livrezon estime: 5 minit apre verifikasyon peman.
-    </p>
-  </div>
-
-  <a href="https://youtube.com" target="_blank" class="yt-btn">▶️ Abòne sou YouTube NOVA DIAMOND HAITI</a>
-
-  <!-- SEKSYON KOMANTÈ KLIYAN -->
-  <div class="sec-title" style="margin-top:24px;"><span>💬</span> Komantè kliyan yo</div>
-  <div class="box">
-    <label>Non ou</label>
-    <input type="text" id="commentName" placeholder="Ex: Davidson M.">
-
-    <label>Nòt ou</label>
-    <select id="commentRating">
-      <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (Ekselan - Livrezon rapid)</option>
-      <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (Trè bon)</option>
-      <option value="⭐⭐⭐">⭐⭐⭐ (Bon)</option>
-    </select>
-
-    <label>Komantè ou</label>
-    <input type="text" id="commentText" placeholder="Ekri avi ou sou sèvis la...">
-
-    <button class="submit-btn" id="commentBtn" onclick="submitComment()">💬 VOYE KOMANTÈ</button>
-    <div id="commentsList" style="margin-top:16px;"></div>
-  </div>
+<header><div class="brand" id="secretAdminTrigger">💎 NOVA DIAMOND HAITI</div><div class="subtitle">FREE FIRE TOP UP • VANT & ACHTE KONT FF</div></header>
+<section class="hero"><div class="subtitle">BOUTIK GAMING AYISYEN</div><h1 id="heroTitle">Tout sa w bezwen pou jwèt ou 🔥</h1><p id="heroDescription">Achte dyaman, Booyah Pass, oswa achte ak vann kont Free Fire an tout sekirite.</p><div class="promo-pill" id="heroPromo">🎁 10% rabè ak kòd promo aktif (NOVA10)</div></section>
+<section class="reward-banner"><div class="reward-title" id="weeklyTitle">🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !</div><div class="reward-desc" id="weeklyDescription">Chak jwè ki fè plis ke 600 kòmand nan semèn nan ap resevwa yon gwo rekonpans espesyal!</div><div id="weeklyLeaderboard">Ap chaje klasman semèn nan...</div></section>
+<div class="features"><div class="feat-box"><span class="feat-icon">💎</span>Top Up</div><div class="feat-box"><span class="feat-icon">🎮</span>Kont FF</div><div class="feat-box"><span class="feat-icon">🛡️</span>100% Sekirize</div></div>
+<div class="sec-title"><span class="step-num">1</span> Chwazi kategori</div>
+<div class="tabs"><button class="tab-btn active" id="tab-dyaman" onclick="switchTab('dyaman')">💎 Dyaman</button><button class="tab-btn" id="tab-pass" onclick="switchTab('pass')">🎟️ Pass</button><button class="tab-btn" id="tab-kont" onclick="switchTab('kont')">🎮 Kont FF</button></div>
+<div class="grid" id="product-grid">Chajman pwodwi yo...</div>
+<div class="sell-cta"><strong>💸 Ou gen yon kont Free Fire ou vle vann ?</strong><p style="font-size:.8rem;margin-top:5px">Voye foto kont lan ak pri w vle vann li a.</p><button class="sell-btn" onclick="openSellModal()">📸 VANN KONT FF OU LA</button></div>
+<div class="sec-title"><span class="step-num">2</span> Enfòmasyon kliyan</div>
+<div class="box"><label>Non kont / non jwè (oswa WhatsApp)</label><input id="playerName" placeholder="Non jwè oswa nimewo WhatsApp"><label>ID jwè</label><input id="playerId" placeholder="Antre ID jwè ou"><label>Kòd promo YouTube</label><input id="promoCode" placeholder="Egzanp: NOVA10" oninput="updateSummary()"><div class="hint">Gade videyo sou chanèl YouTube nou an pou jwenn kòd promo.</div><div class="summary-box" id="summaryText">Chwazi yon pwodwi pou wè pri a.</div></div>
+<div class="sec-title"><span class="step-num">3</span> Peman NatCash</div>
+<div class="natcash-box"><p style="font-size:.83rem">Voye montan egzak la sou nimewo NatCash sa a.</p><div class="phone-num" id="natcashNumber">+50956441805</div><p style="font-size:.78rem;margin-bottom:10px">Non reseptè: NOVA DIAMOND HAITI</p><label>Referans tranzaksyon NatCash</label><input id="txRef" placeholder="Nimewo / referans tranzaksyon"><button class="submit-btn" id="submitBtn" onclick="submitOrder()">✔️ SOUMÈT KÒMAND</button><p style="font-size:.74rem;color:#9ca3af;margin-top:9px">Kòmand lan rete an atant jiskaske administratè a verifye peman an.</p></div>
+<a href="https://youtube.com" target="_blank" class="yt-btn" id="youtubeLink">▶️ Abòne sou YouTube NOVA DIAMOND HAITI</a>
+<div class="sec-title">💬 Komantè kliyan yo</div><div class="box"><label>Non ou</label><input id="commentName" placeholder="Non ou"><label>Nòt ou</label><select id="commentRating"><option>⭐⭐⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐</option></select><label>Komantè ou</label><input id="commentText" placeholder="Ekri avi ou sou sèvis la..."><button class="submit-btn" id="commentBtn" onclick="submitComment()">💬 VOYE KOMANTÈ</button><div id="commentsList" style="margin-top:14px"></div></div>
 </div>
 
-<!-- MODAL POU KLIYAN VANN KONT YO -->
-<div class="modal" id="sellAccountModal">
-  <div class="modal-content">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h3>📸 Vann Kont Free Fire ou</h3>
-      <button onclick="closeSellModal()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">✖</button>
-    </div>
-    <p style="font-size:0.8rem; color:#9ca3af; margin-bottom:12px;">
-      Voye foto kont lan ak pri ou vle vann li a. Administratè a ap verifye l epi mete l an vant sou sit la.
-    </p>
-    <label>Non ou</label>
-    <input type="text" id="sellName" placeholder="Non konplè ou">
-
-    <label>Nimewo WhatsApp ou</label>
-    <input type="text" id="sellWhatsapp" placeholder="+509...">
-
-    <label>Tit kont lan (Nivo, Evo Gun, Elite Pass...)</label>
-    <input type="text" id="sellTitle" placeholder="Ex: Kont Nivo 68 + 4 Evo Max">
-
-    <label>Pri ou vle vann kont lan (nan HTG)</label>
-    <input type="number" id="sellPrice" placeholder="Ex: 3500">
-
-    <label>Foto kont lan (Pwofil / Koleksyon)</label>
-    <input type="file" id="sellPhotoInput" accept="image/*" onchange="previewImage(this, 'sellPreview')">
-    <img id="sellPreview" class="preview-img" alt="Aperçu kont">
-
-    <button class="submit-btn" id="sellSubmitBtn" style="background:#10b981; color:#052e16;" onclick="submitAccountForSale()">🚀 VOYE KONT LAN POU METE SOU SIT LA</button>
-  </div>
-</div>
-
-<!-- MODAL POU GADE FOTO KONT LAN AN GWO -->
-<div class="modal" id="photoZoomModal" onclick="this.style.display='none'">
-  <div class="modal-content" style="text-align:center;">
-    <img id="zoomedImg" style="width:100%; border-radius:10px; margin-bottom:10px;" alt="Kont FF">
-    <div id="zoomedCaption" style="font-size:0.88rem; color:#e5e7eb; margin-bottom:10px;"></div>
-    <button class="submit-btn" onclick="document.getElementById('photoZoomModal').style.display='none'">Fèmen foto a</button>
-  </div>
-</div>
-
-<!-- Admin Login Modal -->
-<div class="modal" id="loginModal">
-  <div class="modal-content">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h3>🔐 Aksè Administratè</h3>
-      <button onclick="closeLoginModal()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">✖</button>
-    </div>
-    <label>Imèl administratè a</label>
-    <input type="email" id="adminEmailInput" placeholder="Antre imèl ou...">
-    <label>Kòd administratè a</label>
-    <input type="password" id="adminPassInput" placeholder="Kòd sekrè...">
-    <div class="err-msg" id="loginError">❌ Imèl oswa kòd administratè a pa bon!</div>
-    <button class="submit-btn" id="loginBtn" onclick="verifyAdmin()">Konekte</button>
-  </div>
-</div>
-
-<!-- Admin Dashboard Modal -->
-<div class="modal" id="adminModal">
-  <div class="modal-content">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h3>📊 Panèl Administrasyon</h3>
-      <div style="display:flex; align-items:center; gap:10px;">
-        <button onclick="logoutAdmin()" style="background:#ef4444; border:none; color:white; padding:6px 12px; border-radius:6px; font-size:0.78rem; font-weight:700; cursor:pointer;">Dekonekte</button>
-        <button onclick="closeAdmin()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">✖</button>
-      </div>
-    </div>
-    <div id="adminRewardAlert"></div>
-    <div class="admin-tabs">
-      <button class="tab-btn active" id="adm-tab-orders" onclick="switchAdminTab('orders')">📦 Kòmand</button>
-      <button class="tab-btn" id="adm-tab-accounts" onclick="switchAdminTab('accounts')">🎮 Kont FF</button>
-      <button class="tab-btn" id="adm-tab-prices" onclick="switchAdminTab('prices')">💰 Pri</button>
-    </div>
-    <div id="adminOrdersView"></div>
-    <div id="adminAccountsView" style="display:none;"></div>
-    <div id="adminPricesView" style="display:none;"></div>
-  </div>
-</div>
+<div class="modal" id="sellAccountModal"><div class="modal-content"><div class="modal-head"><h3>📸 Vann Kont Free Fire ou</h3><button class="close-btn" onclick="closeSellModal()">✖</button></div><p style="font-size:.8rem;color:var(--muted)">Administratè a ap verifye kont lan anvan piblikasyon.</p><label>Non ou</label><input id="sellName" placeholder="Non konplè ou"><label>WhatsApp ou</label><input id="sellWhatsapp" placeholder="+509..."><label>Tit kont lan</label><input id="sellTitle" placeholder="Kont Nivo 68 + 4 Evo Max"><label>Pri (HTG)</label><input id="sellPrice" type="number" min="1"><label>Foto kont lan</label><input type="file" id="sellPhotoInput" accept="image/*" onchange="previewImage(this,'sellPreview')"><img id="sellPreview" class="preview-img" alt="Aperçu kont"><button class="submit-btn" id="sellSubmitBtn" onclick="submitAccountForSale()">🚀 VOYE KONT LAN</button></div></div>
+<div class="modal" id="photoZoomModal" onclick="this.style.display='none'"><div class="modal-content"><img id="zoomedImg" style="width:100%;border-radius:9px" alt="Kont FF"><p id="zoomedCaption" style="margin:8px 0"></p><button class="submit-btn">Fèmen</button></div></div>
+<div class="modal" id="loginModal"><div class="modal-content"><div class="modal-head"><h3>🔐 Aksè Administratè</h3><button class="close-btn" onclick="closeLoginModal()">✖</button></div><label>Imèl administratè a</label><input type="email" id="adminEmailInput"><label>Modpas administratè a</label><input type="password" id="adminPassInput"><div class="err-msg" id="loginError"></div><button class="submit-btn" id="loginBtn" onclick="verifyAdmin()">Konekte</button></div></div>
+<div class="modal" id="adminModal"><div class="modal-content"><div class="modal-head"><h3>📊 Panèl Administrasyon</h3><div><button class="adm-btn" style="background:#dc2626" onclick="logoutAdmin()">Dekonekte</button><button class="close-btn" onclick="closeAdmin()">✖</button></div></div><div id="adminRewardAlert"></div><div class="admin-tabs"><button class="tab-btn active" id="adm-tab-orders" onclick="switchAdminTab('orders')">📦 Kòmand</button><button class="tab-btn" id="adm-tab-accounts" onclick="switchAdminTab('accounts')">🎮 Kont</button><button class="tab-btn" id="adm-tab-prices" onclick="switchAdminTab('prices')">💰 Pri</button><button class="tab-btn" id="adm-tab-settings" onclick="switchAdminTab('settings')">⚙️ Sit</button></div><div id="adminOrdersView"></div><div id="adminAccountsView" style="display:none"></div><div id="adminPricesView" style="display:none"></div><div id="adminSettingsView" style="display:none"></div></div></div>
 
 <script type="module">
-  const fbBase = "https://" + "www." + "gstatic.com" + "/firebasejs/10.8.0/";
-  const { initializeApp } = await import(fbBase + "firebase-app.js");
-  const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, query, orderBy } = await import(fbBase + "firebase-firestore.js");
-  const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import(fbBase + "firebase-auth.js");
-
-    const firebaseConfig = {
-    apiKey: "AIzaSyBTgiia920bZDmsFb61Jm9rUgY0BlkQ_a8",
-        authDomain: "nova-diamond.firebaseapp.com",
-
-    projectId: "nova-diamond",
-    storageBucket: "nova-diamond.firebasestorage.app",
-    messagingSenderId: "468880702660",
-    appId: "1:468880702660:web:f9635c304675da02d81d91"
-  };
-
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const auth = getAuth(app);
-
-  const defaultProducts = [
-    { id: "p1", cat: "dyaman", name: "100 Dyaman", price: 150, icon: "💎" },
-    { id: "p2", cat: "dyaman", name: "310 Dyaman", price: 400, icon: "💎" },
-    { id: "p3", cat: "dyaman", name: "520 Dyaman", price: 650, icon: "💎" },
-    { id: "p4", cat: "dyaman", name: "1,060 Dyaman", price: 1250, icon: "💎" },
-    { id: "p5", cat: "dyaman", name: "2,180 Dyaman", price: 2450, icon: "💎" },
-    { id: "p6", cat: "dyaman", name: "5,600 Dyaman", price: 5900, icon: "💎" },
-    { id: "p7", cat: "pass", name: "Membership Semèn", price: 300, icon: "🎟️" },
-    { id: "p8", cat: "pass", name: "Booyah Pass", price: 550, icon: "👑" },
-    { id: "p9", cat: "pass", name: "Membership Mwa", price: 1350, icon: "🎫" },
-    { id: "p10", cat: "pass", name: "Level Up Pass", price: 750, icon: "⚡" }
-  ];
-
-  let allProducts = [...defaultProducts];
-  let liveAccounts = [];
-  let currentCat = 'dyaman';
-  let selectedProdId = null;
-  let liveOrders = [];
-  let currentAdminUser = null;
-
-  onAuthStateChanged(auth, (user) => {
-    currentAdminUser = user;
-  });
-
-  function compressImageFile(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxW = 650;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL('image/jpeg', 0.72));
-        };
-        img.onerror = reject;
-        img.src = e.target.result;
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
-  window.previewImage = function(input, previewId) {
-    const prev = document.getElementById(previewId);
-    if (input.files && input.files[0]) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        prev.src = e.target.result;
-        prev.style.display = 'block';
-      };
-      reader.readAsDataURL(input.files[0]);
-    }
-  };
-
-  window.zoomPhoto = function(src, title, price) {
-    document.getElementById('zoomedImg').src = src;
-    document.getElementById('zoomedCaption').innerHTML = `<strong>${title}</strong> — <span style="color:#f59e0b;">${Number(price).toLocaleString()} HTG</span>`;
-    document.getElementById('photoZoomModal').style.display = 'block';
-  };
-
-  let tapCount = 0;
-  let tapTimer = null;
-  document.getElementById('secretAdminTrigger').addEventListener('click', () => {
-    tapCount++;
-    clearTimeout(tapTimer);
-    if (tapCount >= 3) {
-      tapCount = 0;
-      openLoginModal();
-    } else {
-      tapTimer = setTimeout(() => { tapCount = 0; }, 800);
-    }
-  });
-
-  window.renderProducts = function() {
-    const grid = document.getElementById('product-grid');
-    if (currentCat === 'kont') {
-      const approved = liveAccounts.filter(a => a.status === 'Pibliye');
-      if (approved.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1; background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:16px; text-align:center; font-size:0.84rem; color:#9ca3af;">
-          Poko gen kont FF an vant kounye a. Ou ka klike sou bouton vèt ki anba a pou w mete kont pa w an vant !
-        </div>`;
-        return;
-      }
-      grid.innerHTML = approved.map(acc => {
-        const accKey = 'acc_' + acc.docId;
-        return `
-        <div class="card ${selectedProdId === accKey ? 'selected' : ''}" onclick="selectProduct('${accKey}')">
-          <div>
-            ${acc.photo ? `<img src="${acc.photo}" class="acc-img" onclick="event.stopPropagation(); zoomPhoto('${acc.photo}', '${acc.title.replace(/'/g, "\\'")}', ${acc.price})" alt="Kont FF">` : `<span class="gem">🎮</span>`}
-            <div class="prod-name">${acc.title}</div>
-            <div class="acc-desc">${acc.desc || 'Kont Free Fire verifye'}</div>
-          </div>
-          <div>
-            <div class="prod-price">${Number(acc.price).toLocaleString()} <span>HTG</span></div>
-            <button class="buy-btn">🛒 Achte Kont</button>
-          </div>
-        </div>`;
-      }).join('');
-      return;
-    }
-
-    const filtered = allProducts.filter(p => p.cat === currentCat);
-    grid.innerHTML = filtered.map(p => `
-      <div class="card ${selectedProdId === p.id ? 'selected' : ''}" onclick="selectProduct('${p.id}')">
-        <span class="gem">${p.icon}</span>
-        <div class="prod-name">${p.name}</div>
-        <div class="prod-price">${Number(p.price).toLocaleString()} <span>HTG</span></div>
-        <button class="buy-btn">🛒 Achte</button>
-      </div>
-    `).join('');
-  };
-
-  window.switchTab = function(cat) {
-    currentCat = cat;
-    document.getElementById('tab-dyaman').classList.toggle('active', cat === 'dyaman');
-    document.getElementById('tab-pass').classList.toggle('active', cat === 'pass');
-    document.getElementById('tab-kont').classList.toggle('active', cat === 'kont');
-    renderProducts();
-  };
-
-  window.selectProduct = function(id) {
-    selectedProdId = id;
-    renderProducts();
-    updateSummary();
-  };
-
-  function getSelectedProduct() {
-    if (!selectedProdId) return null;
-    if (selectedProdId.startsWith('acc_')) {
-      const docId = selectedProdId.replace('acc_', '');
-      const acc = liveAccounts.find(a => a.docId === docId);
-      if (!acc) return null;
-      return { id: selectedProdId, name: 'Kont FF: ' + acc.title, price: acc.price, isAccount: true };
-    }
-    return allProducts.find(p => p.id === selectedProdId) || null;
-  }
-
-  function getFinalPrice() {
-    const prod = getSelectedProduct();
-    if (!prod) return 0;
-    if (prod.isAccount) return Number(prod.price);
-    const code = document.getElementById('promoCode').value.trim().toUpperCase();
-    return code === 'NOVA10' ? Math.round(Number(prod.price) * 0.9) : Number(prod.price);
-  }
-
-  window.updateSummary = function() {
-    const box = document.getElementById('summaryText');
-    const prod = getSelectedProduct();
-    if (!prod) {
-      box.innerHTML = "Chwazi yon pwodwi oswa yon kont FF pou wè pri a.";
-      return;
-    }
-    const finalPrice = getFinalPrice();
-    const hasDiscount = finalPrice < Number(prod.price);
-    box.innerHTML = `
-      <strong>Pwodwi:</strong> ${prod.name}<br>
-      <strong>Total pou peye:</strong> <span style="color:#f59e0b; font-weight:800;">${finalPrice.toLocaleString()} HTG</span>
-      ${hasDiscount ? `<span style="color:#10b981; font-size:0.78rem;"> (10% rabè aplike!)</span>` : ''}
-    `;
-  };
-
-  renderProducts();
-
-  window.openSellModal = function() {
-    document.getElementById('sellAccountModal').style.display = 'block';
-  };
-  window.closeSellModal = function() {
-    document.getElementById('sellAccountModal').style.display = 'none';
-  };
-
-  window.submitAccountForSale = async function() {
-    const sellerName = document.getElementById('sellName').value.trim();
-    const sellerWhatsapp = document.getElementById('sellWhatsapp').value.trim();
-    const title = document.getElementById('sellTitle').value.trim();
-    const price = Number(document.getElementById('sellPrice').value);
-    const photoFile = document.getElementById('sellPhotoInput').files[0];
-
-    if (!sellerName || !sellerWhatsapp || !title || !price) {
-      return alert("Tanpri ranpli non ou, WhatsApp ou, tit kont lan ak pri a!");
-    }
-    if (!photoFile) {
-      return alert("Tanpri chwazi yon foto kont Free Fire ou a!");
-    }
-
-    const btn = document.getElementById('sellSubmitBtn');
-    btn.disabled = true;
-    btn.textContent = "Ap voye foto ak kont lan...";
-
-    try {
-      const compressedPhoto = await compressImageFile(photoFile);
-      await addDoc(collection(db, "accounts"), {
-        sellerName,
-        sellerWhatsapp,
-        title,
-        desc: `Vandè: ${sellerName}`,
-        price,
-        photo: compressedPhoto,
-        status: 'An atant',
-        createdAt: Date.now()
-      });
-      alert("✅ Kont ou an voye bay administratè a! Lè l verifye foto a ak pri a, l ap pibliye l sou sit la.");
-      document.getElementById('sellName').value = '';
-      document.getElementById('sellWhatsapp').value = '';
-      document.getElementById('sellTitle').value = '';
-      document.getElementById('sellPrice').value = '';
-      document.getElementById('sellPhotoInput').value = '';
-      document.getElementById('sellPreview').style.display = 'none';
-      closeSellModal();
-    } catch (e) {
-      alert("❌ Erè pandan n ap voye kont lan: " + e.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "🚀 VOYE KONT LAN POU METE SOU SIT LA";
-    }
-  };
-
-  function updateWeeklyLeaderboard() {
-    const board = document.getElementById('weeklyLeaderboard');
-    const adminAlert = document.getElementById('adminRewardAlert');
-    const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
-    const weeklyOrders = liveOrders.filter(o => (o.createdAt || 0) >= oneWeekAgo && o.status !== 'Refize');
-
-    const counts = {};
-    weeklyOrders.forEach(o => {
-      const pid = (o.playerId || '').trim();
-      if (!pid) return;
-      if (!counts[pid]) counts[pid] = { playerId: pid, playerName: o.playerName || 'Jwè', total: 0 };
-      counts[pid].total += 1;
-      if (o.playerName) counts[pid].playerName = o.playerName;
-    });
-
-    const sorted = Object.values(counts).sort((a, b) => b.total - a.total);
-    const winners = sorted.filter(p => p.total > 600);
-
-    if (adminAlert) {
-      if (winners.length > 0) {
-        adminAlert.innerHTML = `<div style="background:rgba(16,185,129,0.18); border:1px solid #10b981; border-radius:10px; padding:10px; margin-bottom:12px; font-size:0.82rem; color:#d1fae5;">
-          <strong>🏆 GANYAN REKONPANS SEMÈN NAN (600+ Kòmand) :</strong><br>
-          ${winners.map(w => `• ${w.playerName} (ID: <strong>${w.playerId}</strong>) — <strong>${w.total} kòmand</strong>`).join('<br>')}
-        </div>`;
-      } else {
-        adminAlert.innerHTML = '';
-      }
-    }
-
-    if (sorted.length === 0) {
-      board.innerHTML = `<div style="font-size:0.78rem; color:#fde68a; background:rgba(15,13,21,0.6); padding:8px 10px; border-radius:8px;">
-        Poko gen kòmand semèn sa a. Fè premye kòmand ou kounye a pou w kòmanse monte nan 600 !
-      </div>`;
-      return;
-    }
-
-    board.innerHTML = sorted.slice(0, 3).map((p, idx) => {
-      const pct = Math.min(100, Math.round((p.total / 600) * 100));
-      const qualified = p.total > 600;
-      return `<div class="leader-row">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span><strong>#${idx + 1} ${p.playerName}</strong> <span style="color:#9ca3af;">(ID: ${p.playerId})</span></span>
-          <span style="font-weight:800; color:${qualified ? '#10b981' : '#fbbf24'};">${p.total} / 600 ${qualified ? '🏆 REKONPANS!' : ''}</span>
-        </div>
-        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;"></div></div>
-      </div>`;
-    }).join('');
-  }
-
-  const configRef = doc(db, "settings", "catalog");
-  onSnapshot(configRef, async (snap) => {
-    if (snap.exists() && snap.data().items) {
-      allProducts = snap.data().items;
-    } else {
-      try {
-        await setDoc(configRef, { items: defaultProducts });
-      } catch (e) {}
-    }
-    renderProducts();
-    updateSummary();
-    renderAdminPrices();
-  }, (err) => {
-    console.error("Firestore read error:", err);
-    renderProducts();
-  });
-
-  const accountsQuery = query(collection(db, "accounts"), orderBy("createdAt", "desc"));
-  onSnapshot(accountsQuery, (snapshot) => {
-    liveAccounts = snapshot.docs.map(d => ({ docId: d.id, ...d.data() }));
-    renderProducts();
-    renderAdminAccounts();
-  }, (err) => {
-    console.error("Accounts sync error:", err);
-  });
-
-  const ordersQuery = query(collection(db, "orders"), orderBy("createdAt", "desc"));
-  onSnapshot(ordersQuery, (snapshot) => {
-    liveOrders = snapshot.docs.map(d => ({ docId: d.id, ...d.data() }));
-    renderAdminOrders();
-    updateWeeklyLeaderboard();
-  }, (err) => {
-    console.error("Orders sync error:", err);
-  });
-
-  window.submitOrder = async function() {
-    const prod = getSelectedProduct();
-    const name = document.getElementById('playerName').value.trim();
-    const pid = document.getElementById('playerId').value.trim();
-    const ref = document.getElementById('txRef').value.trim();
-
-    if (!prod) return alert("Tanpri chwazi yon pwodwi oswa yon kont dabò!");
-    if (!name || !pid) return alert("Tanpri antre non jwè ou ak ID jwè ou!");
-    if (!ref) return alert("Tanpri antre nimewo referans tranzaksyon NatCash la!");
-
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.textContent = "Ap voye kòmand lan...";
-
-    try {
-      await addDoc(collection(db, "orders"), {
-        product: prod.name,
-        price: getFinalPrice(),
-        playerName: name,
-        playerId: pid,
-        txRef: ref,
-        status: 'An atant',
-        date: new Date().toLocaleString(),
-        createdAt: Date.now()
-      });
-
-      const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
-      const userWeeklyCount = liveOrders.filter(o => (o.playerId || '').trim() === pid && (o.createdAt || 0) >= oneWeekAgo && o.status !== 'Refize').length + 1;
-
-      if (userWeeklyCount > 600) {
-        alert(`🎉 FELISITASYON! Ou fè ${userWeeklyCount} kòmand semèn sa a (plis ke 600)! Ou kalifye pou REKONPANS SEMÈN NAN!`);
-      } else {
-        alert(`✅ Kòmand ou an soumèt avèk siksè! Ou gen ${userWeeklyCount}/600 kòmand semèn sa a. Livrezon nan 5 minit apre verifikasyon peman.`);
-      }
-      document.getElementById('txRef').value = '';
-    } catch (e) {
-      alert("❌ Erè pandan n ap voye kòmand lan: " + e.code);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "✔️ SOUMÈT KÒMAND";
-    }
-  };
-
-  window.openLoginModal = function() {
-    if (currentAdminUser) {
-      renderAdminOrders();
-      renderAdminAccounts();
-      renderAdminPrices();
-      updateWeeklyLeaderboard();
-      document.getElementById('adminModal').style.display = 'block';
-      return;
-    }
-    document.getElementById('adminEmailInput').value = '';
-    document.getElementById('adminPassInput').value = '';
-    document.getElementById('loginError').style.display = 'none';
-    document.getElementById('loginModal').style.display = 'block';
-  };
-
-  window.closeLoginModal = function() {
-    document.getElementById('loginModal').style.display = 'none';
-  };
-
-  window.verifyAdmin = async function() {
-    const email = document.getElementById('adminEmailInput').value.trim();
-    const pass = document.getElementById('adminPassInput').value.trim();
-    const errBox = document.getElementById('loginError');
-    const btn = document.getElementById('loginBtn');
-
-    if (!email || !pass) {
-      errBox.textContent = "❌ Tanpri ranpli imèl la ak kòd la!";
-      errBox.style.display = 'block';
-      return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = "Koneksyon...";
-
-    try {
-      await signInWithEmailAndPassword(auth, email, pass);
-      closeLoginModal();
-      renderAdminOrders();
-      renderAdminAccounts();
-      renderAdminPrices();
-      updateWeeklyLeaderboard();
-      document.getElementById('adminModal').style.display = 'block';
-    } catch (error) {
-      errBox.textContent = "❌ Erè: " + error.code;
-      errBox.style.display = 'block';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Konekte";
-    }
-  };
-
-  window.closeAdmin = function() {
-    document.getElementById('adminModal').style.display = 'none';
-  };
-
-  window.logoutAdmin = async function() {
-    try {
-      await signOut(auth);
-      closeAdmin();
-      alert("🔒 Ou dekonekte ak siksè!");
-    } catch (error) {
-      alert("❌ Erè pandan dekoneksyon an.");
-    }
-  };
-
-  window.switchAdminTab = function(tab) {
-    document.getElementById('adm-tab-orders').classList.toggle('active', tab === 'orders');
-    document.getElementById('adm-tab-accounts').classList.toggle('active', tab === 'accounts');
-    document.getElementById('adm-tab-prices').classList.toggle('active', tab === 'prices');
-    document.getElementById('adminOrdersView').style.display = tab === 'orders' ? 'block' : 'none';
-    document.getElementById('adminAccountsView').style.display = tab === 'accounts' ? 'block' : 'none';
-    document.getElementById('adminPricesView').style.display = tab === 'prices' ? 'block' : 'none';
-  };
-
-  function renderAdminOrders() {
-    const list = document.getElementById('adminOrdersView');
-    if (liveOrders.length === 0) {
-      list.innerHTML = '<p style="color:#9ca3af; font-size:0.88rem;">Poko gen okenn kòmand ki fèt.</p>';
-      return;
-    }
-    list.innerHTML = liveOrders.map(o => {
-      const badgeClass = o.status === 'Livre' ? 'done' : (o.status === 'Refize' ? 'refused' : 'pending');
-      return `
-      <div class="order-item">
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <strong>${o.product} (${o.price} HTG)</strong>
-          <span class="status-badge ${badgeClass}">${o.status}</span>
-        </div>
-        <div>Jwè: <strong>${o.playerName}</strong> | ID: <strong>${o.playerId}</strong></div>
-        <div>Ref NatCash: <strong style="color:#10b981;">${o.txRef}</strong></div>
-        <div style="font-size:0.74rem; color:#9ca3af; margin-top:4px;">${o.date}</div>
-        <div class="adm-actions">
-          ${o.status !== 'Livre' ? `<button class="adm-btn" onclick="markDone('${o.docId}')" style="background:#10b981;">✔️ Livre</button>` : ''}
-          ${o.status !== 'Refize' ? `<button class="adm-btn" onclick="refuseOrder('${o.docId}')" style="background:#f59e0b; color:#111827;">❌ Refize</button>` : ''}
-          <button class="adm-btn" onclick="deleteOrder('${o.docId}')" style="background:#ef4444;">🗑️ Efase</button>
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  function renderAdminAccounts() {
-    const view = document.getElementById('adminAccountsView');
-    const addForm = `
-      <div style="background:#0f0d15; border:1px solid #4c1d95; border-radius:10px; padding:12px; margin-bottom:14px;">
-        <div style="font-weight:700; font-size:0.88rem; color:#c4b5fd; margin-bottom:8px;">➕ Ajoute yon Kont FF ak Foto sou sit la</div>
-        <input type="text" id="admAccTitle" placeholder="Tit kont lan (ex: Kont Nivo 70 + Ak47 Max)" style="margin-bottom:8px; padding:9px;">
-        <input type="text" id="admAccDesc" placeholder="Deskripsyon (ex: Booyah Pass, 15 Emote...)" style="margin-bottom:8px; padding:9px;">
-        <input type="number" id="admAccPrice" placeholder="Pri an HTG (ex: 4500)" style="margin-bottom:8px; padding:9px;">
-        <label style="font-size:0.78rem;">📸 Chwazi foto kont lan :</label>
-        <input type="file" id="admAccPhoto" accept="image/*" onchange="previewImage(this, 'admAccPreview')" style="margin-bottom:8px; padding:8px;">
-        <img id="admAccPreview" class="preview-img" alt="Aperçu">
-        <button class="submit-btn" id="admAddAccBtn" onclick="adminPublishAccount()" style="padding:10px; font-size:0.86rem;">📸 PIBLIYE KONT SA A SOU SIT LA</button>
-      </div>
-    `;
-
-    if (liveAccounts.length === 0) {
-      view.innerHTML = addForm + '<p style="color:#9ca3af; font-size:0.85rem;">Poko gen okenn kont FF sou lis la.</p>';
-      return;
-    }
-
-    const listHtml = liveAccounts.map(acc => {
-      const badgeClass = acc.status === 'Pibliye' ? 'done' : (acc.status === 'Refize' ? 'refused' : 'pending');
-      return `
-      <div class="order-item">
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <strong>${acc.title} (${Number(acc.price).toLocaleString()} HTG)</strong>
-          <span class="status-badge ${badgeClass}">${acc.status}</span>
-        </div>
-        ${acc.photo ? `<img src="${acc.photo}" style="width:100%; max-height:140px; object-fit:cover; border-radius:8px; margin-bottom:6px;">` : ''}
-        <div style="font-size:0.78rem; color:#d1d5db;">${acc.desc || ''}</div>
-        ${acc.sellerWhatsapp ? `<div style="font-size:0.78rem; color:#10b981;">WhatsApp Vandè: <strong>${acc.sellerWhatsapp}</strong></div>` : ''}
-        <div class="adm-actions">
-          ${acc.status !== 'Pibliye' ? `<button class="adm-btn" onclick="approveAccount('${acc.docId}')" style="background:#10b981;">✅ Pibliye sou sit</button>` : ''}
-          ${acc.status !== 'Refize' ? `<button class="adm-btn" onclick="refuseAccount('${acc.docId}')" style="background:#f59e0b; color:#111827;">❌ Refize</button>` : ''}
-          <button class="adm-btn" onclick="deleteAccount('${acc.docId}')" style="background:#ef4444;">🗑️ Efase</button>
-        </div>
-      </div>`;
-    }).join('');
-
-    view.innerHTML = addForm + listHtml;
-  }
-
-  window.adminPublishAccount = async function() {
-    const title = document.getElementById('admAccTitle').value.trim();
-    const desc = document.getElementById('admAccDesc').value.trim();
-    const price = Number(document.getElementById('admAccPrice').value);
-    const photoFile = document.getElementById('admAccPhoto').files[0];
-
-    if (!title || !price) return alert("Tanpri antre tit kont lan ak pri a!");
-    if (!photoFile) return alert("Tanpri chwazi yon foto pou kont lan!");
-
-    const btn = document.getElementById('admAddAccBtn');
-    btn.disabled = true;
-    btn.textContent = "Ap pibliye...";
-
-    try {
-      const compressedPhoto = await compressImageFile(photoFile);
-      await addDoc(collection(db, "accounts"), {
-        title,
-        desc: desc || "Kont Free Fire verifye pa NOVA DIAMOND",
-        price,
-        photo: compressedPhoto,
-        status: 'Pibliye',
-        createdAt: Date.now()
-      });
-      alert("✅ Kont FF la ak foto li pibliye sou sit la!");
-    } catch (e) {
-      alert("❌ Erè: " + e.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "📸 PIBLIYE KONT SA A SOU SIT LA";
-    }
-  };
-
-  window.approveAccount = async function(docId) {
-    await updateDoc(doc(db, "accounts", docId), { status: 'Pibliye' });
-  };
-
-  window.refuseAccount = async function(docId) {
-    await updateDoc(doc(db, "accounts", docId), { status: 'Refize' });
-  };
-
-  window.deleteAccount = async function(docId) {
-    if (!confirm("⚠️ Èske ou vle efase kont sa a nèt?")) return;
-    await deleteDoc(doc(db, "accounts", docId));
-  };
-
-  window.markDone = async function(docId) {
-    await updateDoc(doc(db, "orders", docId), { status: 'Livre' });
-  };
-
-  window.refuseOrder = async function(docId) {
-    if (!confirm("Èske ou vle refize kòmand sa a?")) return;
-    await updateDoc(doc(db, "orders", docId), { status: 'Refize' });
-  };
-
-  window.deleteOrder = async function(docId) {
-    if (!confirm("⚠️ Èske ou sèten ou vle efase kòmand sa a nèt?")) return;
-    try {
-      await deleteDoc(doc(db, "orders", docId));
-    } catch (e) {
-      alert("❌ Erè pandan efasman an: " + e.code);
-    }
-  };
-
-  function renderAdminPrices() {
-    const view = document.getElementById('adminPricesView');
-    view.innerHTML = allProducts.map((p, idx) => `
-      <div class="price-row">
-        <span style="font-size:0.86rem; font-weight:600;">${p.icon} ${p.name}</span>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <input type="number" id="price-inp-${idx}" value="${p.price}">
-          <span style="font-size:0.8rem; color:#9ca3af;">HTG</span>
-        </div>
-      </div>
-    `).join('') + `<button class="submit-btn" onclick="savePrices()">💾 Anrejistre Nouvo Pri yo</button>`;
-  }
-
-  window.savePrices = async function() {
-    const updated = allProducts.map((p, idx) => {
-      const val = Number(document.getElementById(`price-inp-${idx}`).value);
-      return { ...p, price: val > 0 ? val : p.price };
-    });
-    await setDoc(configRef, { items: updated });
-    alert("✅ Tout pri yo mete ajou pou tout kliyan an tan reyèl!");
-  };
-
-  const commentsQuery = query(collection(db, "comments"), orderBy("createdAt", "desc"));
-  onSnapshot(commentsQuery, (snapshot) => {
-    const list = document.getElementById('commentsList');
-    if (snapshot.empty) {
-      list.innerHTML = '<p style="color:#9ca3af; font-size:0.82rem; text-align:center;">Poko gen komantè. Se ou ki pou premye ekri!</p>';
-      return;
-    }
-    list.innerHTML = snapshot.docs.map(doc => {
-      const c = doc.data();
-      return `<div style="background:#0f0d15; border:1px solid #2a2538; border-radius:10px; padding:10px; margin-bottom:8px;">
-        <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:4px;">
-          <strong>${c.name}</strong>
-          <span>${c.rating}</span>
-        </div>
-        <div style="font-size:0.84rem; color:#d1d5db;">${c.text}</div>
-      </div>`;
-    }).join('');
-  }, (err) => {
-    console.error("Comments sync error:", err);
-  });
-
-  window.submitComment = async function() {
-    const name = document.getElementById('commentName').value.trim();
-    const rating = document.getElementById('commentRating').value;
-    const text = document.getElementById('commentText').value.trim();
-    if (!name || !text) return alert("Tanpri antre non ou ak komantè ou!");
-
-    const btn = document.getElementById('commentBtn');
-    btn.disabled = true;
-    btn.textContent = "Ap voye...";
-    try {
-      await addDoc(collection(db, "comments"), {
-        name, rating, text, createdAt: Date.now()
-      });
-      document.getElementById('commentName').value = '';
-      document.getElementById('commentText').value = '';
-      alert("✅ Mèsi! Komantè ou a pibliye.");
-    } catch (e) {
-      alert("❌ Erè pandan n ap voye komantè a: " + e.code);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "💬 VOYE KOMANTÈ";
-    }
-  };
+const base="https://www.gstatic.com/firebasejs/10.8.0/";
+const [{initializeApp},{getFirestore,collection,addDoc,onSnapshot,doc,updateDoc,deleteDoc,setDoc,query,orderBy},{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-firestore.js"),import(base+"firebase-auth.js")]);
+const firebaseConfig={apiKey:"AIzaSyBTgiia920bZDmsFb61Jm9rUgY0BlkQ_a8",authDomain:"nova-diamond.firebaseapp.com",projectId:"nova-diamond",storageBucket:"nova-diamond.firebasestorage.app",messagingSenderId:"468880702660",appId:"1:468880702660:web:f9635c304675da02d81d91"};
+const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
+const defaults=[["p1","dyaman","100 Dyaman",150,"💎"],["p2","dyaman","310 Dyaman",400,"💎"],["p3","dyaman","520 Dyaman",650,"💎"],["p4","dyaman","1,060 Dyaman",1250,"💎"],["p5","dyaman","2,180 Dyaman",2450,"💎"],["p6","dyaman","5,600 Dyaman",5900,"💎"],["p7","pass","Membership Semèn",300,"🎟️"],["p8","pass","Booyah Pass",550,"👑"],["p9","pass","Membership Mwa",1350,"🎫"],["p10","pass","Level Up Pass",750,"⚡"]].map(([id,cat,name,price,icon])=>({id,cat,name,price,icon}));
+let allProducts=[...defaults],liveAccounts=[],liveOrders=[],currentCat="dyaman",selectedProdId=null,currentAdminUser=null;
+let site={natcash:"+50956441805",youtube:"https://youtube.com",promoCode:"NOVA10",promoPercent:10,promoActive:true,siteTitle:"Tout sa w bezwen pou jwèt ou 🔥",siteDescription:"Achte dyaman, Booyah Pass, oswa achte ak vann kont Free Fire an tout sekirite.",promoMessage:"🎁 Rabè ak kòd promo aktif",weeklyTitle:"🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !",weeklyDescription:"Chak jwè ki fè plis ke 600 kòmand nan semèn nan ap resevwa yon gwo rekonpans espesyal!",whatsapp:"+509"};
+const catalogRef=doc(db,"settings","catalog"),siteRef=doc(db,"settings","site");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function imageData(file,max=650){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const scale=Math.min(1,max/im.width),c=document.createElement("canvas");c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.7))};im.onerror=reject;im.src=r.result};r.onerror=reject;r.readAsDataURL(file)})}
+window.previewImage=(input,id)=>{if(input.files?.[0]){$(id).src=URL.createObjectURL(input.files[0]);$(id).style.display="block"}};
+window.zoomPhoto=(src,title,price)=>{$("zoomedImg").src=src;$("zoomedCaption").textContent=`${title} — ${Number(price).toLocaleString()} HTG`;$("photoZoomModal").style.display="block"};
+onAuthStateChanged(auth,u=>currentAdminUser=u);
+let taps=0,timer; $("secretAdminTrigger").onclick=()=>{taps++;clearTimeout(timer);if(taps>=3){taps=0;openLoginModal()}else timer=setTimeout(()=>taps=0,850)};
+function selected(){if(!selectedProdId)return null;if(selectedProdId.startsWith("acc_")){const a=liveAccounts.find(x=>x.docId===selectedProdId.slice(4));return a?{id:selectedProdId,name:"Kont FF: "+a.title,price:a.price,isAccount:true}:null}return allProducts.find(p=>p.id===selectedProdId)||null}
+function finalPrice(){const p=selected();if(!p)return 0;const code=$("promoCode").value.trim().toUpperCase();return !p.isAccount&&site.promoActive&&code===String(site.promoCode).toUpperCase()?Math.round(Number(p.price)*(1-Number(site.promoPercent)/100)):Number(p.price)}
+window.renderProducts=()=>{const grid=$("product-grid");if(currentCat==="kont"){const arr=liveAccounts.filter(a=>a.status==="Pibliye");grid.innerHTML=arr.length?arr.map(a=>`<div class="card ${selectedProdId==="acc_"+a.docId?"selected":""}" onclick="selectProduct('acc_${a.docId}')">${a.photo?`<img class="acc-img" src="${a.photo}" onclick="event.stopPropagation();zoomPhoto('${a.photo}','${esc(a.title)}',${Number(a.price)})">`:'<span class="gem">🎮</span>'}<div class="prod-name">${esc(a.title)}</div><div class="acc-desc">${esc(a.desc||"Kont Free Fire")}</div><div class="prod-price">${Number(a.price).toLocaleString()} <span>HTG</span></div><button class="buy-btn">Achte Kont</button></div>`).join(""):'<div style="grid-column:1/-1;text-align:center;padding:15px;color:#aaa">Poko gen kont FF pibliye.</div>';return}const arr=allProducts.filter(p=>p.cat===currentCat);grid.innerHTML=arr.map(p=>`<div class="card ${selectedProdId===p.id?"selected":""}" onclick="selectProduct('${p.id}')"><span class="gem">${esc(p.icon||"💎")}</span><div class="prod-name">${esc(p.name)}</div><div class="prod-price">${Number(p.price).toLocaleString()} <span>HTG</span></div><button class="buy-btn">🛒 Achte</button></div>`).join("")};
+window.switchTab=cat=>{currentCat=cat;["dyaman","pass","kont"].forEach(x=>$("tab-"+x).classList.toggle("active",x===cat));renderProducts()};
+window.selectProduct=id=>{selectedProdId=id;renderProducts();updateSummary()};
+window.updateSummary=()=>{const p=selected();$("summaryText").innerHTML=p?`<b>Pwodwi:</b> ${esc(p.name)}<br><b>Total pou peye:</b> <span style="color:var(--gold);font-weight:bold">${finalPrice().toLocaleString()} HTG</span>${finalPrice()<Number(p.price)?` <span style="color:var(--green)">(${site.promoPercent}% rabè aplike)</span>`:""}`:"Chwazi yon pwodwi oswa yon kont FF pou wè pri a."};
+window.openSellModal=()=>$("sellAccountModal").style.display="block";window.closeSellModal=()=>$("sellAccountModal").style.display="none";
+window.submitAccountForSale=async()=>{const sellerName=$("sellName").value.trim(),sellerWhatsapp=$("sellWhatsapp").value.trim(),title=$("sellTitle").value.trim(),price=Number($("sellPrice").value),file=$("sellPhotoInput").files[0];if(!sellerName||!sellerWhatsapp||!title||price<=0||!file)return alert("Tanpri ranpli tout chan yo epi chwazi foto a.");const b=$("sellSubmitBtn");b.disabled=true;try{await addDoc(collection(db,"accounts"),{sellerName,sellerWhatsapp,title,desc:"Vandè: "+sellerName,price,photo:await imageData(file),status:"An atant",createdAt:Date.now()});alert("Kont lan voye pou verifikasyon.");closeSellModal()}catch(e){alert("Erè: "+e.message)}finally{b.disabled=false}};
+function weekly(){const since=Date.now()-604800000,counts={};liveOrders.filter(o=>(o.createdAt||0)>=since&&o.status!=="Refize").forEach(o=>{const id=(o.playerId||"").trim();if(!id)return;counts[id]??={playerId:id,playerName:o.playerName||"Jwè",total:0};counts[id].total++});const arr=Object.values(counts).sort((a,b)=>b.total-a.total);$("weeklyLeaderboard").innerHTML=arr.length?arr.slice(0,3).map((p,i)=>`<div class="leader-row">#${i+1} ${esc(p.playerName)} (ID ${esc(p.playerId)}) — <b>${p.total}/600</b><div style="height:6px;background:#333;border-radius:5px;margin-top:6px"><div style="height:6px;width:${Math.min(100,p.total/6)}%;background:var(--green);border-radius:5px"></div></div></div>`).join(""):"Poko gen kòmand semèn sa a.";const winners=arr.filter(p=>p.total>600);$("adminRewardAlert").innerHTML=winners.length?`🏆 Jwè ki kalifye: ${winners.map(w=>esc(w.playerName)+" ("+w.total+")").join(", ")}`:""}
+onSnapshot(catalogRef,async s=>{if(s.exists()&&Array.isArray(s.data().items))allProducts=s.data().items;else await setDoc(catalogRef,{items:defaults},{merge:true});renderProducts();updateSummary();renderAdminPrices();renderSettingsProducts()});
+onSnapshot(query(collection(db,"accounts"),orderBy("createdAt","desc")),s=>{liveAccounts=s.docs.map(d=>({docId:d.id,...d.data()}));renderProducts();renderAdminAccounts()});
+onSnapshot(query(collection(db,"orders"),orderBy("createdAt","desc")),s=>{liveOrders=s.docs.map(d=>({docId:d.id,...d.data()}));renderAdminOrders();weekly()});
+onSnapshot(query(collection(db,"comments"),orderBy("createdAt","desc")),s=>{$("commentsList").innerHTML=s.empty?"Poko gen komantè.":s.docs.map(d=>{const c=d.data();return `<div class="order-item"><b>${esc(c.name)}</b> <span>${esc(c.rating)}</span><p>${esc(c.text)}</p></div>`}).join("")});
+onSnapshot(siteRef,s=>{if(s.exists())site={...site,...s.data()};applySite();renderAdminSettings();updateSummary()});
+function applySite(){$("heroTitle").textContent=site.siteTitle;$("heroDescription").textContent=site.siteDescription;$("heroPromo").textContent=site.promoMessage+" ("+site.promoCode+")";$("natcashNumber").textContent=site.natcash;$("youtubeLink").href=site.youtube;$("weeklyTitle").textContent=site.weeklyTitle;$("weeklyDescription").textContent=site.weeklyDescription;if(site.primaryColor)document.documentElement.style.setProperty("--purple",site.primaryColor);if(site.goldColor)document.documentElement.style.setProperty("--gold",site.goldColor);if(site.background)document.body.style.backgroundImage=`linear-gradient(#0f0d15dd,#0f0d15dd),url("${site.background}")`;else document.body.style.backgroundImage=""}
+window.submitOrder=async()=>{const p=selected(),name=$("playerName").value.trim(),pid=$("playerId").value.trim(),ref=$("txRef").value.trim();if(!p)return alert("Chwazi yon pwodwi dabò.");if(!name||!pid||!ref)return alert("Tanpri ranpli non, ID jwè ak referans NatCash.");const b=$("submitBtn");b.disabled=true;try{await addDoc(collection(db,"orders"),{product:p.name,price:finalPrice(),playerName:name,playerId:pid,txRef:ref,status:"An atant",date:new Date().toLocaleString(),createdAt:Date.now()});$("txRef").value="";alert("Kòmand ou an soumèt. Administratè a ap verifye peman an.")}catch(e){alert("Erè: "+e.message)}finally{b.disabled=false}};
+window.submitComment=async()=>{const name=$("commentName").value.trim(),text=$("commentText").value.trim();if(!name||!text)return alert("Antre non ou ak komantè ou.");const b=$("commentBtn");b.disabled=true;try{await addDoc(collection(db,"comments"),{name,text,rating:$("commentRating").value,createdAt:Date.now()});$("commentName").value="";$("commentText").value="";alert("Mèsi pou komantè ou.")}catch(e){alert("Erè: "+e.message)}finally{b.disabled=false}};
+window.openLoginModal=()=>{if(currentAdminUser){openAdmin();return}$("loginModal").style.display="block";$("loginError").style.display="none"};
+window.closeLoginModal=()=>$("loginModal").style.display="none";
+window.verifyAdmin=async()=>{const b=$("loginBtn");b.disabled=true;try{await signInWithEmailAndPassword(auth,$("adminEmailInput").value.trim(),$("adminPassInput").value);closeLoginModal();openAdmin()}catch(e){$("loginError").textContent="Imèl oswa modpas pa bon: "+e.code;$("loginError").style.display="block"}finally{b.disabled=false}};
+function openAdmin(){renderAdminOrders();renderAdminAccounts();renderAdminPrices();renderAdminSettings();weekly();$("adminModal").style.display="block"}
+window.closeAdmin=()=>$("adminModal").style.display="none";window.logoutAdmin=async()=>{await signOut(auth);closeAdmin()};
+window.switchAdminTab=tab=>{["orders","accounts","prices","settings"].forEach(x=>{$("adm-tab-"+x).classList.toggle("active",x===tab);$("admin"+x[0].toUpperCase()+x.slice(1)+"View").style.display=x===tab?"block":"none"})};
+window.renderAdminOrders=()=>{$("adminOrdersView").innerHTML=liveOrders.length?liveOrders.map(o=>`<div class="order-item"><b>${esc(o.product)} (${Number(o.price).toLocaleString()} HTG)</b><p>${esc(o.playerName)} | ID: ${esc(o.playerId)}</p><p>NatCash: <b>${esc(o.txRef)}</b></p><p>${esc(o.date)} — ${esc(o.status)}</p><div class="adm-actions">${o.status!=="Livre"?`<button class="adm-btn" style="background:#059669" onclick="markDone('${o.docId}')">Livre</button>`:""}${o.status!=="Refize"?`<button class="adm-btn" style="background:#b45309" onclick="refuseOrder('${o.docId}')">Refize</button>`:""}<button class="adm-btn" style="background:#dc2626" onclick="deleteOrder('${o.docId}')">Efase</button></div></div>`).join(""):"Poko gen kòmand."};
+window.renderAdminAccounts=()=>{$("adminAccountsView").innerHTML=`<div class="order-item"><b>➕ Ajoute kont FF</b><input id="admAccTitle" placeholder="Tit kont lan"><input id="admAccDesc" placeholder="Deskripsyon"><input id="admAccPrice" type="number" placeholder="Pri HTG"><input id="admAccPhoto" type="file" accept="image/*"><button class="submit-btn" onclick="adminPublishAccount()">Pibliye nouvo kont</button></div>`+liveAccounts.map(a=>`<div class="order-item"><b>${esc(a.title)} — ${Number(a.price).toLocaleString()} HTG</b><p>Estati: ${esc(a.status)}</p>${a.photo?`<img src="${a.photo}" style="width:100%;max-height:120px;object-fit:cover">`:""}<div class="adm-actions"><button class="adm-btn" style="background:#059669" onclick="approveAccount('${a.docId}')">Pibliye</button><button class="adm-btn" style="background:#b45309" onclick="refuseAccount('${a.docId}')">Refize</button><button class="adm-btn" style="background:#dc2626" onclick="deleteAccount('${a.docId}')">Efase</button></div></div>`).join("")};
+window.adminPublishAccount=async()=>{const title=$("admAccTitle").value.trim(),price=Number($("admAccPrice").value),file=$("admAccPhoto").files[0];if(!title||price<=0||!file)return alert("Ranpli tit, pri ak foto.");await addDoc(collection(db,"accounts"),{title,desc:$("admAccDesc").value.trim(),price,photo:await imageData(file),status:"Pibliye",createdAt:Date.now()});alert("Kont pibliye.")};
+window.approveAccount=id=>updateDoc(doc(db,"accounts",id),{status:"Pibliye"});window.refuseAccount=id=>updateDoc(doc(db,"accounts",id),{status:"Refize"});window.deleteAccount=id=>confirm("Efase kont sa a?")&&deleteDoc(doc(db,"accounts",id));
+window.markDone=id=>updateDoc(doc(db,"orders",id),{status:"Livre"});window.refuseOrder=id=>confirm("Refize kòmand sa a?")&&updateDoc(doc(db,"orders",id),{status:"Refize"});window.deleteOrder=id=>confirm("Efase kòmand sa a?")&&deleteDoc(doc(db,"orders",id));
+window.renderAdminPrices=()=>{$("adminPricesView").innerHTML=allProducts.map((p,i)=>`<div class="price-row"><span>${esc(p.icon)} ${esc(p.name)}</span><input type="number" min="1" id="price-${i}" value="${Number(p.price)}"></div>`).join("")+'<button class="submit-btn" onclick="savePrices()">Anrejistre pri yo</button>'};
+window.savePrices=async()=>{const items=allProducts.map((p,i)=>({...p,price:Math.max(1,Number($("price-"+i).value)||p.price)}));await setDoc(catalogRef,{items},{merge:true});alert("Pri yo mete ajou.")};
+window.renderSettingsProducts=()=>{const el=$("settingsProducts");if(el)el.innerHTML=allProducts.map(p=>`<div class="price-row"><span>${esc(p.name)}</span><button class="adm-btn" style="background:#dc2626" onclick="deleteStoreProduct('${p.id}')">Efase</button></div>`).join("")};
+window.deleteStoreProduct=async id=>{if(!confirm("Efase pwodwi sa a?"))return;allProducts=allProducts.filter(p=>p.id!==id);await setDoc(catalogRef,{items:allProducts},{merge:true})};
+window.renderAdminSettings=()=>{const v=$("adminSettingsView");if(!v)return;v.innerHTML=`<h4>⚙️ Paramèt sit la</h4><label>Nimewo NatCash</label><input id="sNatcash" value="${esc(site.natcash)}"><label>Lyen YouTube</label><input id="sYoutube" value="${esc(site.youtube)}"><label>Nimewo WhatsApp</label><input id="sWhatsapp" value="${esc(site.whatsapp)}"><label>Tit paj dakèy</label><input id="sTitle" value="${esc(site.siteTitle)}"><label>Deskripsyon paj dakèy</label><textarea id="sDescription">${esc(site.siteDescription)}</textarea><label>Mesaj promo</label><input id="sPromoMessage" value="${esc(site.promoMessage)}"><label>Kòd promo</label><input id="sPromoCode" value="${esc(site.promoCode)}"><label>Pousantaj rabè (%)</label><input id="sPromoPercent" type="number" min="0" max="90" value="${Number(site.promoPercent)}"><label><input id="sPromoActive" type="checkbox" ${site.promoActive?"checked":""}> Aktive promo</label><label>Koulè prensipal (egzanp #7c3aed)</label><input id="sPrimary" value="${esc(site.primaryColor||"#7c3aed")}"><label>Koulè pri (egzanp #f59e0b)</label><input id="sGold" value="${esc(site.goldColor||"#f59e0b")}"><label>Tit defi semèn</label><input id="sWeeklyTitle" value="${esc(site.weeklyTitle)}"><label>Deskripsyon defi</label><textarea id="sWeeklyDescription">${esc(site.weeklyDescription)}</textarea><label>Foto background (opsyonèl)</label><input type="file" id="sBackground" accept="image/*"><button class="submit-btn" onclick="saveSiteSettings()">💾 Sove paramèt sit la</button><hr style="margin:15px 0;border-color:var(--border)"><h4>➕ Ajoute pwodwi</h4><label>Kategori</label><select id="newCat"><option value="dyaman">Dyaman</option><option value="pass">Pass</option></select><label>Non pwodwi</label><input id="newName" placeholder="Egzanp: 800 Dyaman"><label>Pri HTG</label><input id="newPrice" type="number" min="1"><button class="submit-btn" onclick="addNewProduct()">Ajoute pwodwi</button><h4 style="margin-top:15px">Pwodwi aktyèl yo</h4><div id="settingsProducts"></div>`;renderSettingsProducts()};
+window.saveSiteSettings=async()=>{const bg=$("sBackground").files[0];const data={natcash:$("sNatcash").value.trim(),youtube:$("sYoutube").value.trim(),whatsapp:$("sWhatsapp").value.trim(),siteTitle:$("sTitle").value.trim(),siteDescription:$("sDescription").value.trim(),promoMessage:$("sPromoMessage").value.trim(),promoCode:$("sPromoCode").value.trim().toUpperCase(),promoPercent:Math.min(90,Math.max(0,Number($("sPromoPercent").value))),promoActive:$("sPromoActive").checked,primaryColor:$("sPrimary").value.trim(),goldColor:$("sGold").value.trim(),weeklyTitle:$("sWeeklyTitle").value.trim(),weeklyDescription:$("sWeeklyDescription").value.trim()};if(bg)data.background=await imageData(bg,1000);await setDoc(siteRef,data,{merge:true});alert("Paramèt yo anrejistre.")};
+window.addNewProduct=async()=>{const name=$("newName").value.trim(),price=Number($("newPrice").value);if(!name||price<=0)return alert("Antre non pwodwi ak yon pri ki valab.");allProducts.push({id:"prod_"+Date.now(),cat:$("newCat").value,name,price,icon:$("newCat").value==="pass"?"🎟️":"💎"});await setDoc(catalogRef,{items:allProducts},{merge:true});$("newName").value="";$("newPrice").value="";alert("Nouvo pwodwi ajoute.")};
 </script>
-
 </body>
 </html>
