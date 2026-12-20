@@ -16,7 +16,7 @@ header{text-align:center;padding:16px 0 20px;border-bottom:1px solid var(--borde
 .reward-banner,.box,.natcash-box,.sell-cta{border-radius:14px;padding:15px;margin-bottom:18px}.reward-banner{background:#451a03;border:1px solid var(--gold)}.reward-title{font-weight:800;color:#fde68a;margin-bottom:6px}.reward-desc{font-size:.8rem;color:#fef3c7;margin-bottom:10px}.leader-row,.order-item{background:#0f0d15;border:1px solid var(--border);border-radius:10px;padding:10px;margin:7px 0;font-size:.82rem}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}.feat-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 5px;text-align:center;font-size:.76rem;font-weight:bold}.feat-icon{display:block;font-size:1.2rem;margin-bottom:4px}
 .sec-title{font-size:1.03rem;font-weight:700;margin:18px 0 12px}.step-num{background:white;color:#111;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
-.tabs,.admin-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}.admin-tabs{grid-template-columns:repeat(4,1fr)}button{cursor:pointer}.tab-btn{background:var(--card);border:1px solid var(--border);color:white;padding:10px 5px;border-radius:9px;font-weight:bold;font-size:.78rem}.tab-btn.active{background:var(--purple)}
+.tabs,.admin-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}.admin-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}button{cursor:pointer}.tab-btn{background:var(--card);border:1px solid var(--border);color:white;padding:10px 5px;border-radius:9px;font-weight:bold;font-size:.78rem}.tab-btn.active{background:var(--purple)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:20px}.card{background:var(--card);border:2px solid var(--border);border-radius:13px;padding:12px 9px;text-align:center;cursor:pointer}.card.selected{border-color:#a855f7;background:#221b35}.gem{font-size:2rem;display:block;margin-bottom:7px}.acc-img{width:100%;height:115px;object-fit:cover;border-radius:9px;margin-bottom:7px}.prod-name{font-size:.88rem;font-weight:bold;margin-bottom:5px}.acc-desc{font-size:.72rem;color:var(--muted);margin-bottom:7px}.prod-price{font-size:1.2rem;color:var(--gold);font-weight:800;margin:8px 0}.prod-price span{font-size:.75rem;color:white}.buy-btn,.submit-btn{width:100%;background:var(--purple);color:white;border:0;padding:11px;border-radius:8px;font-weight:bold}.sell-cta{background:#064e3b;border:1px solid var(--green);text-align:center}.sell-btn{background:var(--green);color:#052e16;border:0;padding:11px;border-radius:9px;font-weight:bold;width:100%;margin-top:10px}
 .box{background:var(--card);border:1px solid var(--border)}label{display:block;font-size:.82rem;font-weight:bold;margin:8px 0 5px}input,select,textarea{width:100%;background:#0f0d15;border:1px solid var(--border);color:white;padding:11px;border-radius:9px;margin-bottom:10px}input[type=checkbox]{width:auto}.hint{font-size:.74rem;color:var(--muted);margin:0 0 12px}.summary-box{background:#12101a;border:1px dashed var(--border);padding:11px;border-radius:9px;font-size:.85rem}
 .natcash-box{background:#0f1c18;border:1px solid #065f46}.phone-num{font-size:1.45rem;font-weight:800;color:var(--green);margin:8px 0}.yt-btn{display:block;background:#dc2626;color:white;text-align:center;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold;margin-top:10px}
@@ -157,6 +157,38 @@ input:focus,select:focus,textarea:focus{
   .tab-btn:hover{border-color:#8b6bd0}
 }
 
+
+/* Distinct action buttons: order, review, YouTube and administration */
+.order-submit-btn{
+  background:linear-gradient(110deg,#d97706,#fbbf24 55%,#f59e0b);
+  color:#211304;border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 7px 18px rgba(245,158,11,.24),inset 0 1px rgba(255,255,255,.3)
+}
+.order-submit-btn:hover{filter:brightness(1.08);box-shadow:0 9px 22px rgba(245,158,11,.34)}
+.comment-submit-btn{
+  background:linear-gradient(110deg,#0891b2,#2563eb 55%,#4f46e5);
+  color:#fff;border:1px solid rgba(191,219,254,.3);
+  box-shadow:0 7px 18px rgba(37,99,235,.25),inset 0 1px rgba(255,255,255,.18)
+}
+.comment-submit-btn:hover{filter:brightness(1.1);box-shadow:0 9px 22px rgba(37,99,235,.34)}
+.yt-btn{
+  background:linear-gradient(105deg,#b91c1c,#ef4444 55%,#f97316);
+  border:1px solid rgba(255,255,255,.2);font-size:.94rem;
+  box-shadow:0 8px 20px rgba(239,68,68,.22)
+}
+.admin-tabs .tab-btn{
+  min-height:46px;font-size:.82rem;
+  background:linear-gradient(145deg,#24213b,#171629);
+  border:1px solid #494267;
+  box-shadow:0 4px 12px rgba(0,0,0,.16)
+}
+.admin-tabs .tab-btn.active{
+  background:linear-gradient(110deg,#6d28d9,#9333ea 55%,#2563eb);
+  border-color:#b9a0ff;
+  box-shadow:0 6px 17px rgba(124,58,237,.3)
+}
+button:disabled{opacity:.65;cursor:wait;filter:saturate(.7)}
+
 </style>
 </head>
 <body>
@@ -172,9 +204,9 @@ input:focus,select:focus,textarea:focus{
 <div class="sec-title"><span class="step-num">2</span> Enfòmasyon kliyan</div>
 <div class="box"><label>Non kont / non jwè (oswa WhatsApp)</label><input id="playerName" placeholder="Non jwè oswa nimewo WhatsApp"><label>ID jwè</label><input id="playerId" placeholder="Antre ID jwè ou"><label>Kòd promo YouTube</label><input id="promoCode" placeholder="Egzanp: NOVA10" oninput="updateSummary()"><div class="hint">Gade videyo sou chanèl YouTube nou an pou jwenn kòd promo.</div><div class="summary-box" id="summaryText">Chwazi yon pwodwi pou wè pri a.</div></div>
 <div class="sec-title"><span class="step-num">3</span> Peman NatCash</div>
-<div class="natcash-box"><p style="font-size:.83rem">Voye montan egzak la sou nimewo NatCash sa a.</p><div class="phone-num" id="natcashNumber">+50956441805</div><p style="font-size:.78rem;margin-bottom:10px">Non reseptè: NOVA DIAMOND HAITI</p><label>Referans tranzaksyon NatCash</label><input id="txRef" placeholder="Nimewo / referans tranzaksyon"><button class="submit-btn" id="submitBtn" onclick="submitOrder()">✔️ SOUMÈT KÒMAND</button><p style="font-size:.74rem;color:#9ca3af;margin-top:9px">Kòmand lan rete an atant jiskaske administratè a verifye peman an.</p></div>
-<a href="https://youtube.com" target="_blank" class="yt-btn" id="youtubeLink">▶️ Abòne sou YouTube NOVA DIAMOND HAITI</a>
-<div class="sec-title">💬 Komantè kliyan yo</div><div class="box"><label>Non ou</label><input id="commentName" placeholder="Non ou"><label>Nòt ou</label><select id="commentRating"><option>⭐⭐⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐</option></select><label>Komantè ou</label><input id="commentText" placeholder="Ekri avi ou sou sèvis la..."><button class="submit-btn" id="commentBtn" onclick="submitComment()">💬 VOYE KOMANTÈ</button><div id="commentsList" style="margin-top:14px"></div></div>
+<div class="natcash-box"><p style="font-size:.83rem">Voye montan egzak la sou nimewo NatCash sa a.</p><div class="phone-num" id="natcashNumber">+50956441805</div><p style="font-size:.78rem;margin-bottom:10px">Non reseptè: NOVA DIAMOND HAITI</p><label>Referans tranzaksyon NatCash</label><input id="txRef" placeholder="Nimewo / referans tranzaksyon"><button class="submit-btn" id="submitBtn" class="submit-btn order-submit-btn" onclick="submitOrder()">✔️ SOUMÈT KÒMAND</button><p style="font-size:.74rem;color:#9ca3af;margin-top:9px">Kòmand lan rete an atant jiskaske administratè a verifye peman an.</p></div>
+<a href="https://www.youtube.com/@novadiamondayitile" target="_blank" rel="noopener noreferrer" class="yt-btn" id="youtubeLink">▶️ Abòne sou YouTube NOVA DIAMOND HAITI</a>
+<div class="sec-title">💬 Komantè kliyan yo</div><div class="box"><label>Non ou</label><input id="commentName" placeholder="Non ou"><label>Nòt ou</label><select id="commentRating"><option>⭐⭐⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐</option></select><label>Komantè ou</label><input id="commentText" placeholder="Ekri avi ou sou sèvis la..."><button class="submit-btn" id="commentBtn" class="submit-btn comment-submit-btn" onclick="submitComment()">💬 VOYE KOMANTÈ</button><div id="commentsList" style="margin-top:14px"></div></div>
 </div>
 
 <div class="modal" id="sellAccountModal"><div class="modal-content"><div class="modal-head"><h3>📸 Vann Kont Free Fire ou</h3><button class="close-btn" onclick="closeSellModal()">✖</button></div><p style="font-size:.8rem;color:var(--muted)">Administratè a ap verifye kont lan anvan piblikasyon.</p><label>Non ou</label><input id="sellName" placeholder="Non konplè ou"><label>WhatsApp ou</label><input id="sellWhatsapp" placeholder="+509..."><label>Tit kont lan</label><input id="sellTitle" placeholder="Kont Nivo 68 + 4 Evo Max"><label>Pri (HTG)</label><input id="sellPrice" type="number" min="1"><label>Foto kont lan</label><input type="file" id="sellPhotoInput" accept="image/*" onchange="previewImage(this,'sellPreview')"><img id="sellPreview" class="preview-img" alt="Aperçu kont"><button class="submit-btn" id="sellSubmitBtn" onclick="submitAccountForSale()">🚀 VOYE KONT LAN</button></div></div>
@@ -189,7 +221,7 @@ const firebaseConfig={apiKey:"AIzaSyBTgiia920bZDmsFb61Jm9rUgY0BlkQ_a8",authDomai
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
 const defaults=[["p1","dyaman","100 Dyaman",150,"💎"],["p2","dyaman","310 Dyaman",400,"💎"],["p3","dyaman","520 Dyaman",650,"💎"],["p4","dyaman","1,060 Dyaman",1250,"💎"],["p5","dyaman","2,180 Dyaman",2450,"💎"],["p6","dyaman","5,600 Dyaman",5900,"💎"],["p7","pass","Membership Semèn",300,"🎟️"],["p8","pass","Booyah Pass",550,"👑"],["p9","pass","Membership Mwa",1350,"🎫"],["p10","pass","Level Up Pass",750,"⚡"]].map(([id,cat,name,price,icon])=>({id,cat,name,price,icon}));
 let allProducts=[...defaults],liveAccounts=[],liveOrders=[],currentCat="dyaman",selectedProdId=null,currentAdminUser=null;
-let site={natcash:"+50956441805",youtube:"https://youtube.com",promoCode:"NOVA10",promoPercent:10,promoActive:true,siteTitle:"Tout sa w bezwen pou jwèt ou 🔥",siteDescription:"Achte dyaman, Booyah Pass, oswa achte ak vann kont Free Fire an tout sekirite.",promoMessage:"🎁 Rabè ak kòd promo aktif",weeklyTitle:"🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !",weeklyDescription:"Chak jwè ki fè plis ke 600 kòmand nan semèn nan ap resevwa yon gwo rekonpans espesyal!",whatsapp:"+509"};
+let site={natcash:"+50956441805",youtube:"https://www.youtube.com/@novadiamondayitile",promoCode:"NOVA10",promoPercent:10,promoActive:true,siteTitle:"Tout sa w bezwen pou jwèt ou 🔥",siteDescription:"Achte dyaman, Booyah Pass, oswa achte ak vann kont Free Fire an tout sekirite.",promoMessage:"🎁 Rabè ak kòd promo aktif",weeklyTitle:"🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !",weeklyDescription:"Chak jwè ki fè plis ke 600 kòmand nan semèn nan ap resevwa yon gwo rekonpans espesyal!",whatsapp:"+509"};
 const catalogRef=doc(db,"settings","catalog"),siteRef=doc(db,"settings","site");
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -212,8 +244,8 @@ onSnapshot(query(collection(db,"accounts"),orderBy("createdAt","desc")),s=>{live
 onSnapshot(query(collection(db,"orders"),orderBy("createdAt","desc")),s=>{liveOrders=s.docs.map(d=>({docId:d.id,...d.data()}));renderAdminOrders();weekly()});
 onSnapshot(query(collection(db,"comments"),orderBy("createdAt","desc")),s=>{$("commentsList").innerHTML=s.empty?"Poko gen komantè.":s.docs.map(d=>{const c=d.data();return `<div class="order-item"><b>${esc(c.name)}</b> <span>${esc(c.rating)}</span><p>${esc(c.text)}</p></div>`}).join("")});
 onSnapshot(siteRef,s=>{if(s.exists())site={...site,...s.data()};applySite();renderAdminSettings();updateSummary()});
-function applySite(){$("heroTitle").textContent=site.siteTitle;$("heroDescription").textContent=site.siteDescription;$("heroPromo").textContent=site.promoMessage+" ("+site.promoCode+")";$("natcashNumber").textContent=site.natcash;$("youtubeLink").href=site.youtube;$("weeklyTitle").textContent=site.weeklyTitle;$("weeklyDescription").textContent=site.weeklyDescription;if(site.primaryColor)document.documentElement.style.setProperty("--purple",site.primaryColor);if(site.goldColor)document.documentElement.style.setProperty("--gold",site.goldColor);if(site.background)document.body.style.backgroundImage=`linear-gradient(#0f0d15dd,#0f0d15dd),url("${site.background}")`;else document.body.style.backgroundImage=""}
-window.submitOrder=async()=>{const p=selected(),name=$("playerName").value.trim(),pid=$("playerId").value.trim(),ref=$("txRef").value.trim();if(!p)return alert("Chwazi yon pwodwi dabò.");if(!name||!pid||!ref)return alert("Tanpri ranpli non, ID jwè ak referans NatCash.");const b=$("submitBtn");b.disabled=true;try{await addDoc(collection(db,"orders"),{product:p.name,price:finalPrice(),playerName:name,playerId:pid,txRef:ref,status:"An atant",date:new Date().toLocaleString(),createdAt:Date.now()});$("txRef").value="";alert("Kòmand ou an soumèt. Administratè a ap verifye peman an.")}catch(e){alert("Erè: "+e.message)}finally{b.disabled=false}};
+function applySite(){$("heroTitle").textContent=site.siteTitle;$("heroDescription").textContent=site.siteDescription;$("heroPromo").textContent=site.promoMessage+" ("+site.promoCode+")";$("natcashNumber").textContent=site.natcash;$("youtubeLink").href="https://www.youtube.com/@novadiamondayitile";$("weeklyTitle").textContent=site.weeklyTitle;$("weeklyDescription").textContent=site.weeklyDescription;if(site.primaryColor)document.documentElement.style.setProperty("--purple",site.primaryColor);if(site.goldColor)document.documentElement.style.setProperty("--gold",site.goldColor);if(site.background)document.body.style.backgroundImage=`linear-gradient(#0f0d15dd,#0f0d15dd),url("${site.background}")`;else document.body.style.backgroundImage=""}
+window.submitOrder=async()=>{const p=selected(),name=$("playerName").value.trim(),pid=$("playerId").value.trim(),ref=$("txRef").value.trim();if(!p)return alert("Chwazi yon pwodwi dabò.");if(!name||!pid||!ref)return alert("Tanpri ranpli non, ID jwè ak referans NatCash.");const b=$("submitBtn");b.disabled=true;const old=b.textContent;b.textContent="⏳ AP VOYE KÒMAND...";try{await addDoc(collection(db,"orders"),{product:p.name,price:finalPrice(),playerName:name,playerId:pid,txRef:ref,status:"An atant",date:new Date().toLocaleString(),createdAt:Date.now()});$("txRef").value="";alert("Kòmand ou an soumèt avèk siksè. Administratè a ap verifye peman an.")}catch(e){console.error("Order submission failed:",e);alert("Kòmand lan pa pase: "+(e.code||e.message)+". Verifye koneksyon an ak règ Firestore yo.")}finally{b.disabled=false;b.textContent=old}};
 window.submitComment=async()=>{const name=$("commentName").value.trim(),text=$("commentText").value.trim();if(!name||!text)return alert("Antre non ou ak komantè ou.");const b=$("commentBtn");b.disabled=true;try{await addDoc(collection(db,"comments"),{name,text,rating:$("commentRating").value,createdAt:Date.now()});$("commentName").value="";$("commentText").value="";alert("Mèsi pou komantè ou.")}catch(e){alert("Erè: "+e.message)}finally{b.disabled=false}};
 window.openLoginModal=()=>{if(currentAdminUser){openAdmin();return}$("loginModal").style.display="block";$("loginError").style.display="none"};
 window.closeLoginModal=()=>$("loginModal").style.display="none";
