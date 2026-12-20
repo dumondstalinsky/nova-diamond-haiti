@@ -284,9 +284,8 @@
   const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, query, orderBy } = await import(fbBase + "firebase-firestore.js");
   const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import(fbBase + "firebase-auth.js");
 
-  // Kle Firebase orijinal ou a (korije)
   const firebaseConfig = {
-    apiKey: "AIzaSyBTli1a02ObZMsFb6iJm9rUgY0B1kQ_o8",
+    apiKey: "AIzaSyBTgli1a02ObZMsFb6iJm9rUgY0BIkQ_a8",
     authDomain: "nova-diamond." + "firebaseapp.com",
     projectId: "nova-diamond",
     storageBucket: "nova-diamond." + "firebasestorage.app",
@@ -322,7 +321,6 @@
     currentAdminUser = user;
   });
 
-  // Konpresyon foto otomatik pou sove nan Firebase rapidman
   function compressImageFile(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -467,7 +465,6 @@
 
   renderProducts();
 
-  // Modal pou kliyan vann kont
   window.openSellModal = function() {
     document.getElementById('sellAccountModal').style.display = 'block';
   };
@@ -521,7 +518,6 @@
     }
   };
 
-  // Klasman 600+ kòmand semèn nan
   function updateWeeklyLeaderboard() {
     const board = document.getElementById('weeklyLeaderboard');
     const adminAlert = document.getElementById('adminRewardAlert');
@@ -588,7 +584,6 @@
     renderProducts();
   });
 
-  // Koute Kont FF an tan reyèl
   const accountsQuery = query(collection(db, "accounts"), orderBy("createdAt", "desc"));
   onSnapshot(accountsQuery, (snapshot) => {
     liveAccounts = snapshot.docs.map(d => ({ docId: d.id, ...d.data() }));
@@ -750,7 +745,6 @@
     }).join('');
   }
 
-  // Panèl Admin pou ajoute foto kont FF dirèkteman oswa apwouve kont kliyan yo
   function renderAdminAccounts() {
     const view = document.getElementById('adminAccountsView');
     const addForm = `
@@ -878,7 +872,6 @@
     alert("✅ Tout pri yo mete ajou pou tout kliyan an tan reyèl!");
   };
 
-  // Sistèm Komantè Kliyan an tan reyèl
   const commentsQuery = query(collection(db, "comments"), orderBy("createdAt", "desc"));
   onSnapshot(commentsQuery, (snapshot) => {
     const list = document.getElementById('commentsList');
