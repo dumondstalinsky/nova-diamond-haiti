@@ -284,14 +284,16 @@
   const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, query, orderBy } = await import(fbBase + "firebase-firestore.js");
   const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import(fbBase + "firebase-auth.js");
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyBTgli1a02ObZMsFb6iJm9rUgY0BIkQ_a8",
-    authDomain: "nova-diamond." + "firebaseapp.com",
+    const firebaseConfig = {
+    apiKey: "AIzaSyBTgiia920bZDmsFb61Jm9rUgY0BlkQ_a8",
+        authDomain: "nova-diamond.firebaseapp.com",
+
     projectId: "nova-diamond",
-    storageBucket: "nova-diamond." + "firebasestorage.app",
+    storageBucket: "nova-diamond.firebasestorage.app",
     messagingSenderId: "468880702660",
     appId: "1:468880702660:web:f9635c304675da02d81d91"
   };
+
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
