@@ -23,7 +23,7 @@
     .container { max-width: 480px; margin: 0 auto; padding: 16px; }
 
     header { text-align: center; padding: 16px 0 20px; border-bottom: 1px solid var(--card-border); margin-bottom: 18px; }
-    .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 800; color: #fff; }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 800; color: #fff; cursor: pointer; user-select: none; }
     .subtitle { font-size: 0.72rem; color: var(--muted); letter-spacing: 2px; margin-top: 4px; text-transform: uppercase; }
 
     .hero { background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 55%, #0f172a 100%); border: 1px solid #4c1d95; border-radius: 16px; padding: 18px; margin-bottom: 18px; }
@@ -66,7 +66,6 @@
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .yt-btn { display: block; width: 100%; background: #dc2626; color: white; text-align: center; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; margin-bottom: 12px; }
-    .admin-trigger { display: block; width: 100%; background: var(--card); border: 1px solid var(--card-border); color: var(--muted); padding: 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
 
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; padding: 16px; overflow-y: auto; }
     .modal-content { max-width: 460px; margin: 30px auto; background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 18px; }
@@ -84,7 +83,7 @@
 
 <div class="container">
   <header>
-    <div class="brand">💎 NOVA DIAMOND HAITI</div>
+    <div class="brand" id="secretAdminTrigger">💎 NOVA DIAMOND HAITI</div>
     <div class="subtitle">FREE FIRE TOP UP • GAMING STORE</div>
   </header>
 
@@ -142,7 +141,6 @@
   </div>
 
   <a href="https://youtube.com" target="_blank" class="yt-btn">▶️ Abòne sou YouTube NOVA DIAMOND HAITI</a>
-  <button class="admin-trigger" onclick="openLoginModal()">⚙️ ADMINISTRASYON</button>
 </div>
 
 <!-- Admin Login Modal -->
@@ -182,7 +180,6 @@
 
 <script type="module">
   const fbBase = "https://" + "www." + "gstatic.com" + "/firebasejs/10.8.0/";
-
   const { initializeApp } = await import(fbBase + "firebase-app.js");
   const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, setDoc, query, orderBy } = await import(fbBase + "firebase-firestore.js");
   const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import(fbBase + "firebase-auth.js");
@@ -221,6 +218,20 @@
 
   onAuthStateChanged(auth, (user) => {
     currentAdminUser = user;
+  });
+
+  // Aksè sekrè Admin: peze 3 fwa rapidman sou tit NOVA DIAMOND HAITI
+  let tapCount = 0;
+  let tapTimer = null;
+  document.getElementById('secretAdminTrigger').addEventListener('click', () => {
+    tapCount++;
+    clearTimeout(tapTimer);
+    if (tapCount >= 3) {
+      tapCount = 0;
+      openLoginModal();
+    } else {
+      tapTimer = setTimeout(() => { tapCount = 0; }, 800);
+    }
   });
 
   window.renderProducts = function() {
@@ -331,7 +342,7 @@
       alert("✅ Kòmand ou an soumèt avèk siksè! N ap livre dyaman yo nan 5 minit apre verifikasyon peman an.");
       document.getElementById('txRef').value = '';
     } catch (e) {
-      alert("❌ Erè pandan n ap voye kòmand lan. Verifye koneksyon entènèt ou oswa règ Firebase yo.");
+      alert("❌ Erè pandan n ap voye kòmand lan: " + e.code);
     } finally {
       btn.disabled = false;
       btn.textContent = "✔️ SOUMÈT KÒMAND";
@@ -377,7 +388,7 @@
       renderAdminPrices();
       document.getElementById('adminModal').style.display = 'block';
     } catch (error) {
-      errBox.textContent = "❌ Imèl oswa kòd administratè a pa bon!";
+      errBox.textContent = "❌ Erè: " + error.code;
       errBox.style.display = 'block';
     } finally {
       btn.disabled = false;
