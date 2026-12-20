@@ -7,8 +7,6 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#08051d">
   <link rel="apple-touch-icon" href="icon-512.png">
-
-  
   <style>
     :root {
       --bg: #0f0d15;
@@ -28,28 +26,35 @@
     .container { max-width: 480px; margin: 0 auto; padding: 16px; }
 
     header { text-align: center; padding: 16px 0 20px; border-bottom: 1px solid var(--card-border); margin-bottom: 18px; }
-    .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 800; color: #fff; cursor: pointer; user-select: none; }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.35rem; font-weight: 800; cursor: pointer; }
     .subtitle { font-size: 0.72rem; color: var(--muted); letter-spacing: 2px; margin-top: 4px; text-transform: uppercase; }
 
-    .hero { background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 55%, #0f172a 100%); border: 1px solid #4c1d95; border-radius: 16px; padding: 18px; margin-bottom: 18px; }
-    .badge-top { font-size: 0.72rem; font-weight: 700; color: #c4b5fd; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+    .hero { background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 55%, #0f172a 100%); border: 1px solid #4c1d95; border-radius: 16px; padding: 20px 16px; text-align: center; margin-bottom: 18px; }
+    .badge-top { font-size: 0.72rem; font-weight: 700; color: #c4b5fd; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
     .hero h1 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 10px; color: #fff; }
     .hero p { font-size: 0.88rem; color: #d1d5db; line-height: 1.45; margin-bottom: 14px; }
-    .promo-pill { display: inline-block; background: rgba(124, 58, 237, 0.25); border: 1px solid #8b5cf6; color: #ede9fe; font-size: 0.8rem; padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+    .promo-pill { display: inline-block; background: rgba(124, 58, 237, 0.25); border: 1px solid #8b5cf6; color: #ede9fe; font-size: 0.8rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; }
+
+    .reward-banner { background: linear-gradient(135deg, #451a03 0%, #78350f 100%); border: 1px solid #f59e0b; border-radius: 14px; padding: 14px; margin-bottom: 18px; }
+    .reward-title { font-size: 0.95rem; font-weight: 800; color: #fde68a; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .reward-desc { font-size: 0.8rem; color: #fef3c7; line-height: 1.4; margin-bottom: 10px; }
+    .leader-row { background: rgba(15, 13, 21, 0.75); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 10px; padding: 9px 11px; margin-bottom: 6px; font-size: 0.8rem; }
+    .prog-bar { width: 100%; height: 7px; background: #27272a; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #10b981); border-radius: 999px; }
 
     .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px; }
-    .feat-box { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 6px; text-align: center; font-size: 0.78rem; font-weight: 600; }
+    .feat-box { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 6px; text-align: center; font-size: 0.76rem; font-weight: 600; }
     .feat-icon { font-size: 1.2rem; display: block; margin-bottom: 4px; }
 
     .sec-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
     .step-num { background: var(--text); color: var(--bg); width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800; }
 
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .tab-btn { background: var(--card); border: 1px solid var(--card-border); color: var(--text); padding: 11px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+    .tab-btn { background: var(--card); border: 1px solid var(--card-border); color: var(--text); padding: 11px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
     .tab-btn.active { background: var(--purple); border-color: #a78bfa; color: #fff; }
 
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
-    .card { background: var(--card); border: 2px solid var(--card-border); border-radius: 14px; padding: 16px 12px; text-align: center; cursor: pointer; transition: 0.15s; }
+    .card { background: var(--card); border: 2px solid var(--card-border); border-radius: 14px; padding: 16px 12px; text-align: center; cursor: pointer; transition: 0.2s; }
     .card.selected { border-color: #a855f7; background: #221b35; }
     .gem { font-size: 2.2rem; margin-bottom: 8px; display: block; }
     .prod-name { font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
@@ -57,30 +62,33 @@
     .prod-price span { font-size: 0.78rem; color: var(--text); font-weight: 600; }
     .buy-btn { width: 100%; background: var(--purple); color: white; border: none; padding: 9px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
 
-    .box { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; margin-bottom: 22px; }
+    .box { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; margin-bottom: 20px; }
     label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; color: #e5e7eb; }
-    input, select { width: 100%; background: #0f0d15; border: 1px solid var(--card-border); color: var(--text); padding: 11px 12px; border-radius: 9px; font-size: 0.92rem; margin-bottom: 14px; }
+    input, select { width: 100%; background: #0f0d15; border: 1px solid var(--card-border); color: var(--text); padding: 12px; border-radius: 10px; font-size: 0.92rem; margin-bottom: 14px; }
     input:focus, select:focus { outline: none; border-color: var(--purple); }
     .hint { font-size: 0.76rem; color: var(--muted); margin-top: -8px; margin-bottom: 14px; }
-    .summary-box { background: #12101a; border: 1px dashed var(--card-border); padding: 12px; border-radius: 10px; font-size: 0.86rem; line-height: 1.5; }
+    .summary-box { background: #12101a; border: 1px dashed var(--card-border); padding: 12px; border-radius: 10px; font-size: 0.88rem; color: #d1d5db; }
 
     .natcash-box { background: #0f1c18; border: 1px solid #065f46; border-radius: 14px; padding: 16px; margin-bottom: 18px; }
     .phone-num { font-size: 1.55rem; font-weight: 800; color: var(--green); letter-spacing: 0.5px; margin: 8px 0 4px; }
-    .submit-btn { width: 100%; background: var(--purple); color: white; border: none; padding: 14px; border-radius: 10px; font-size: 0.95rem; font-weight: 800; cursor: pointer; }
+    .submit-btn { width: 100%; background: var(--purple); color: white; border: none; padding: 14px; border-radius: 10px; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
     .submit-btn:hover { background: var(--purple-hover); }
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .yt-btn { display: block; width: 100%; background: #dc2626; color: white; text-align: center; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; margin-bottom: 12px; }
+    .yt-btn { display: block; width: 100%; background: #dc2626; color: white; text-align: center; text-decoration: none; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; margin-top: 8px; }
 
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; padding: 16px; overflow-y: auto; }
-    .modal-content { max-width: 460px; margin: 30px auto; background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 18px; }
-    .order-item { background: #0f0d15; border: 1px solid var(--card-border); padding: 12px; border-radius: 10px; margin-bottom: 10px; font-size: 0.85rem; line-height: 1.45; }
+    .modal-content { max-width: 460px; margin: 30px auto; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; }
+    .order-item { background: #0f0d15; border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 0.84rem; }
     .status-badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
     .pending { background: rgba(245, 158, 11, 0.2); color: var(--gold); }
     .done { background: rgba(16, 185, 129, 0.2); color: var(--green); }
+    .refused { background: rgba(239, 68, 68, 0.2); color: var(--red); }
+    .adm-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .adm-btn { border: none; padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer; color: white; }
     .err-msg { color: var(--red); font-size: 0.82rem; margin-bottom: 10px; display: none; font-weight: 600; }
     .admin-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .price-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #0f0d15; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--card-border); }
+    .price-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #0f0d15; padding: 10px; border-radius: 8px; margin-bottom: 8px; }
     .price-row input { width: 95px; margin-bottom: 0; padding: 6px 8px; text-align: right; }
   </style>
 </head>
@@ -94,14 +102,25 @@
 
   <div class="hero">
     <div class="badge-top">BOUTIK GAMING AYISYEN</div>
-    <h1>Tout sa w bezwen pou jwèt ou 🎮</h1>
+    <h1>Tout sa w bezwen pou jwèt ou 🔥</h1>
     <p>Achte dyaman, Booyah Pass ak lòt sèvis Free Fire. Chwazi pwodwi ou, antre ID jwè ou epi soumèt kòmand ou.</p>
     <div class="promo-pill">🎁 10% rabè ak kòd promo aktif (NOVA10)</div>
   </div>
 
+  <!-- BANYÈ REKONPANS 600+ KÒMAND NAN SEMÈN NAN -->
+  <div class="reward-banner">
+    <div class="reward-title">🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !</div>
+    <div class="reward-desc">
+      Chak jwè ki fè <strong>plis ke 600 kòmand</strong> nan semèn nan ap resevwa yon gwo rekonpans espesyal nan men NOVA DIAMOND HAITI !
+    </div>
+    <div id="weeklyLeaderboard">
+      <p style="font-size:0.78rem; color:#fde68a;">Ap chaje klasman semèn nan...</p>
+    </div>
+  </div>
+
   <div class="features">
-    <div class="feat-box"><span class="feat-icon">⚡</span>Top Up</div>
-    <div class="feat-box"><span class="feat-icon">🚀</span>Kòmand rapid</div>
+    <div class="feat-box"><span class="feat-icon">💎</span>Top Up</div>
+    <div class="feat-box"><span class="feat-icon">⚡</span>Kòmand rapid</div>
     <div class="feat-box"><span class="feat-icon">🛡️</span>Verifikasyon peman</div>
   </div>
 
@@ -121,7 +140,7 @@
     <input type="text" id="playerName" placeholder="Non jwè Free Fire">
 
     <label>ID jwè</label>
-    <input type="text" id="playerId" placeholder="Antre ID jwè ou">
+    <input type="text" id="playerId" placeholder="Antre ID jwè ou (itilize menm ID a pou konte 600 kòmand ou)">
 
     <label>Kòd promo YouTube</label>
     <input type="text" id="promoCode" placeholder="Antre kòd promo (ex: NOVA10)" oninput="updateSummary()">
@@ -132,20 +151,40 @@
 
   <div class="sec-title"><span class="step-num">3</span> Peman NatCash</div>
   <div class="natcash-box">
-    <p style="font-size: 0.85rem; color: #d1fae5;">Voye montan egzak la sou nimewo NatCash ki anba a, epi antre referans tranzaksyon an :</p>
+    <p style="font-size:0.85rem; color:#d1fae5;">Voye montan egzak la sou nimewo NatCash ki anba a, epi antre referans tranzaksyon an.</p>
     <div class="phone-num">+50956441805</div>
-    <p style="font-size: 0.8rem; color: #a7f3d0; margin-bottom: 14px;">Non reseptè: NOVA DIAMOND HAITI</p>
+    <p style="font-size:0.8rem; color:#a7f3d0; margin-bottom:14px;">Non reseptè: NOVA DIAMOND HAITI</p>
 
     <label>Referans tranzaksyon NatCash</label>
     <input type="text" id="txRef" placeholder="Nimewo / referans tranzaksyon">
 
     <button class="submit-btn" id="submitBtn" onclick="submitOrder()">✔️ SOUMÈT KÒMAND</button>
-    <p style="font-size: 0.76rem; color: #9ca3af; margin-top: 10px; line-height: 1.4;">
+    <p style="font-size:0.76rem; color:#9ca3af; margin-top:10px; line-height:1.4;">
       Kòmand lan rete an atant jiskaske administratè a verifye peman an. Livrezon estime: 5 minit apre verifikasyon peman.
     </p>
   </div>
 
   <a href="https://youtube.com" target="_blank" class="yt-btn">▶️ Abòne sou YouTube NOVA DIAMOND HAITI</a>
+
+  <!-- SEKSYON KOMANTÈ KLIYAN -->
+  <div class="sec-title" style="margin-top:24px;"><span>💬</span> Komantè kliyan yo</div>
+  <div class="box">
+    <label>Non ou</label>
+    <input type="text" id="commentName" placeholder="Ex: Davidson M.">
+
+    <label>Nòt ou</label>
+    <select id="commentRating">
+      <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ (Ekselan - Livrezon rapid)</option>
+      <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ (Trè bon)</option>
+      <option value="⭐⭐⭐">⭐⭐⭐ (Bon)</option>
+    </select>
+
+    <label>Komantè ou</label>
+    <input type="text" id="commentText" placeholder="Ekri avi ou sou sèvis la...">
+
+    <button class="submit-btn" id="commentBtn" onclick="submitComment()">💬 VOYE KOMANTÈ</button>
+    <div id="commentsList" style="margin-top:16px;"></div>
+  </div>
 </div>
 
 <!-- Admin Login Modal -->
@@ -153,11 +192,11 @@
   <div class="modal-content">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
       <h3>🔐 Aksè Administratè</h3>
-      <button onclick="closeLoginModal()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">✕</button>
+      <button onclick="closeLoginModal()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">✖</button>
     </div>
-    <label>Imèl administratè a :</label>
+    <label>Imèl administratè a</label>
     <input type="email" id="adminEmailInput" placeholder="Antre imèl ou...">
-    <label>Kòd administratè a :</label>
+    <label>Kòd administratè a</label>
     <input type="password" id="adminPassInput" placeholder="Kòd sekrè...">
     <div class="err-msg" id="loginError">❌ Imèl oswa kòd administratè a pa bon!</div>
     <button class="submit-btn" id="loginBtn" onclick="verifyAdmin()">Konekte</button>
@@ -168,12 +207,13 @@
 <div class="modal" id="adminModal">
   <div class="modal-content">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h3>⚙️ Panèl Administrasyon</h3>
+      <h3>📊 Panèl Administrasyon</h3>
       <div style="display:flex; align-items:center; gap:10px;">
-        <button onclick="logoutAdmin()" style="background:#ef4444; border:none; color:white; padding:6px 12px; border-radius:6px; font-size:0.8rem; font-weight:bold; cursor:pointer;">🚪 Dekonekte</button>
-        <button onclick="closeAdmin()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">✕</button>
+        <button onclick="logoutAdmin()" style="background:#ef4444; border:none; color:white; padding:6px 12px; border-radius:6px; font-size:0.78rem; font-weight:700; cursor:pointer;">Dekonekte</button>
+        <button onclick="closeAdmin()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">✖</button>
       </div>
     </div>
+    <div id="adminRewardAlert"></div>
     <div class="admin-tabs">
       <button class="tab-btn active" id="adm-tab-orders" onclick="switchAdminTab('orders')">📦 Kòmand yo</button>
       <button class="tab-btn" id="adm-tab-prices" onclick="switchAdminTab('prices')">💰 Chanje Pri</button>
@@ -186,12 +226,11 @@
 <script type="module">
   const fbBase = "https://" + "www." + "gstatic.com" + "/firebasejs/10.8.0/";
   const { initializeApp } = await import(fbBase + "firebase-app.js");
-  const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, setDoc, query, orderBy } = await import(fbBase + "firebase-firestore.js");
+  const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, query, orderBy } = await import(fbBase + "firebase-firestore.js");
   const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import(fbBase + "firebase-auth.js");
 
   const firebaseConfig = {
-    apiKey: "AIzaSyBTgiia920bZDmsFb61Jm9rUgY0BlkQ_a8",
-
+    apiKey: "AIzaSyBTii1a02ObZMsFb6iJm9rUgY0B1kQ_o8",
     authDomain: "nova-diamond." + "firebaseapp.com",
     projectId: "nova-diamond",
     storageBucket: "nova-diamond." + "firebasestorage.app",
@@ -210,9 +249,9 @@
     { id: "p4", cat: "dyaman", name: "1,060 Dyaman", price: 1250, icon: "💎" },
     { id: "p5", cat: "dyaman", name: "2,180 Dyaman", price: 2450, icon: "💎" },
     { id: "p6", cat: "dyaman", name: "5,600 Dyaman", price: 5900, icon: "💎" },
-    { id: "p7", cat: "pass", name: "Membership Semèn", price: 300, icon: "🎫" },
-    { id: "p8", cat: "pass", name: "Booyah Pass", price: 550, icon: "🎟️" },
-    { id: "p9", cat: "pass", name: "Membership Mwa", price: 1350, icon: "👑" },
+    { id: "p7", cat: "pass", name: "Membership Semèn", price: 300, icon: "🎟️" },
+    { id: "p8", cat: "pass", name: "Booyah Pass", price: 550, icon: "👑" },
+    { id: "p9", cat: "pass", name: "Membership Mwa", price: 1350, icon: "🎫" },
     { id: "p10", cat: "pass", name: "Level Up Pass", price: 750, icon: "⚡" }
   ];
 
@@ -226,7 +265,6 @@
     currentAdminUser = user;
   });
 
-  // Aksè sekrè Admin: peze 3 fwa rapidman sou tit NOVA DIAMOND HAITI
   let tapCount = 0;
   let tapTimer = null;
   document.getElementById('secretAdminTrigger').addEventListener('click', () => {
@@ -289,11 +327,61 @@
     box.innerHTML = `
       <strong>Pwodwi:</strong> ${prod.name}<br>
       <strong>Total pou peye:</strong> <span style="color:#f59e0b; font-weight:800;">${finalPrice.toLocaleString()} HTG</span>
-      ${hasDiscount ? '<span style="color:#10b981; font-size:0.78rem;"> (10% rabè aplike!)</span>' : ''}
+      ${hasDiscount ? `<span style="color:#10b981; font-size:0.78rem;"> (10% rabè aplike!)</span>` : ''}
     `;
   };
 
   renderProducts();
+
+  // Kalkile kòmand semèn nan (7 dènye jou yo) san konte kòmand refize yo
+  function updateWeeklyLeaderboard() {
+    const board = document.getElementById('weeklyLeaderboard');
+    const adminAlert = document.getElementById('adminRewardAlert');
+    const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+    const weeklyOrders = liveOrders.filter(o => (o.createdAt || 0) >= oneWeekAgo && o.status !== 'Refize');
+
+    const counts = {};
+    weeklyOrders.forEach(o => {
+      const pid = (o.playerId || '').trim();
+      if (!pid) return;
+      if (!counts[pid]) counts[pid] = { playerId: pid, playerName: o.playerName || 'Jwè', total: 0 };
+      counts[pid].total += 1;
+      if (o.playerName) counts[pid].playerName = o.playerName;
+    });
+
+    const sorted = Object.values(counts).sort((a, b) => b.total - a.total);
+    const winners = sorted.filter(p => p.total > 600);
+
+    if (adminAlert) {
+      if (winners.length > 0) {
+        adminAlert.innerHTML = `<div style="background:rgba(16,185,129,0.18); border:1px solid #10b981; border-radius:10px; padding:10px; margin-bottom:12px; font-size:0.82rem; color:#d1fae5;">
+          <strong>🏆 GANYAN REKONPANS SEMÈN NAN (600+ Kòmand) :</strong><br>
+          ${winners.map(w => `• ${w.playerName} (ID: <strong>${w.playerId}</strong>) — <strong>${w.total} kòmand</strong>`).join('<br>')}
+        </div>`;
+      } else {
+        adminAlert.innerHTML = '';
+      }
+    }
+
+    if (sorted.length === 0) {
+      board.innerHTML = `<div style="font-size:0.78rem; color:#fde68a; background:rgba(15,13,21,0.6); padding:8px 10px; border-radius:8px;">
+        Poko gen kòmand semèn sa a. Fè premye kòmand ou kounye a pou w kòmanse monte nan 600 !
+      </div>`;
+      return;
+    }
+
+    board.innerHTML = sorted.slice(0, 3).map((p, idx) => {
+      const pct = Math.min(100, Math.round((p.total / 600) * 100));
+      const qualified = p.total > 600;
+      return `<div class="leader-row">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span><strong>#${idx + 1} ${p.playerName}</strong> <span style="color:#9ca3af;">(ID: ${p.playerId})</span></span>
+          <span style="font-weight:800; color:${qualified ? '#10b981' : '#fbbf24'};">${p.total} / 600 ${qualified ? '🏆 REKONPANS!' : ''}</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;"></div></div>
+      </div>`;
+    }).join('');
+  }
 
   const configRef = doc(db, "settings", "catalog");
   onSnapshot(configRef, async (snap) => {
@@ -316,6 +404,7 @@
   onSnapshot(ordersQuery, (snapshot) => {
     liveOrders = snapshot.docs.map(d => ({ docId: d.id, ...d.data() }));
     renderAdminOrders();
+    updateWeeklyLeaderboard();
   }, (err) => {
     console.error("Orders sync error:", err);
   });
@@ -345,7 +434,15 @@
         date: new Date().toLocaleString(),
         createdAt: Date.now()
       });
-      alert("✅ Kòmand ou an soumèt avèk siksè! N ap livre dyaman yo nan 5 minit apre verifikasyon peman an.");
+
+      const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+      const userWeeklyCount = liveOrders.filter(o => (o.playerId || '').trim() === pid && (o.createdAt || 0) >= oneWeekAgo && o.status !== 'Refize').length + 1;
+
+      if (userWeeklyCount > 600) {
+        alert(`🎉 FELISITASYON! Ou fè ${userWeeklyCount} kòmand semèn sa a (plis ke 600)! Ou kalifye pou REKONPANS SEMÈN NAN!`);
+      } else {
+        alert(`✅ Kòmand ou an soumèt avèk siksè! Ou gen ${userWeeklyCount}/600 kòmand semèn sa a. Livrezon nan 5 minit apre verifikasyon peman.`);
+      }
       document.getElementById('txRef').value = '';
     } catch (e) {
       alert("❌ Erè pandan n ap voye kòmand lan: " + e.code);
@@ -359,6 +456,7 @@
     if (currentAdminUser) {
       renderAdminOrders();
       renderAdminPrices();
+      updateWeeklyLeaderboard();
       document.getElementById('adminModal').style.display = 'block';
       return;
     }
@@ -392,6 +490,7 @@
       closeLoginModal();
       renderAdminOrders();
       renderAdminPrices();
+      updateWeeklyLeaderboard();
       document.getElementById('adminModal').style.display = 'block';
     } catch (error) {
       errBox.textContent = "❌ Erè: " + error.code;
@@ -410,7 +509,7 @@
     try {
       await signOut(auth);
       closeAdmin();
-      alert("✅ Ou dekonekte ak siksè!");
+      alert("🔒 Ou dekonekte ak siksè!");
     } catch (error) {
       alert("❌ Erè pandan dekoneksyon an.");
     }
@@ -429,22 +528,42 @@
       list.innerHTML = '<p style="color:#9ca3af; font-size:0.88rem;">Poko gen okenn kòmand ki fèt.</p>';
       return;
     }
-    list.innerHTML = liveOrders.map(o => `
+    list.innerHTML = liveOrders.map(o => {
+      const badgeClass = o.status === 'Livre' ? 'done' : (o.status === 'Refize' ? 'refused' : 'pending');
+      return `
       <div class="order-item">
         <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
           <strong>${o.product} (${o.price} HTG)</strong>
-          <span class="status-badge ${o.status === 'Livre' ? 'done' : 'pending'}">${o.status}</span>
+          <span class="status-badge ${badgeClass}">${o.status}</span>
         </div>
         <div>Jwè: <strong>${o.playerName}</strong> | ID: <strong>${o.playerId}</strong></div>
         <div>Ref NatCash: <strong style="color:#10b981;">${o.txRef}</strong></div>
         <div style="font-size:0.74rem; color:#9ca3af; margin-top:4px;">${o.date}</div>
-        ${o.status !== 'Livre' ? `<button onclick="markDone('${o.docId}')" style="margin-top:8px; background:#10b981; color:#fff; border:none; padding:6px 10px; border-radius:6px; font-weight:700; cursor:pointer;">✔️ Make kòm Livre</button>` : ''}
-      </div>
-    `).join('');
+        <div class="adm-actions">
+          ${o.status !== 'Livre' ? `<button class="adm-btn" onclick="markDone('${o.docId}')" style="background:#10b981;">✔️ Livre</button>` : ''}
+          ${o.status !== 'Refize' ? `<button class="adm-btn" onclick="refuseOrder('${o.docId}')" style="background:#f59e0b; color:#111827;">❌ Refize</button>` : ''}
+          <button class="adm-btn" onclick="deleteOrder('${o.docId}')" style="background:#ef4444;">🗑️ Efase</button>
+        </div>
+      </div>`;
+    }).join('');
   }
 
   window.markDone = async function(docId) {
     await updateDoc(doc(db, "orders", docId), { status: 'Livre' });
+  };
+
+  window.refuseOrder = async function(docId) {
+    if (!confirm("Èske ou vle refize kòmand sa a?")) return;
+    await updateDoc(doc(db, "orders", docId), { status: 'Refize' });
+  };
+
+  window.deleteOrder = async function(docId) {
+    if (!confirm("⚠️ Èske ou sèten ou vle efase kòmand sa a nèt?")) return;
+    try {
+      await deleteDoc(doc(db, "orders", docId));
+    } catch (e) {
+      alert("❌ Erè pandan efasman an: " + e.code);
+    }
   };
 
   function renderAdminPrices() {
@@ -467,6 +586,52 @@
     });
     await setDoc(configRef, { items: updated });
     alert("✅ Tout pri yo mete ajou pou tout kliyan an tan reyèl!");
+  };
+
+  // Sistèm Komantè Kliyan an tan reyèl
+  const commentsQuery = query(collection(db, "comments"), orderBy("createdAt", "desc"));
+  onSnapshot(commentsQuery, (snapshot) => {
+    const list = document.getElementById('commentsList');
+    if (snapshot.empty) {
+      list.innerHTML = '<p style="color:#9ca3af; font-size:0.82rem; text-align:center;">Poko gen komantè. Se ou ki pou premye ekri!</p>';
+      return;
+    }
+    list.innerHTML = snapshot.docs.map(doc => {
+      const c = doc.data();
+      return `<div style="background:#0f0d15; border:1px solid #2a2538; border-radius:10px; padding:10px; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:4px;">
+          <strong>${c.name}</strong>
+          <span>${c.rating}</span>
+        </div>
+        <div style="font-size:0.84rem; color:#d1d5db;">${c.text}</div>
+      </div>`;
+    }).join('');
+  }, (err) => {
+    console.error("Comments sync error:", err);
+  });
+
+  window.submitComment = async function() {
+    const name = document.getElementById('commentName').value.trim();
+    const rating = document.getElementById('commentRating').value;
+    const text = document.getElementById('commentText').value.trim();
+    if (!name || !text) return alert("Tanpri antre non ou ak komantè ou!");
+
+    const btn = document.getElementById('commentBtn');
+    btn.disabled = true;
+    btn.textContent = "Ap voye...";
+    try {
+      await addDoc(collection(db, "comments"), {
+        name, rating, text, createdAt: Date.now()
+      });
+      document.getElementById('commentName').value = '';
+      document.getElementById('commentText').value = '';
+      alert("✅ Mèsi! Komantè ou a pibliye.");
+    } catch (e) {
+      alert("❌ Erè pandan n ap voye komantè a: " + e.code);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "💬 VOYE KOMANTÈ";
+    }
   };
 </script>
 
