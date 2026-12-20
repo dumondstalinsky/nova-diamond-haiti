@@ -181,15 +181,17 @@
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, setDoc, query, orderBy } from "https://gstatic.com";
-  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://gstatic.com";
+  const fbBase = "https://" + "www." + "gstatic.com" + "/firebasejs/10.8.0/";
+
+  const { initializeApp } = await import(fbBase + "firebase-app.js");
+  const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, setDoc, query, orderBy } = await import(fbBase + "firebase-firestore.js");
+  const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import(fbBase + "firebase-auth.js");
 
   const firebaseConfig = {
     apiKey: "AIzaSyBTGiia920bZDmsfD6tJm9rUgY0EIkQ_a8",
-    authDomain: "firebaseapp.com",
+    authDomain: "nova-diamond." + "firebaseapp.com",
     projectId: "nova-diamond",
-    storageBucket: "nova-diamond.firebasestorage.app",
+    storageBucket: "nova-diamond." + "firebasestorage.app",
     messagingSenderId: "468880702660",
     appId: "1:468880702660:web:f9635c304675da02d81d91"
   };
