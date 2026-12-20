@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NOVA DIAMOND HAITI - Free Fire Top Up</title>
+  <title>NOVA DIAMOND HAITI - Free Fire Top Up & Kont FF</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#08051d">
   <link rel="apple-touch-icon" href="icon-512.png">
@@ -49,23 +49,28 @@
     .sec-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
     .step-num { background: var(--text); color: var(--bg); width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800; }
 
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .tab-btn { background: var(--card); border: 1px solid var(--card-border); color: var(--text); padding: 11px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .tab-btn { background: var(--card); border: 1px solid var(--card-border); color: var(--text); padding: 10px 6px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
     .tab-btn.active { background: var(--purple); border-color: #a78bfa; color: #fff; }
 
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
-    .card { background: var(--card); border: 2px solid var(--card-border); border-radius: 14px; padding: 16px 12px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .card { background: var(--card); border: 2px solid var(--card-border); border-radius: 14px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
     .card.selected { border-color: #a855f7; background: #221b35; }
     .gem { font-size: 2.2rem; margin-bottom: 8px; display: block; }
-    .prod-name { font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
-    .prod-price { font-size: 1.3rem; font-weight: 800; color: var(--gold); margin-bottom: 12px; }
-    .prod-price span { font-size: 0.78rem; color: var(--text); font-weight: 600; }
-    .buy-btn { width: 100%; background: var(--purple); color: white; border: none; padding: 9px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .acc-img { width: 100%; height: 115px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--card-border); }
+    .prod-name { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .acc-desc { font-size: 0.74rem; color: var(--muted); margin-bottom: 8px; line-height: 1.3; }
+    .prod-price { font-size: 1.25rem; font-weight: 800; color: var(--gold); margin-bottom: 10px; }
+    .prod-price span { font-size: 0.76rem; color: var(--text); font-weight: 600; }
+    .buy-btn { width: 100%; background: var(--purple); color: white; border: none; padding: 9px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+
+    .sell-cta { background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); border: 1px solid #10b981; border-radius: 14px; padding: 16px; margin-bottom: 22px; text-align: center; }
+    .sell-btn { background: #10b981; color: #052e16; border: none; padding: 12px 16px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; cursor: pointer; width: 100%; margin-top: 10px; }
 
     .box { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; margin-bottom: 20px; }
     label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; color: #e5e7eb; }
-    input, select { width: 100%; background: #0f0d15; border: 1px solid var(--card-border); color: var(--text); padding: 12px; border-radius: 10px; font-size: 0.92rem; margin-bottom: 14px; }
-    input:focus, select:focus { outline: none; border-color: var(--purple); }
+    input, select, textarea { width: 100%; background: #0f0d15; border: 1px solid var(--card-border); color: var(--text); padding: 12px; border-radius: 10px; font-size: 0.92rem; margin-bottom: 14px; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--purple); }
     .hint { font-size: 0.76rem; color: var(--muted); margin-top: -8px; margin-bottom: 14px; }
     .summary-box { background: #12101a; border: 1px dashed var(--card-border); padding: 12px; border-radius: 10px; font-size: 0.88rem; color: #d1d5db; }
 
@@ -78,7 +83,7 @@
     .yt-btn { display: block; width: 100%; background: #dc2626; color: white; text-align: center; text-decoration: none; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; margin-top: 8px; }
 
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100; padding: 16px; overflow-y: auto; }
-    .modal-content { max-width: 460px; margin: 30px auto; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; }
+    .modal-content { max-width: 460px; margin: 24px auto; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; }
     .order-item { background: #0f0d15; border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 0.84rem; }
     .status-badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
     .pending { background: rgba(245, 158, 11, 0.2); color: var(--gold); }
@@ -87,9 +92,10 @@
     .adm-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .adm-btn { border: none; padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer; color: white; }
     .err-msg { color: var(--red); font-size: 0.82rem; margin-bottom: 10px; display: none; font-weight: 600; }
-    .admin-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .admin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
     .price-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #0f0d15; padding: 10px; border-radius: 8px; margin-bottom: 8px; }
     .price-row input { width: 95px; margin-bottom: 0; padding: 6px 8px; text-align: right; }
+    .preview-img { width: 100%; max-height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; display: none; border: 1px solid var(--card-border); }
   </style>
 </head>
 <body>
@@ -97,13 +103,13 @@
 <div class="container">
   <header>
     <div class="brand" id="secretAdminTrigger">💎 NOVA DIAMOND HAITI</div>
-    <div class="subtitle">FREE FIRE TOP UP • GAMING STORE</div>
+    <div class="subtitle">FREE FIRE TOP UP • VANT & ACHTE KONT FF</div>
   </header>
 
   <div class="hero">
     <div class="badge-top">BOUTIK GAMING AYISYEN</div>
     <h1>Tout sa w bezwen pou jwèt ou 🔥</h1>
-    <p>Achte dyaman, Booyah Pass ak lòt sèvis Free Fire. Chwazi pwodwi ou, antre ID jwè ou epi soumèt kòmand ou.</p>
+    <p>Achte dyaman, Booyah Pass, oswa achte ak vann kont Free Fire an tout sekirite.</p>
     <div class="promo-pill">🎁 10% rabè ak kòd promo aktif (NOVA10)</div>
   </div>
 
@@ -120,33 +126,41 @@
 
   <div class="features">
     <div class="feat-box"><span class="feat-icon">💎</span>Top Up</div>
-    <div class="feat-box"><span class="feat-icon">⚡</span>Kòmand rapid</div>
-    <div class="feat-box"><span class="feat-icon">🛡️</span>Verifikasyon peman</div>
+    <div class="feat-box"><span class="feat-icon">🎮</span>Kont FF</div>
+    <div class="feat-box"><span class="feat-icon">🛡️</span>100% Sekirize</div>
   </div>
 
   <div class="sec-title"><span class="step-num">1</span> Chwazi kategori</div>
   <div class="tabs">
     <button class="tab-btn active" id="tab-dyaman" onclick="switchTab('dyaman')">💎 Dyaman</button>
-    <button class="tab-btn" id="tab-pass" onclick="switchTab('pass')">🎟️ Pass & Abònman</button>
+    <button class="tab-btn" id="tab-pass" onclick="switchTab('pass')">🎟️ Pass</button>
+    <button class="tab-btn" id="tab-kont" onclick="switchTab('kont')">🎮 Kont FF</button>
   </div>
 
   <div class="grid" id="product-grid">
     <p style="color:#9ca3af; font-size:0.85rem;">Chajman pwodwi yo...</p>
   </div>
 
+  <!-- BOUTON POU KLIYAN KI VLE VANN KONT YO -->
+  <div class="sell-cta">
+    <div style="font-weight:800; font-size:0.98rem; color:#a7f3d0;">💸 Ou gen yon kont Free Fire ou vle vann ?</div>
+    <p style="font-size:0.8rem; color:#d1fae5; margin-top:4px;">Voye foto kont lan ak pri w vle vann li a pou nou pibliye l sou sit la !</p>
+    <button class="sell-btn" onclick="openSellModal()">📸 VANN KONT FF OU LA</button>
+  </div>
+
   <div class="sec-title"><span class="step-num">2</span> Enfòmasyon kliyan</div>
   <div class="box">
-    <label>Non kont / non jwè</label>
-    <input type="text" id="playerName" placeholder="Non jwè Free Fire">
+    <label>Non kont / non jwè (oswa WhatsApp si w ap achte kont)</label>
+    <input type="text" id="playerName" placeholder="Non jwè Free Fire oswa nimewo WhatsApp">
 
     <label>ID jwè</label>
-    <input type="text" id="playerId" placeholder="Antre ID jwè ou (itilize menm ID a pou konte 600 kòmand ou)">
+    <input type="text" id="playerId" placeholder="Antre ID jwè ou">
 
     <label>Kòd promo YouTube</label>
     <input type="text" id="promoCode" placeholder="Antre kòd promo (ex: NOVA10)" oninput="updateSummary()">
     <div class="hint">Gade videyo sou chanèl YouTube NOVA DIAMOND HAITI pou jwenn kòd promo.</div>
 
-    <div class="summary-box" id="summaryText">Chwazi yon pwodwi pou wè pri a.</div>
+    <div class="summary-box" id="summaryText">Chwazi yon pwodwi oswa yon kont FF pou wè pri a.</div>
   </div>
 
   <div class="sec-title"><span class="step-num">3</span> Peman NatCash</div>
@@ -187,6 +201,45 @@
   </div>
 </div>
 
+<!-- MODAL POU KLIYAN VANN KONT YO -->
+<div class="modal" id="sellAccountModal">
+  <div class="modal-content">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3>📸 Vann Kont Free Fire ou</h3>
+      <button onclick="closeSellModal()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">✖</button>
+    </div>
+    <p style="font-size:0.8rem; color:#9ca3af; margin-bottom:12px;">
+      Voye foto kont lan ak pri ou vle vann li a. Administratè a ap verifye l epi mete l an vant sou sit la.
+    </p>
+    <label>Non ou</label>
+    <input type="text" id="sellName" placeholder="Non konplè ou">
+
+    <label>Nimewo WhatsApp ou</label>
+    <input type="text" id="sellWhatsapp" placeholder="+509...">
+
+    <label>Tit kont lan (Nivo, Evo Gun, Elite Pass...)</label>
+    <input type="text" id="sellTitle" placeholder="Ex: Kont Nivo 68 + 4 Evo Max">
+
+    <label>Pri ou vle vann kont lan (nan HTG)</label>
+    <input type="number" id="sellPrice" placeholder="Ex: 3500">
+
+    <label>Foto kont lan (Pwofil / Koleksyon)</label>
+    <input type="file" id="sellPhotoInput" accept="image/*" onchange="previewImage(this, 'sellPreview')">
+    <img id="sellPreview" class="preview-img" alt="Aperçu kont">
+
+    <button class="submit-btn" id="sellSubmitBtn" style="background:#10b981; color:#052e16;" onclick="submitAccountForSale()">🚀 VOYE KONT LAN POU METE SOU SIT LA</button>
+  </div>
+</div>
+
+<!-- MODAL POU GADE FOTO KONT LAN AN GWO -->
+<div class="modal" id="photoZoomModal" onclick="this.style.display='none'">
+  <div class="modal-content" style="text-align:center;">
+    <img id="zoomedImg" style="width:100%; border-radius:10px; margin-bottom:10px;" alt="Kont FF">
+    <div id="zoomedCaption" style="font-size:0.88rem; color:#e5e7eb; margin-bottom:10px;"></div>
+    <button class="submit-btn" onclick="document.getElementById('photoZoomModal').style.display='none'">Fèmen foto a</button>
+  </div>
+</div>
+
 <!-- Admin Login Modal -->
 <div class="modal" id="loginModal">
   <div class="modal-content">
@@ -215,10 +268,12 @@
     </div>
     <div id="adminRewardAlert"></div>
     <div class="admin-tabs">
-      <button class="tab-btn active" id="adm-tab-orders" onclick="switchAdminTab('orders')">📦 Kòmand yo</button>
-      <button class="tab-btn" id="adm-tab-prices" onclick="switchAdminTab('prices')">💰 Chanje Pri</button>
+      <button class="tab-btn active" id="adm-tab-orders" onclick="switchAdminTab('orders')">📦 Kòmand</button>
+      <button class="tab-btn" id="adm-tab-accounts" onclick="switchAdminTab('accounts')">🎮 Kont FF</button>
+      <button class="tab-btn" id="adm-tab-prices" onclick="switchAdminTab('prices')">💰 Pri</button>
     </div>
     <div id="adminOrdersView"></div>
+    <div id="adminAccountsView" style="display:none;"></div>
     <div id="adminPricesView" style="display:none;"></div>
   </div>
 </div>
@@ -229,8 +284,9 @@
   const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, query, orderBy } = await import(fbBase + "firebase-firestore.js");
   const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import(fbBase + "firebase-auth.js");
 
+  // Kle Firebase orijinal ou a (korije)
   const firebaseConfig = {
-    apiKey: "AIzaSyBTii1a02ObZMsFb6iJm9rUgY0B1kQ_o8",
+    apiKey: "AIzaSyBTli1a02ObZMsFb6iJm9rUgY0B1kQ_o8",
     authDomain: "nova-diamond." + "firebaseapp.com",
     projectId: "nova-diamond",
     storageBucket: "nova-diamond." + "firebasestorage.app",
@@ -256,6 +312,7 @@
   ];
 
   let allProducts = [...defaultProducts];
+  let liveAccounts = [];
   let currentCat = 'dyaman';
   let selectedProdId = null;
   let liveOrders = [];
@@ -264,6 +321,48 @@
   onAuthStateChanged(auth, (user) => {
     currentAdminUser = user;
   });
+
+  // Konpresyon foto otomatik pou sove nan Firebase rapidman
+  function compressImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 650;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window.previewImage = function(input, previewId) {
+    const prev = document.getElementById(previewId);
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        prev.src = e.target.result;
+        prev.style.display = 'block';
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  };
+
+  window.zoomPhoto = function(src, title, price) {
+    document.getElementById('zoomedImg').src = src;
+    document.getElementById('zoomedCaption').innerHTML = `<strong>${title}</strong> — <span style="color:#f59e0b;">${Number(price).toLocaleString()} HTG</span>`;
+    document.getElementById('photoZoomModal').style.display = 'block';
+  };
 
   let tapCount = 0;
   let tapTimer = null;
@@ -280,6 +379,32 @@
 
   window.renderProducts = function() {
     const grid = document.getElementById('product-grid');
+    if (currentCat === 'kont') {
+      const approved = liveAccounts.filter(a => a.status === 'Pibliye');
+      if (approved.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:16px; text-align:center; font-size:0.84rem; color:#9ca3af;">
+          Poko gen kont FF an vant kounye a. Ou ka klike sou bouton vèt ki anba a pou w mete kont pa w an vant !
+        </div>`;
+        return;
+      }
+      grid.innerHTML = approved.map(acc => {
+        const accKey = 'acc_' + acc.docId;
+        return `
+        <div class="card ${selectedProdId === accKey ? 'selected' : ''}" onclick="selectProduct('${accKey}')">
+          <div>
+            ${acc.photo ? `<img src="${acc.photo}" class="acc-img" onclick="event.stopPropagation(); zoomPhoto('${acc.photo}', '${acc.title.replace(/'/g, "\\'")}', ${acc.price})" alt="Kont FF">` : `<span class="gem">🎮</span>`}
+            <div class="prod-name">${acc.title}</div>
+            <div class="acc-desc">${acc.desc || 'Kont Free Fire verifye'}</div>
+          </div>
+          <div>
+            <div class="prod-price">${Number(acc.price).toLocaleString()} <span>HTG</span></div>
+            <button class="buy-btn">🛒 Achte Kont</button>
+          </div>
+        </div>`;
+      }).join('');
+      return;
+    }
+
     const filtered = allProducts.filter(p => p.cat === currentCat);
     grid.innerHTML = filtered.map(p => `
       <div class="card ${selectedProdId === p.id ? 'selected' : ''}" onclick="selectProduct('${p.id}')">
@@ -295,6 +420,7 @@
     currentCat = cat;
     document.getElementById('tab-dyaman').classList.toggle('active', cat === 'dyaman');
     document.getElementById('tab-pass').classList.toggle('active', cat === 'pass');
+    document.getElementById('tab-kont').classList.toggle('active', cat === 'kont');
     renderProducts();
   };
 
@@ -305,12 +431,20 @@
   };
 
   function getSelectedProduct() {
+    if (!selectedProdId) return null;
+    if (selectedProdId.startsWith('acc_')) {
+      const docId = selectedProdId.replace('acc_', '');
+      const acc = liveAccounts.find(a => a.docId === docId);
+      if (!acc) return null;
+      return { id: selectedProdId, name: 'Kont FF: ' + acc.title, price: acc.price, isAccount: true };
+    }
     return allProducts.find(p => p.id === selectedProdId) || null;
   }
 
   function getFinalPrice() {
     const prod = getSelectedProduct();
     if (!prod) return 0;
+    if (prod.isAccount) return Number(prod.price);
     const code = document.getElementById('promoCode').value.trim().toUpperCase();
     return code === 'NOVA10' ? Math.round(Number(prod.price) * 0.9) : Number(prod.price);
   }
@@ -319,7 +453,7 @@
     const box = document.getElementById('summaryText');
     const prod = getSelectedProduct();
     if (!prod) {
-      box.innerHTML = "Chwazi yon pwodwi pou wè pri a.";
+      box.innerHTML = "Chwazi yon pwodwi oswa yon kont FF pou wè pri a.";
       return;
     }
     const finalPrice = getFinalPrice();
@@ -333,7 +467,61 @@
 
   renderProducts();
 
-  // Kalkile kòmand semèn nan (7 dènye jou yo) san konte kòmand refize yo
+  // Modal pou kliyan vann kont
+  window.openSellModal = function() {
+    document.getElementById('sellAccountModal').style.display = 'block';
+  };
+  window.closeSellModal = function() {
+    document.getElementById('sellAccountModal').style.display = 'none';
+  };
+
+  window.submitAccountForSale = async function() {
+    const sellerName = document.getElementById('sellName').value.trim();
+    const sellerWhatsapp = document.getElementById('sellWhatsapp').value.trim();
+    const title = document.getElementById('sellTitle').value.trim();
+    const price = Number(document.getElementById('sellPrice').value);
+    const photoFile = document.getElementById('sellPhotoInput').files[0];
+
+    if (!sellerName || !sellerWhatsapp || !title || !price) {
+      return alert("Tanpri ranpli non ou, WhatsApp ou, tit kont lan ak pri a!");
+    }
+    if (!photoFile) {
+      return alert("Tanpri chwazi yon foto kont Free Fire ou a!");
+    }
+
+    const btn = document.getElementById('sellSubmitBtn');
+    btn.disabled = true;
+    btn.textContent = "Ap voye foto ak kont lan...";
+
+    try {
+      const compressedPhoto = await compressImageFile(photoFile);
+      await addDoc(collection(db, "accounts"), {
+        sellerName,
+        sellerWhatsapp,
+        title,
+        desc: `Vandè: ${sellerName}`,
+        price,
+        photo: compressedPhoto,
+        status: 'An atant',
+        createdAt: Date.now()
+      });
+      alert("✅ Kont ou an voye bay administratè a! Lè l verifye foto a ak pri a, l ap pibliye l sou sit la.");
+      document.getElementById('sellName').value = '';
+      document.getElementById('sellWhatsapp').value = '';
+      document.getElementById('sellTitle').value = '';
+      document.getElementById('sellPrice').value = '';
+      document.getElementById('sellPhotoInput').value = '';
+      document.getElementById('sellPreview').style.display = 'none';
+      closeSellModal();
+    } catch (e) {
+      alert("❌ Erè pandan n ap voye kont lan: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🚀 VOYE KONT LAN POU METE SOU SIT LA";
+    }
+  };
+
+  // Klasman 600+ kòmand semèn nan
   function updateWeeklyLeaderboard() {
     const board = document.getElementById('weeklyLeaderboard');
     const adminAlert = document.getElementById('adminRewardAlert');
@@ -400,6 +588,16 @@
     renderProducts();
   });
 
+  // Koute Kont FF an tan reyèl
+  const accountsQuery = query(collection(db, "accounts"), orderBy("createdAt", "desc"));
+  onSnapshot(accountsQuery, (snapshot) => {
+    liveAccounts = snapshot.docs.map(d => ({ docId: d.id, ...d.data() }));
+    renderProducts();
+    renderAdminAccounts();
+  }, (err) => {
+    console.error("Accounts sync error:", err);
+  });
+
   const ordersQuery = query(collection(db, "orders"), orderBy("createdAt", "desc"));
   onSnapshot(ordersQuery, (snapshot) => {
     liveOrders = snapshot.docs.map(d => ({ docId: d.id, ...d.data() }));
@@ -415,7 +613,7 @@
     const pid = document.getElementById('playerId').value.trim();
     const ref = document.getElementById('txRef').value.trim();
 
-    if (!prod) return alert("Tanpri chwazi yon pwodwi dabò!");
+    if (!prod) return alert("Tanpri chwazi yon pwodwi oswa yon kont dabò!");
     if (!name || !pid) return alert("Tanpri antre non jwè ou ak ID jwè ou!");
     if (!ref) return alert("Tanpri antre nimewo referans tranzaksyon NatCash la!");
 
@@ -455,6 +653,7 @@
   window.openLoginModal = function() {
     if (currentAdminUser) {
       renderAdminOrders();
+      renderAdminAccounts();
       renderAdminPrices();
       updateWeeklyLeaderboard();
       document.getElementById('adminModal').style.display = 'block';
@@ -489,6 +688,7 @@
       await signInWithEmailAndPassword(auth, email, pass);
       closeLoginModal();
       renderAdminOrders();
+      renderAdminAccounts();
       renderAdminPrices();
       updateWeeklyLeaderboard();
       document.getElementById('adminModal').style.display = 'block';
@@ -517,8 +717,10 @@
 
   window.switchAdminTab = function(tab) {
     document.getElementById('adm-tab-orders').classList.toggle('active', tab === 'orders');
+    document.getElementById('adm-tab-accounts').classList.toggle('active', tab === 'accounts');
     document.getElementById('adm-tab-prices').classList.toggle('active', tab === 'prices');
     document.getElementById('adminOrdersView').style.display = tab === 'orders' ? 'block' : 'none';
+    document.getElementById('adminAccountsView').style.display = tab === 'accounts' ? 'block' : 'none';
     document.getElementById('adminPricesView').style.display = tab === 'prices' ? 'block' : 'none';
   };
 
@@ -547,6 +749,94 @@
       </div>`;
     }).join('');
   }
+
+  // Panèl Admin pou ajoute foto kont FF dirèkteman oswa apwouve kont kliyan yo
+  function renderAdminAccounts() {
+    const view = document.getElementById('adminAccountsView');
+    const addForm = `
+      <div style="background:#0f0d15; border:1px solid #4c1d95; border-radius:10px; padding:12px; margin-bottom:14px;">
+        <div style="font-weight:700; font-size:0.88rem; color:#c4b5fd; margin-bottom:8px;">➕ Ajoute yon Kont FF ak Foto sou sit la</div>
+        <input type="text" id="admAccTitle" placeholder="Tit kont lan (ex: Kont Nivo 70 + Ak47 Max)" style="margin-bottom:8px; padding:9px;">
+        <input type="text" id="admAccDesc" placeholder="Deskripsyon (ex: Booyah Pass, 15 Emote...)" style="margin-bottom:8px; padding:9px;">
+        <input type="number" id="admAccPrice" placeholder="Pri an HTG (ex: 4500)" style="margin-bottom:8px; padding:9px;">
+        <label style="font-size:0.78rem;">📸 Chwazi foto kont lan :</label>
+        <input type="file" id="admAccPhoto" accept="image/*" onchange="previewImage(this, 'admAccPreview')" style="margin-bottom:8px; padding:8px;">
+        <img id="admAccPreview" class="preview-img" alt="Aperçu">
+        <button class="submit-btn" id="admAddAccBtn" onclick="adminPublishAccount()" style="padding:10px; font-size:0.86rem;">📸 PIBLIYE KONT SA A SOU SIT LA</button>
+      </div>
+    `;
+
+    if (liveAccounts.length === 0) {
+      view.innerHTML = addForm + '<p style="color:#9ca3af; font-size:0.85rem;">Poko gen okenn kont FF sou lis la.</p>';
+      return;
+    }
+
+    const listHtml = liveAccounts.map(acc => {
+      const badgeClass = acc.status === 'Pibliye' ? 'done' : (acc.status === 'Refize' ? 'refused' : 'pending');
+      return `
+      <div class="order-item">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <strong>${acc.title} (${Number(acc.price).toLocaleString()} HTG)</strong>
+          <span class="status-badge ${badgeClass}">${acc.status}</span>
+        </div>
+        ${acc.photo ? `<img src="${acc.photo}" style="width:100%; max-height:140px; object-fit:cover; border-radius:8px; margin-bottom:6px;">` : ''}
+        <div style="font-size:0.78rem; color:#d1d5db;">${acc.desc || ''}</div>
+        ${acc.sellerWhatsapp ? `<div style="font-size:0.78rem; color:#10b981;">WhatsApp Vandè: <strong>${acc.sellerWhatsapp}</strong></div>` : ''}
+        <div class="adm-actions">
+          ${acc.status !== 'Pibliye' ? `<button class="adm-btn" onclick="approveAccount('${acc.docId}')" style="background:#10b981;">✅ Pibliye sou sit</button>` : ''}
+          ${acc.status !== 'Refize' ? `<button class="adm-btn" onclick="refuseAccount('${acc.docId}')" style="background:#f59e0b; color:#111827;">❌ Refize</button>` : ''}
+          <button class="adm-btn" onclick="deleteAccount('${acc.docId}')" style="background:#ef4444;">🗑️ Efase</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    view.innerHTML = addForm + listHtml;
+  }
+
+  window.adminPublishAccount = async function() {
+    const title = document.getElementById('admAccTitle').value.trim();
+    const desc = document.getElementById('admAccDesc').value.trim();
+    const price = Number(document.getElementById('admAccPrice').value);
+    const photoFile = document.getElementById('admAccPhoto').files[0];
+
+    if (!title || !price) return alert("Tanpri antre tit kont lan ak pri a!");
+    if (!photoFile) return alert("Tanpri chwazi yon foto pou kont lan!");
+
+    const btn = document.getElementById('admAddAccBtn');
+    btn.disabled = true;
+    btn.textContent = "Ap pibliye...";
+
+    try {
+      const compressedPhoto = await compressImageFile(photoFile);
+      await addDoc(collection(db, "accounts"), {
+        title,
+        desc: desc || "Kont Free Fire verifye pa NOVA DIAMOND",
+        price,
+        photo: compressedPhoto,
+        status: 'Pibliye',
+        createdAt: Date.now()
+      });
+      alert("✅ Kont FF la ak foto li pibliye sou sit la!");
+    } catch (e) {
+      alert("❌ Erè: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "📸 PIBLIYE KONT SA A SOU SIT LA";
+    }
+  };
+
+  window.approveAccount = async function(docId) {
+    await updateDoc(doc(db, "accounts", docId), { status: 'Pibliye' });
+  };
+
+  window.refuseAccount = async function(docId) {
+    await updateDoc(doc(db, "accounts", docId), { status: 'Refize' });
+  };
+
+  window.deleteAccount = async function(docId) {
+    if (!confirm("⚠️ Èske ou vle efase kont sa a nèt?")) return;
+    await deleteDoc(doc(db, "accounts", docId));
+  };
 
   window.markDone = async function(docId) {
     await updateDoc(doc(db, "orders", docId), { status: 'Livre' });
