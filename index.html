@@ -233,7 +233,8 @@ input[type=checkbox]{width:auto}
       <!-- CHAN POU JWÈT KI GEN UID -->
       <div id="uidInputGroup">
         <label id="uidLabel">ID Jwè (UID)</label>
-        <input id="playerId" placeholder="Antre UID jwè ou a">
+        <input id="playerId" type="number" inputmode="numeric" placeholder="Antre UID jwè ou a" oninput="checkUidFormat()">
+        <div id="uidCheckBadge" style="font-size:.75rem;margin:-4px 0 8px;display:none"></div>
       </div>
 
       <!-- CHAN POU JWÈT KI PA GEN UID (EX: DLS, FC MOBILE, EFOOTBALL) -->
@@ -246,8 +247,8 @@ input[type=checkbox]{width:auto}
         <input type="text" id="gameAccountPass" placeholder="Antre modpas kont jwèt la">
       </div>
 
-      <label>Non jwè / WhatsApp</label>
-      <input id="playerName" placeholder="Non nan jwèt la oswa +509...">
+      <label>Nimewo WhatsApp ou (Pou suiv livrezon an)</label>
+      <input id="playerName" type="tel" placeholder="+509...">
 
       <label>Kòd Promo YouTube (opsyonèl)</label>
       <input id="promoCode" placeholder="Antre kòd ou jwenn nan videyo YouTube la" oninput="updateSummary()">
@@ -682,6 +683,21 @@ $("secretAdminTrigger").onclick = () => {
   setTimeout(() => tapCount = 0, 2000);
 };
 
+// Verifikasyon otomatik si fòma UID a bon (8 a 13 chif)
+window.checkUidFormat = () => {
+  const val = $("playerId").value.trim();
+  const badge = $("uidCheckBadge");
+  if (!val) { badge.style.display = "none"; return; }
+  badge.style.display = "block";
+  if (/^\d{8,13}$/.test(val)) {
+    badge.style.color = "var(--green)";
+    badge.textContent = "✅ Fòma UID sa a valid (" + val.length + " chif) — Li pare pou resevwa Top Up!";
+  } else {
+    badge.style.color = "var(--red)";
+    badge.textContent = "⚠️ UID a dwe gen ant 8 ak 13 chif sèlman (san lèt ni espas).";
+  }
+};
+
 window.renderGamesGrid = () => {
   const container = $("gamesGridContainer");
   if (!container) return;
@@ -829,14 +845,14 @@ function finalPrice() {
 
 window.renderProducts = () => {
   const grid = $("product-grid");
-  const arr = allProducts.filter(p => (p.game || p.cat) === activeGame);
+  const arr = allProducts.filter(p => (p.game || p.cat || "ff") === activeGame);
   if (!arr.length) {
     grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:20px">Poko gen pake pou jwèt sa a. Administratè a ap ajoute yo talè!</p>`;
     return;
   }
   grid.innerHTML = arr.map(p => `
     <div class="card ${selectedProdId === p.id ? "selected" : ""}" onclick="selectProduct('${esc(p.id)}')">
-      <span class="gem">${esc(p.icon || "💎")}</span>
+      <span class="gem">${esc(p.icon || (activeGame === "bs" ? "🪙" : "💎"))}</span>
       <div class="prod-name">${esc(p.name)}</div>
       <div class="prod-price">${Number(p.price).toLocaleString()} <span>HTG</span></div>
       <button class="buy-btn">${selectedProdId === p.id ? "✓ Chwazi" : "Chwazi"}</button>
@@ -874,7 +890,7 @@ window.submitOrder = async () => {
   const p = selected();
   if (!p) return alert("Tanpri chwazi yon pake anvan!");
   const gObj = allGames.find(x => x.id === activeGame) || { inputType: "uid" };
-  const name = $("playerName").value.trim();
+  const whatsapp = $("playerName").value.trim();
 
   let accountInfo = "";
   if (p.isAccount) {
@@ -887,10 +903,10 @@ window.submitOrder = async () => {
     accountInfo = `${lType} | ${lEmail} | Pass: ${lPass}`;
   } else {
     const uid = $("playerId").value.trim();
-    if (!uid) return alert("Antre ID jwè (UID) ou a.");
+    if (!/^\d{8,13}$/.test(uid)) return alert("❌ UID a pa valid. Li dwe gen ant 8 ak 13 chif.");
     accountInfo = uid;
   }
-  if (!name) return alert("Antre non jwè a oswa nimewo WhatsApp ou.");
+  if (!whatsapp) return alert("Antre nimewo WhatsApp ou pou nou ka kontakte w si sa nesesè.");
 
   const price = finalPrice();
   const bal = getUserBalance();
@@ -913,7 +929,7 @@ window.submitOrder = async () => {
       productName: p.name,
       price,
       playerId: accountInfo,
-      playerName: name,
+      playerName: whatsapp,
       promoUsed: price < Number(p.price) ? $("promoCode").value.trim().toUpperCase() : "",
       referredBy: (isFirstOrder && refBy && refBy !== auth.currentUser.uid) ? refBy : "",
       status: "An atant",
@@ -925,11 +941,12 @@ window.submitOrder = async () => {
       await updateDoc(doc(db, "accounts", p.accDocId), { status: "Vann" });
     }
 
-    notifyAdmin("🚀 Nouvo Kòmand: " + p.name, `Jwè: ${name}\nKont/UID: ${accountInfo}\nPwodwi: ${p.name}\nPri: ${price} HTG`);
+    notifyAdmin("🚀 Nouvo Kòmand: " + p.name, `WhatsApp: ${whatsapp}\nKont/UID: ${accountInfo}\nPwodwi: ${p.name}\nPri: ${price} HTG`);
     const waNum = (site.whatsapp || site.natcash || "+50956441805").replace(/\D/g, "");
-    const waUrl = "https://" + "wa.me/" + waNum + "?text=" + encodeURIComponent(`Bonjou NOVA DIAMOND, mwen fèk pase kòmand:\nPake: ${p.name}\nUID/Kont: ${accountInfo}\nNon: ${name}`);
+    const waUrl = "https://" + "wa.me/" + waNum + "?text=" + encodeURIComponent(`Bonjou NOVA DIAMOND, mwen fèk pase kòmand:\nPake: ${p.name}\nUID/Kont: ${accountInfo}\nWhatsApp: ${whatsapp}`);
     selectedProdId = null;
     $("playerId").value = "";
+    $("uidCheckBadge").style.display = "none";
     $("gameAccountEmail").value = "";
     $("gameAccountPass").value = "";
     renderProducts();
@@ -1205,7 +1222,8 @@ window.addNewProdAdmin = async () => {
   const game = $("newProdGame").value;
   const name = $("newProdName").value.trim();
   const price = Number($("newProdPrice").value);
-  const icon = $("newProdIcon").value.trim() || "💎";
+  const defaultIcon = game === "bs" ? "🪙" : "💎";
+  const icon = $("newProdIcon").value.trim() || defaultIcon;
   if (!name || !price) return alert("Antre non pake a ak pri li.");
   const updated = [...allProducts, { id: "p_" + Date.now(), game, name, price, icon }];
   await setDoc(catalogRef, { items: updated, games: allGames }, { merge: true });
@@ -1235,7 +1253,7 @@ function renderAllAdmin() {
   $("adminOrdersView").innerHTML = liveOrders.map(o => `
     <div class="order-item">
       <b>${esc(o.productName)}</b> (${Number(o.price).toLocaleString()} HTG)<br>
-      UID/Kont: <b>${esc(o.playerId)}</b> • ${esc(o.playerName)}<br>
+      UID/Kont: <b>${esc(o.playerId)}</b> • WhatsApp: ${esc(o.playerName)}<br>
       Estati: <b>${esc(o.status)}</b>
       <div class="adm-actions">
         <button class="adm-btn" style="background:#059669" onclick="updDocStatus('orders','${o.docId}','Livre')">✓ Livre</button>
@@ -1285,7 +1303,7 @@ function renderAllAdmin() {
     ${allProducts.map((p, i) => `
       <div class="edit-prod-card">
         <div class="edit-prod-row">
-          <input id="picon_${i}" value="${esc(p.icon || "💎")}" style="width:52px;text-align:center">
+          <input id="picon_${i}" value="${esc(p.icon || (p.game === "bs" ? "🪙" : "💎"))}" style="width:52px;text-align:center">
           <input id="pname_${i}" value="${esc(p.name)}" style="flex:1">
           <button class="adm-btn" style="background:#dc2626" onclick="delProdAdmin(${i})">🗑️</button>
         </div>
@@ -1299,12 +1317,14 @@ function renderAllAdmin() {
     <button class="submit-btn" onclick="saveCatalogPrices()">💾 Anrejistre Tout Modifikasyon Yo</button>
 
     <div class="edit-prod-card" style="margin-top:12px">
-      <b style="font-size:.8rem">➕ Ajoute yon Nouvo Pake Dyaman / Coins</b>
-      <select id="newProdGame">${allGames.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
-      <input id="newProdName" placeholder="Non pake a (ex: 500 Gems DLS)">
+      <b style="font-size:.8rem">➕ Ajoute yon Nouvo Pake Dyaman / Gold / Coins</b>
+      <select id="newProdGame" onchange="$('newProdIcon').value = this.value === 'bs' ? '🪙' : '💎'">
+        ${allGames.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}
+      </select>
+      <input id="newProdName" placeholder="Non pake a (ex: 500 Gold BS)">
       <div class="edit-prod-row">
         <input id="newProdPrice" type="number" placeholder="Pri (HTG)">
-        <input id="newProdIcon" placeholder="Ikòn (💎)" style="width:85px">
+        <input id="newProdIcon" value="💎" style="width:85px;text-align:center">
       </div>
       <button class="adm-btn" style="background:#059669;width:100%" onclick="addNewProdAdmin()">➕ Ajoute Pake Sa a</button>
     </div>
@@ -1372,7 +1392,9 @@ onSnapshot(catalogRef, snap => {
   if (snap.exists()) {
     const d = snap.data();
     if (Array.isArray(d.games) && d.games.length) allGames = d.games;
-    if (Array.isArray(d.items) && d.items.length) allProducts = d.items;
+    if (Array.isArray(d.items) && d.items.length) {
+      allProducts = d.items.map(p => ({ ...p, game: p.game || p.cat || "ff" }));
+    }
     renderGamesGrid();
     renderProducts();
   }
