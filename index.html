@@ -230,14 +230,12 @@ input[type=checkbox]{width:auto}
         ⚠️ Ou ka wè tout pri yo anlè a, men fòk ou rechaje kont ou (+ HTG) pou pase kòmand.
       </div>
 
-      <!-- CHAN POU JWÈT KI GEN UID -->
       <div id="uidInputGroup">
         <label id="uidLabel">ID Jwè (UID)</label>
         <input id="playerId" type="number" inputmode="numeric" placeholder="Antre UID jwè ou a" oninput="checkUidFormat()">
         <div id="uidCheckBadge" style="font-size:.75rem;margin:-4px 0 8px;display:none"></div>
       </div>
 
-      <!-- CHAN POU JWÈT KI PA GEN UID (EX: DLS, FC MOBILE, EFOOTBALL) -->
       <div id="loginInputGroup" style="display:none">
         <label id="loginMethodLabel">Kalite Kont (Konami ID / EA / Google / Facebook)</label>
         <input id="gameLoginType" placeholder="Egzanp: Google, Konami ID, Facebook...">
@@ -260,12 +258,10 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- BOUTON WHATSAPP FLOTAN POU ÈD -->
 <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="wa-float" id="waFloatBtn">
   💬 Bezwen Èd ?
 </a>
 
-<!-- MENU 3 BA -->
 <div class="drawer-backdrop" id="drawerBackdrop" onclick="if(event.target===this)closeDrawer()">
   <div class="drawer">
     <div class="drawer-head">
@@ -275,17 +271,17 @@ input[type=checkbox]{width:auto}
     <button class="drawer-item" onclick="closeDrawer();openClientAuth()">👤 Kont Mwen (Google / Imèl)</button>
     <button class="drawer-item drawer-ref" onclick="closeDrawer();openReferralModal()">🎁 Envite Zanmi (Genyen HTG)</button>
     <button class="drawer-item" onclick="closeDrawer();openRechargeModal()">💳 Rechaje Balans (+ HTG)</button>
-    <button class="drawer-item" onclick="closeDrawer();openTutorialModal()">🎬 Gid Anime : Kijan pou w Top Up</button>
+    <button class="drawer-item" onclick="closeDrawer();openTutorialModal()">🎬 Videyo : Kijan pou w Top Up</button>
     <button class="drawer-item" onclick="closeDrawer();openBuyAccountsModal()">🎮 Achte Kont Free Fire</button>
     <button class="drawer-item" onclick="closeDrawer();openSellModal()">📸 Vann Kont Free Fire Ou</button>
     <button class="drawer-item" onclick="closeDrawer();openCommentsModal()">💬 Komantè Kliyan Yo</button>
     <button class="drawer-item" onclick="closeDrawer();openMyHistoryModal()">📜 Istorik Rechaj & Kòmand</button>
     <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="drawer-item" id="drawerWaLink" style="border-color:#25D366">🟢 Kontakte Sipò WhatsApp</a>
     <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="drawer-item drawer-yt" id="drawerYtLink">▶️ Chanèl YouTube (Kòd Promo)</a>
+    <button class="drawer-item" style="margin-top:auto;border-color:#7c3aed" onclick="closeDrawer();openLoginModal()">🔐 Panèl Administratè</button>
   </div>
 </div>
 
-<!-- MODAL ENVITE ZANMI -->
 <div class="modal" id="referralModal">
   <div class="modal-content">
     <div class="modal-head">
@@ -307,13 +303,13 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- MODAL GID ANIME TITORYÈL -->
 <div class="modal" id="tutorialModal">
   <div class="modal-content">
     <div class="modal-head">
       <h3>🎬 Kijan pou w Top Up sou Sit la</h3>
       <button class="close-btn" onclick="closeModal('tutorialModal')">✖</button>
     </div>
+    <div id="customTutVideoBox" style="display:none;position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-bottom:10px;background:#000"></div>
     <div class="anim-guide">
       <div class="anim-step active" id="animStep1">
         <div style="font-size:2.6rem;margin-bottom:6px">🎮 ➔ 💎</div>
@@ -342,7 +338,6 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- MODAL KONEKSYON KLIYAN -->
 <div class="modal" id="clientAuthModal">
   <div class="modal-content">
     <div class="modal-head">
@@ -361,7 +356,6 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- MODAL RECHAJE -->
 <div class="modal" id="rechargeModal">
   <div class="modal-content">
     <div class="modal-head">
@@ -386,7 +380,6 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- MODAL ACHTE KONT FF -->
 <div class="modal" id="buyAccountsModal">
   <div class="modal-content">
     <div class="modal-head">
@@ -397,7 +390,6 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- MODAL VANN KONT FF -->
 <div class="modal" id="sellAccountModal">
   <div class="modal-content">
     <div class="modal-head">
@@ -414,7 +406,6 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- MODAL KOMANTÈ -->
 <div class="modal" id="commentsModal">
   <div class="modal-content">
     <div class="modal-head">
@@ -429,7 +420,6 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- MODAL ISTORIK -->
 <div class="modal" id="historyModal">
   <div class="modal-content">
     <div class="modal-head">
@@ -440,7 +430,6 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- ZOOM PHOTO -->
 <div class="modal" id="photoZoomModal" onclick="this.style.display='none'">
   <div class="modal-content">
     <img id="zoomedImg" style="width:100%;border-radius:10px" alt="Kont FF">
@@ -449,7 +438,6 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- LOGIN ADMIN -->
 <div class="modal" id="loginModal">
   <div class="modal-content">
     <div class="modal-head">
@@ -463,7 +451,6 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- PANÈL ADMIN -->
 <div class="modal" id="adminModal">
   <div class="modal-content">
     <div class="modal-head">
@@ -557,6 +544,7 @@ let site = {
   natcash: "+50956441805",
   whatsapp: "+50956441805",
   youtube: "https://" + "www.youtube" + ".com/@novadiamondayiti",
+  tutorialVideo: "",
   adminOnline: true,
   refBonus: 50,
   promoCode: "NOVA10",
@@ -601,6 +589,18 @@ window.showAnimStep = n => {
   [1, 2, 3].forEach(i => $("animStep" + i).classList.toggle("active", i === n));
 };
 window.openTutorialModal = () => {
+  const box = $("customTutVideoBox");
+  let vid = (site.tutorialVideo || "").trim();
+  if (vid) {
+    if (vid.includes("watch?v=")) vid = vid.replace("watch?v=", "embed/").split("&")[0];
+    else if (vid.includes("youtu.be/")) vid = "https://" + "www.youtube" + ".com/embed/" + vid.split("youtu.be/")[1].split("?")[0];
+    else if (vid.includes("/shorts/")) vid = "https://" + "www.youtube" + ".com/embed/" + vid.split("/shorts/")[1].split("?")[0];
+    box.innerHTML = `<iframe src="${esc(vid)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allowfullscreen></iframe>`;
+    box.style.display = "block";
+  } else {
+    box.style.display = "none";
+    box.innerHTML = "";
+  }
   let step = 1;
   showAnimStep(1);
   clearInterval(animTimer);
@@ -683,7 +683,6 @@ $("secretAdminTrigger").onclick = () => {
   setTimeout(() => tapCount = 0, 2000);
 };
 
-// Verifikasyon otomatik si fòma UID a bon (8 a 13 chif)
 window.checkUidFormat = () => {
   const val = $("playerId").value.trim();
   const badge = $("uidCheckBadge");
@@ -1335,6 +1334,7 @@ function renderAllAdmin() {
     <label>Nimewo NatCash</label><input id="setNatcash" value="${esc(site.natcash)}">
     <label>Nimewo WhatsApp Sipò (Bouton Èd)</label><input id="setWhatsapp" value="${esc(site.whatsapp || site.natcash)}">
     <label>Lyen Chanèl YouTube</label><input id="setYt" value="${esc(site.youtube)}">
+    <label>Lyen Videyo Titoryèl YouTube (Kijan pou fè kòmand)</label><input id="setTutVid" placeholder="Kole lyen videyo YouTube la isit la" value="${esc(site.tutorialVideo || "")}">
     <label>Bonis Envite Zanmi (HTG)</label><input type="number" id="setRefBonus" value="${site.refBonus || 50}">
     <label>Tèks Ticker</label><input id="setTicker" value="${esc(site.tickerText)}">
     <label>Tit Prensipal</label><input id="setTitle" value="${esc(site.siteTitle)}">
@@ -1367,6 +1367,7 @@ window.saveSiteSettings = async () => {
     natcash: $("setNatcash").value.trim(),
     whatsapp: $("setWhatsapp").value.trim(),
     youtube: $("setYt").value.trim(),
+    tutorialVideo: $("setTutVid").value.trim(),
     refBonus: Number($("setRefBonus").value) || 50,
     tickerText: $("setTicker").value.trim(),
     siteTitle: $("setTitle").value.trim()
