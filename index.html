@@ -2,945 +2,294 @@
 <html lang="ht">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NOVA DIAMOND HAITI — #1 Top Up Free Fire & Blood Strike</title>
-<meta name="theme-color" content="#060510">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA DIAMOND HAÏTI — Free Fire Top Up</title>
 <style>
-:root{
-  --bg:#060510;
-  --card:#110f22;
-  --card2:#191633;
-  --border:#2d2752;
-  --purple:#7c3aed;
-  --accent:#ec4899;
-  --gold:#fbbf24;
-  --green:#10b981;
-  --red:#f87171;
-  --text:#f8fafc;
-  --muted:#94a3b8;
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-body{
-  background:
-    radial-gradient(circle at 15% -8%,rgba(124,58,237,.36),transparent 42%),
-    radial-gradient(circle at 90% 18%,rgba(236,72,153,.2),transparent 38%),
-    var(--bg);
-  color:var(--text);
-  padding-bottom:65px;
-  min-height:100vh;
-  overflow-x:hidden;
-}
-.container{max-width:500px;margin:auto;padding:10px 14px}
-
-/* BANYÈ K AP DEFILE ANLÈ A */
-.ticker-wrap{
-  width:100%;overflow:hidden;
-  background:linear-gradient(90deg,rgba(124,58,237,.22),rgba(236,72,153,.22),rgba(124,58,237,.22));
-  border:1px solid rgba(167,139,250,.28);border-radius:12px;
-  padding:7px 0;margin-bottom:10px;
-}
-.ticker{
-  display:inline-block;white-space:nowrap;
-  animation:marquee 20s linear infinite;
-  font-size:.74rem;font-weight:800;color:#e9d5ff;letter-spacing:.3px;
-}
-@keyframes marquee{
-  0%{transform:translateX(100%)}
-  100%{transform:translateX(-100%)}
-}
-
-/* TOPBAR + WALLET (+ 0 HTG) + MENU 3 BA */
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:11px 13px;margin-bottom:14px;
-  background:rgba(17,15,34,.92);backdrop-filter:blur(16px);
-  border:1px solid rgba(167,139,250,.28);border-radius:18px;
-  position:sticky;top:8px;z-index:60;
-  box-shadow:0 12px 34px rgba(0,0,0,.5);
-}
-.brand-wrap{display:flex;align-items:center;gap:9px;cursor:pointer}
-.brand-logo{
-  width:38px;height:38px;border-radius:12px;
-  background:linear-gradient(135deg,var(--purple),var(--accent));
-  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
-  box-shadow:0 0 20px rgba(124,58,237,.6);
-}
-.brand{
-  font-size:1.02rem;font-weight:900;letter-spacing:.4px;
-  background:linear-gradient(90deg,#fff,#ddd6fe,#67e8f9);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.subtitle{font-size:.61rem;color:#a5b4fc;letter-spacing:1.3px;font-weight:800}
-
-.top-actions{display:flex;align-items:center;gap:8px}
-.wallet-pill{
-  display:flex;align-items:center;gap:8px;
-  background:#1a1220;border:1.5px solid rgba(248,113,113,.45);
-  padding:6px 12px 6px 7px;border-radius:999px;
-  cursor:pointer;transition:.2s ease;
-}
-.wallet-plus{
-  width:26px;height:26px;border-radius:8px;
-  background:rgba(248,113,113,.2);color:var(--red);
-  display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:1.15rem;line-height:1;
-}
-.wallet-amt{color:var(--red);font-weight:900;font-size:.86rem}
-.wallet-pill.has-funds{border-color:rgba(16,185,129,.55);background:#0c221b}
-.wallet-pill.has-funds .wallet-plus{background:rgba(16,185,129,.24);color:var(--green)}
-.wallet-pill.has-funds .wallet-amt{color:var(--green)}
-
-.menu-btn{
-  width:40px;height:40px;border-radius:12px;
-  background:var(--card2);border:1px solid var(--border);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5px;
-  cursor:pointer;
-}
-.menu-btn span{display:block;width:19px;height:2.4px;background:#fff;border-radius:3px}
-
-/* SLIDE DRAWER MENU 3 BA */
-.drawer-backdrop{
-  display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);
-  backdrop-filter:blur(6px);z-index:120;
-}
-.drawer{
-  position:fixed;top:0;right:0;width:288px;max-width:85vw;height:100%;
-  background:linear-gradient(165deg,#181430,#0a0916);
-  border-left:1px solid var(--border);padding:20px 15px;
-  display:flex;flex-direction:column;gap:9px;overflow-y:auto;
-  box-shadow:-14px 0 42px rgba(0,0,0,.7);
-}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:4px}
-.drawer-item{
-  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
-  background:var(--card);border:1px solid var(--border);color:var(--text);
-  padding:12px 13px;border-radius:13px;font-weight:700;font-size:.88rem;cursor:pointer;
-  text-decoration:none;
-}
-.drawer-item:hover{border-color:var(--purple);background:#221c40}
-.drawer-yt{background:linear-gradient(110deg,#b91c1c,#ef4444);border-color:rgba(255,255,255,.22)}
-
-/* HERO */
-.hero{
-  background:linear-gradient(135deg,#2e1065 0%,#1e1b4b 52%,#0f172a 100%);
-  border:1px solid rgba(167,139,250,.48);border-radius:22px;
-  padding:18px 15px;text-align:center;margin-bottom:16px;
-  box-shadow:0 16px 38px rgba(88,28,135,.34);
-}
-.hero-badge{
-  display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);
-  padding:4px 12px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:1px;color:#e9d5ff;
-}
-.hero h1{font-size:1.3rem;margin:7px 0 5px;font-weight:900}
-.hero p{font-size:.8rem;color:#cbd5e1;line-height:1.45;margin-bottom:12px}
-.yt-pill-btn{
-  display:inline-flex;align-items:center;gap:7px;
-  background:linear-gradient(95deg,#dc2626,#ea580c);color:#fff;
-  padding:9px 16px;border-radius:999px;font-size:.78rem;font-weight:800;
-  text-decoration:none;box-shadow:0 6px 20px rgba(220,38,38,.45);
-}
-
-/* KAT JWÈ YO AK BÈL AFICH GAMING (PA JANM KASE) */
-.section-label{
-  font-size:.9rem;font-weight:900;color:#f1f5f9;margin-bottom:10px;
-  display:flex;align-items:center;justify-content:space-between;
-}
-.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-.game-card{
-  position:relative;border-radius:20px;overflow:hidden;height:195px;
-  border:2px solid rgba(167,139,250,.35);cursor:pointer;
-  box-shadow:0 12px 28px rgba(0,0,0,.48);
-  transition:transform .2s ease,border-color .2s ease;
-  background:linear-gradient(145deg,#311068,#16122e);
-}
-.game-card.bs-bg{background:linear-gradient(145deg,#581349,#17122e)}
-.game-card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.game-card img{
-  width:100%;height:100%;object-fit:cover;display:block;
-}
-.game-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(6,5,16,.97) 16%,rgba(6,5,16,.28) 60%,transparent 100%);
-  display:flex;flex-direction:column;justify-content:flex-end;padding:13px;
-}
-.game-chip{
-  position:absolute;top:10px;left:10px;
-  background:rgba(124,58,237,.92);color:#fff;font-size:.63rem;font-weight:900;
-  padding:3px 9px;border-radius:999px;letter-spacing:.5px;
-}
-.game-art-icon{
-  position:absolute;top:38px;left:50%;transform:translateX(-50%);
-  font-size:3.2rem;filter:drop-shadow(0 6px 16px rgba(0,0,0,.6));
-  pointer-events:none;
-}
-.game-title{font-size:1.08rem;font-weight:900;color:#fff;margin-bottom:3px}
-.game-sub{font-size:.72rem;color:#cbd5e1;display:flex;align-items:center;justify-content:space-between}
-.game-enter{
-  background:linear-gradient(110deg,var(--purple),var(--accent));
-  padding:4px 9px;border-radius:8px;font-weight:900;color:#fff;font-size:.69rem;
-}
-
-/* VUE ANNDAN JWÈ A (PWODWI + FÒMILÈ KÒMAND ANNDAN L) */
-.back-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:var(--card2);border:1px solid var(--border);border-radius:14px;
-  padding:10px 12px;margin-bottom:13px;
-}
-.back-btn{
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
-  color:#fff;padding:7px 12px;border-radius:10px;font-weight:800;font-size:.8rem;cursor:pointer;
-}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
-.card{
-  background:linear-gradient(160deg,var(--card2),var(--card));
-  border:1.5px solid var(--border);border-radius:16px;padding:13px 10px;
-  text-align:center;cursor:pointer;position:relative;
-  transition:transform .16s ease,border-color .16s ease;
-}
-.card:hover{transform:translateY(-2px);border-color:var(--purple)}
-.card.selected{
-  border-color:var(--gold);
-  background:linear-gradient(160deg,#2c1e4a,#18142e);
-  box-shadow:0 0 0 2px rgba(251,191,36,.24),0 10px 24px rgba(0,0,0,.35);
-}
-.gem{font-size:1.95rem;display:block;margin:3px 0 6px}
-.prod-name{font-size:.86rem;font-weight:800;margin-bottom:4px}
-.prod-price{font-size:1.16rem;color:var(--gold);font-weight:900;margin:5px 0 9px}
-.prod-price span{font-size:.72rem;color:#fff}
-.buy-btn,.submit-btn{
-  width:100%;background:linear-gradient(110deg,var(--purple),#4f46e5);
-  color:#fff;border:0;padding:11px;border-radius:11px;font-weight:800;font-size:.85rem;cursor:pointer;
-  box-shadow:0 6px 16px rgba(124,58,237,.3);
-}
-.submit-btn:disabled{opacity:.6;cursor:wait}
-
-/* BOX KÒMAND (ANNDAN JWÈ A) */
-.box{
-  background:var(--card);border:1px solid var(--border);border-radius:18px;
-  padding:16px;margin-bottom:16px;
-  box-shadow:0 10px 26px rgba(0,0,0,.3);
-}
-.sec-title{font-size:.96rem;font-weight:800;margin-bottom:11px;display:flex;align-items:center;gap:8px}
-.step-num{
-  background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;width:22px;height:22px;border-radius:50%;
-  display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:900;
-}
-label{display:block;font-size:.78rem;font-weight:700;color:#cbd5e1;margin:8px 0 5px}
-input,select,textarea{
-  width:100%;background:#0a0915;border:1px solid var(--border);color:#fff;
-  padding:11px 12px;border-radius:11px;margin-bottom:9px;font-size:.88rem;outline:none;
-}
-input:focus,select:focus,textarea:focus{border-color:var(--purple)}
-input[type=checkbox]{width:auto}
-.summary-box{
-  background:#0d0c1c;border:1px dashed var(--border);padding:12px;border-radius:12px;
-  font-size:.84rem;line-height:1.55;margin:8px 0 12px;
-}
-.wallet-alert{
-  background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.38);
-  color:#fecaca;padding:10px 12px;border-radius:11px;font-size:.79rem;margin-bottom:10px;
-}
-.wallet-alert.ok{
-  background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.42);color:#a7f3d0;
-}
-
-/* DEFI SEMÈN */
-.reward-banner{
-  background:linear-gradient(135deg,#3b1d06,#1d130a);
-  border:1px solid rgba(251,191,36,.55);border-radius:16px;padding:14px;margin-bottom:16px;
-}
-.reward-title{font-weight:900;color:#fde68a;font-size:.86rem;margin-bottom:5px}
-.leader-row,.order-item{
-  background:#0a0915;border:1px solid var(--border);border-radius:11px;
-  padding:10px 12px;margin:7px 0;font-size:.82rem;
-}
-
-/* MODALS */
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);z-index:140;padding:14px;overflow:auto}
-.modal-content{
-  max-width:470px;margin:16px auto;background:linear-gradient(160deg,#19162d,#100f1d);
-  border:1px solid #3c3663;border-radius:18px;padding:18px;
-}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.close-btn{background:none;border:0;color:#fff;font-size:1.25rem;cursor:pointer}
-.natcash-card{
-  background:#0d211b;border:1px solid #059669;border-radius:13px;padding:12px;margin-bottom:12px;text-align:center;
-}
-.phone-num{font-size:1.42rem;font-weight:900;color:var(--green);margin:4px 0}
-.admin-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
-.admin-tabs .tab-btn{
-  background:var(--card);border:1px solid var(--border);color:#cbd5e1;
-  padding:9px 4px;border-radius:10px;font-weight:800;font-size:.75rem;cursor:pointer;
-}
-.admin-tabs .tab-btn.active{background:linear-gradient(110deg,var(--purple),var(--accent));color:#fff}
-.adm-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.adm-btn{border:0;padding:7px 10px;border-radius:8px;font-weight:800;color:#fff;font-size:.74rem;cursor:pointer}
-.price-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0a0915;padding:9px;border-radius:10px;margin-bottom:7px}
-.price-row input{width:95px;margin:0;text-align:right}
-.preview-img{width:100%;max-height:170px;object-fit:cover;border-radius:10px;display:none;margin:8px 0}
-.err-msg{color:#f87171;display:none;margin:8px 0;font-size:.8rem}
+:root{--bg:#0f0d15;--card:#181522;--card-border:#2a2538;--purple:#7c3aed;--purple-hover:#6d28d9;--gold:#f59e0b;--green:#10b981;--red:#ef4444;--text:#f3f4f6;--muted:#9ca3af}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);padding-bottom:40px}.container{max-width:480px;margin:0 auto;padding:16px}
+header{text-align:center;padding:16px 0 20px;border-bottom:1px solid var(--card-border);margin-bottom:18px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.35rem;font-weight:800;letter-spacing:.5px}
+.subtitle{font-size:.72rem;color:var(--muted);letter-spacing:2px;margin-top:4px;text-transform:uppercase}
+.hero{background:linear-gradient(135deg,#2e1065 0%,#1e1b4b 55%,#0f172a 100%);border:1px solid #4c1d95;border-radius:16px;padding:20px;margin-bottom:16px}
+.badge-top{font-size:.72rem;font-weight:700;color:#c4b5fd;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.hero h1{font-size:1.55rem;line-height:1.25;margin-bottom:10px}.hero p{font-size:.88rem;color:#d1d5db;line-height:1.45;margin-bottom:14px}
+.promo-pill{display:inline-block;background:rgba(124,58,237,.25);border:1px solid #8b5cf6;color:#ede9fe;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:600}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.feat-box{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:12px 6px;text-align:center;font-size:.76rem;font-weight:600}
+.feat-icon{font-size:1.2rem;display:block;margin-bottom:4px}
+.sec-title{font-size:1.05rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.step-num{background:var(--text);color:var(--bg);width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tab-btn{background:var(--card);border:1px solid var(--card-border);color:var(--text);padding:11px;border-radius:10px;font-weight:700;font-size:.88rem;cursor:pointer}
+.tab-btn.active{background:var(--purple);border-color:#a78bfa}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.card{background:var(--card);border:2px solid var(--card-border);border-radius:14px;padding:16px 12px;text-align:center;transition:.2s;cursor:pointer}
+.card.selected{border-color:#a855f7;background:#221b35}.gem{font-size:2.2rem;margin-bottom:8px;display:block}
+.prod-name{font-size:.92rem;font-weight:700;margin-bottom:6px}.prod-price{font-size:1.3rem;font-weight:800;color:var(--gold);margin-bottom:12px}
+.prod-price span{font-size:.78rem;color:var(--text);font-weight:600}
+.buy-btn{width:100%;background:var(--purple);color:white;border:0;padding:9px;border-radius:8px;font-weight:700;font-size:.85rem;cursor:pointer}
+.box{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:16px;margin-bottom:20px}
+label{display:block;font-size:.84rem;font-weight:600;margin-bottom:6px;color:#e5e7eb}
+input{width:100%;background:#0f0d15;border:1px solid var(--card-border);color:var(--text);padding:12px;border-radius:10px;font-size:.92rem;margin-bottom:14px}
+input:focus{outline:none;border-color:var(--purple)}.hint{font-size:.76rem;color:var(--muted);margin-top:-8px;margin-bottom:14px}
+.summary-box{background:#12101a;border:1px dashed var(--card-border);padding:12px;border-radius:10px;font-size:.88rem;color:#d1d5db}
+.natcash-box{background:#0f1c18;border:1px solid #065f46;border-radius:14px;padding:16px;margin-bottom:18px}
+.phone-num{font-size:1.55rem;font-weight:800;color:var(--green);letter-spacing:.5px;margin:8px 0 4px}
+.submit-btn{width:100%;background:var(--purple);color:white;border:0;padding:14px;border-radius:10px;font-size:.95rem;font-weight:800;cursor:pointer;margin-top:6px}
+.submit-btn:hover{background:var(--purple-hover)}.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+.yt-btn{display:block;width:100%;background:#dc2626;color:white;text-align:center;text-decoration:none;padding:12px;border-radius:10px;font-weight:700;font-size:.9rem;margin-bottom:10px}
+.admin-trigger{display:block;width:100%;background:var(--card);border:1px solid var(--card-border);color:var(--muted);padding:11px;border-radius:10px;font-size:.82rem;font-weight:700;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;padding:16px;overflow-y:auto}
+.modal-content{max-width:460px;margin:30px auto;background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:20px}
+.order-item{background:#0f0d15;border:1px solid var(--card-border);padding:12px;border-radius:10px;margin-bottom:10px;font-size:.84rem}
+.status-badge{display:inline-block;padding:3px 8px;border-radius:6px;font-size:.74rem;font-weight:700}
+.pending{background:rgba(245,158,11,.2);color:var(--gold)}.done{background:rgba(16,185,129,.2);color:var(--green)}
+.err-msg{color:var(--red);font-size:.82rem;margin-bottom:10px;display:none;font-weight:600}
+.admin-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0f0d15;padding:10px;border-radius:10px;margin-bottom:8px;border:1px solid var(--card-border)}
+.price-row input{width:95px;margin-bottom:0;padding:8px;text-align:right}
+.notice{font-size:.78rem;color:var(--muted);line-height:1.45;margin:10px 0}
+#connectionStatus{font-size:.78rem;color:var(--muted);text-align:center;margin:0 0 12px}
 </style>
 </head>
 <body>
-
 <div class="container">
-  <!-- BANYÈ K AP DEFILE ANLÈ A -->
-  <div class="ticker-wrap">
-    <div class="ticker" id="tickerText">
-      🔥 BYENVINI SOU NOVA DIAMOND HAITI • FREE FIRE & BLOOD STRIKE TOP UP RAPID • AL CHÈCHE KÒD PROMO RABÈ OU SOU CHANÈL YOUTUBE NOU AN ! 💎
-    </div>
-  </div>
-
-  <!-- TOPBAR AK PÒTFÈY (+ 0 HTG) AK MENU 3 BA -->
-  <header class="topbar">
-    <div class="brand-wrap" id="secretAdminTrigger">
-      <div class="brand-logo">💎</div>
-      <div>
-        <div class="brand">NOVA DIAMOND</div>
-        <div class="subtitle">#1 TOP UP AYISYEN</div>
-      </div>
-    </div>
-
-    <div class="top-actions">
-      <div class="wallet-pill" id="walletPill" onclick="openRechargeModal()" title="Rechaje balans ou">
-        <span class="wallet-plus">+</span>
-        <span class="wallet-amt" id="walletBalanceText">0 HTG</span>
-      </div>
-      <button class="menu-btn" onclick="openDrawer()" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-badge">⚡ LIVREZON RAPID • 100% SEKIRIZE</div>
-    <h1 id="heroTitle">Top Up Free Fire & Blood Strike 🔥</h1>
-    <p id="heroDescription">Tape sou jwèt ou a anba a pou w antre wè pake yo, epi rechaje balans ou pou kòmande.</p>
-    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="yt-pill-btn" id="heroYtBtn">
-      ▶️ Al chèche kòd promo sou YouTube nou
-    </a>
-  </section>
-
-  <!-- PAJ DAKÈY : KAT JWÈ YO SÈLMAN (SAN FÒMILÈ KÒMAND ANBA YO) -->
-  <div id="gamesHomeView">
-    <div class="section-label">
-      <span>🎮 Chwazi Jwèt Ou a</span>
-      <span style="font-size:.73rem;color:var(--gold)">Tape pou antre ➜</span>
-    </div>
-
-    <div class="games-grid">
-      <div class="game-card" onclick="openGameCatalog('ff')">
-        <span class="game-chip">🔥 POPILÈ</span>
-        <div class="game-art-icon" id="ffArtIcon">🔥💎</div>
-        <img id="ffCoverImg" style="display:none" alt="Free Fire">
-        <div class="game-overlay">
-          <div class="game-title">Free Fire</div>
-          <div class="game-sub">
-            <span>Dyaman & Pass</span>
-            <span class="game-enter">Antre ➜</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="game-card bs-bg" onclick="openGameCatalog('bs')">
-        <span class="game-chip" style="background:rgba(236,72,153,.94)">🔫 NOUVO</span>
-        <div class="game-art-icon" id="bsArtIcon">🔫🪙</div>
-        <img id="bsCoverImg" style="display:none" alt="Blood Strike">
-        <div class="game-overlay">
-          <div class="game-title">Blood Strike</div>
-          <div class="game-sub">
-            <span>Gold & Strike Pass</span>
-            <span class="game-enter">Antre ➜</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- DEFI SEMÈN NAN SOU PAJ DAKÈY LA -->
-    <section class="reward-banner">
-      <div class="reward-title" id="weeklyTitle">🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !</div>
-      <div id="weeklyLeaderboard" style="font-size:.8rem;color:#fef3c7">Ap chaje klasman semèn nan...</div>
-    </section>
-  </div>
-
-  <!-- ANNDAN JWÈ A : PWODWI YO + FÒMILÈ ID / NON JWÈ A PARÈT LA SÈLMAN -->
-  <div id="gameProductsView" style="display:none">
-    <div class="back-bar">
-      <button class="back-btn" onclick="backToGames()">⬅ Retounen</button>
-      <b id="activeGameHeader" style="font-size:.95rem;color:var(--gold)">🔥 Pake Free Fire</b>
-    </div>
-
-    <div class="grid" id="product-grid"></div>
-
-    <!-- BÒT KÒMAND LAN ANNDAN JWÈ A -->
-    <div class="box" id="orderFormBox">
-      <div class="sec-title"><span class="step-num">✓</span> Finalize Kòmand Ou</div>
-
-      <div id="walletStatusBox" class="wallet-alert">
-        ⚠️ Ou gen <b>0 HTG</b> sou kont ou. Klike sou <b>+ 0 HTG</b> anlè a pou rechaje anvan ou kòmande.
-      </div>
-
-      <label id="uidLabel">ID Jwè (UID)</label>
-      <input id="playerId" placeholder="Antre UID jwè ou a">
-
-      <label>Non jwè / WhatsApp</label>
-      <input id="playerName" placeholder="Non nan jwèt la oswa +509...">
-
-      <label>Kòd Promo YouTube (opsyonèl)</label>
-      <input id="promoCode" placeholder="Antre kòd ou jwenn nan videyo YouTube la" oninput="updateSummary()">
-
-      <div class="summary-box" id="summaryText">Chwazi yon pake anlè a pou wè pri a.</div>
-
-      <button class="submit-btn" id="submitBtn" onclick="submitOrder()">🚀 PASE KÒMAND AK BALANS MWEN</button>
-    </div>
-  </div>
+<header><div class="brand">💎 NOVA DIAMOND HAÏTI</div><div class="subtitle">FREE FIRE TOP UP • GAMING STORE</div></header>
+<div class="hero">
+<div class="badge-top">BOUTIK GAMING AYISYÈN</div>
+<h1>Tout sa w bezwen pou jwèt ou ✨</h1>
+<p>Achte dyaman, Booyah Pass ak lòt sèvis Free Fire. Chwazi pwodwi ou, antre ID jwè ou epi soumèt kòmand ou.</p>
+<div class="promo-pill">🎁 10% rabè ak kòd promo aktif (NOVA10)</div>
+</div>
+<div class="features">
+<div class="feat-box"><span class="feat-icon">💎</span>Top Up</div>
+<div class="feat-box"><span class="feat-icon">⚡</span>Kòmand rapid</div>
+<div class="feat-box"><span class="feat-icon">🛡️</span>Verifikasyon peman</div>
+</div>
+<p id="connectionStatus">Ap konekte ak sistèm nan…</p>
+<div class="sec-title"><span class="step-num">1</span> Chwazi kategori</div>
+<div class="tabs">
+<button class="tab-btn active" id="tab-dyaman" onclick="switchTab('dyaman')">💎 Dyaman</button>
+<button class="tab-btn" id="tab-pass" onclick="switchTab('pass')">🎟️ Pass & Abònman</button>
+</div>
+<div class="grid" id="product-grid"><p class="notice">Pwodwi yo ap chaje…</p></div>
+<div class="sec-title"><span class="step-num">2</span> Enfòmasyon kliyan</div>
+<div class="box">
+<label for="playerName">Non kont / non jwè</label><input type="text" id="playerName" placeholder="Non jwè Free Fire" maxlength="80">
+<label for="playerId">ID jwè</label><input type="text" id="playerId" placeholder="Antre ID jwè ou" inputmode="numeric" maxlength="30">
+<label for="promoCode">Kòd promo YouTube</label><input type="text" id="promoCode" placeholder="Antre kòd promo (egzanp: NOVA10)" oninput="updateSummary()">
+<div class="hint">Gade videyo sou chanèl YouTube NOVA DIAMOND HAÏTI pou jwenn kòd promo.</div>
+<div class="summary-box" id="summaryText">Chwazi yon pwodwi pou wè pri a.</div>
+</div>
+<div class="sec-title"><span class="step-num">3</span> Peman NatCash</div>
+<div class="natcash-box">
+<p style="font-size:.85rem;color:#d1fae5">Voye montan egzak la sou nimewo NatCash ki anba a, epi antre referans tranzaksyon an.</p>
+<div class="phone-num">+50956441805</div>
+<p style="font-size:.8rem;color:#a7f3d0;margin-bottom:14px">Non reseptè: NOVA DIAMOND HAÏTI</p>
+<label for="txRef">Referans tranzaksyon NatCash</label><input type="text" id="txRef" placeholder="Nimewo / referans tranzaksyon" maxlength="100">
+<button class="submit-btn" id="submitBtn" onclick="submitOrder()">✓ SOUMÈT KÒMAND</button>
+<p style="font-size:.76rem;color:#9ca3af;margin-top:10px;line-height:1.4">Kòmand lan rete an atant jiskaske administratè a verifye peman an. Livrezon estime: 5 minit apre verifikasyon peman.</p>
+</div>
+<a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="yt-btn">▶ Abòne sou YouTube NOVA DIAMOND HAÏTI</a>
+<button class="admin-trigger" onclick="openLoginModal()">⚙️ ADMINISTRASYON</button>
 </div>
 
-<!-- MENU 3 BA (DRAWER) -->
-<div class="drawer-backdrop" id="drawerBackdrop" onclick="if(event.target===this)closeDrawer()">
-  <div class="drawer">
-    <div class="drawer-head">
-      <b>☰ MENU NOVA DIAMOND</b>
-      <button class="close-btn" onclick="closeDrawer()">✖</button>
-    </div>
-
-    <button class="drawer-item" onclick="closeDrawer();openRechargeModal()">💳 Rechaje Balans (+ HTG)</button>
-    <button class="drawer-item" onclick="closeDrawer();openBuyAccountsModal()">🎮 Achte Kont Free Fire</button>
-    <button class="drawer-item" onclick="closeDrawer();openSellModal()">📸 Vann Kont Free Fire Ou</button>
-    <button class="drawer-item" onclick="closeDrawer();openCommentsModal()">💬 Komantè Kliyan Yo</button>
-    <button class="drawer-item" onclick="closeDrawer();openMyHistoryModal()">📜 Istorik Rechaj & Kòmand</button>
-    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="drawer-item drawer-yt" id="drawerYtLink">▶️ Chanèl YouTube (Kòd Promo)</a>
-    <button class="drawer-item" style="margin-top:auto;border-color:#7c3aed" onclick="closeDrawer();openLoginModal()">🔐 Panèl Administratè</button>
-  </div>
-</div>
-
-<!-- MODAL RECHAJE PÒTFÈY (+ HTG) -->
-<div class="modal" id="rechargeModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h3>💳 Rechaje Kont Ou (HTG)</h3>
-      <button class="close-btn" onclick="closeModal('rechargeModal')">✖</button>
-    </div>
-    <div class="natcash-card">
-      <div style="font-size:.78rem;color:#a7f3d0">Voye kòb la sou nimewo NatCash sa a :</div>
-      <div class="phone-num" id="natcashNumber">+50956441805</div>
-      <div style="font-size:.75rem;color:#d1fae5">Reseptè : NOVA DIAMOND HAITI</div>
-    </div>
-    <label>Non ou / Nimewo WhatsApp ou</label>
-    <input id="recUser" placeholder="Egzanp: Jean Baptiste / +509...">
-    <label>Montan ou voye a (HTG)</label>
-    <input id="recAmount" type="number" min="50" placeholder="Egzanp: 500">
-    <label>Referans / Transcode NatCash la (Obligatwa)</label>
-    <input id="recRef" placeholder="Antre kòd referans tranzaksyon NatCash la">
-    <p style="font-size:.73rem;color:var(--muted);margin-bottom:10px">
-      ⚠️ Tout fo referans oswa referans ki deja itilize ap bloke otomatikman.
-    </p>
-    <button class="submit-btn" id="recSubmitBtn" onclick="submitRecharge()">✔️ VOYE DEMANN RECHAJE</button>
-  </div>
-</div>
-
-<!-- MODAL ACHTE KONT FF -->
-<div class="modal" id="buyAccountsModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h3>🎮 Kont Free Fire Disponib</h3>
-      <button class="close-btn" onclick="closeModal('buyAccountsModal')">✖</button>
-    </div>
-    <div id="accountsModalList"></div>
-  </div>
-</div>
-
-<!-- MODAL VANN KONT FF -->
-<div class="modal" id="sellAccountModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h3>📸 Vann Kont Free Fire ou</h3>
-      <button class="close-btn" onclick="closeModal('sellAccountModal')">✖</button>
-    </div>
-    <label>Non ou</label><input id="sellName" placeholder="Non konplè ou">
-    <label>WhatsApp ou</label><input id="sellWhatsapp" placeholder="+509...">
-    <label>Tit kont lan</label><input id="sellTitle" placeholder="Kont Nivo 68 + 4 Evo Max">
-    <label>Pri (HTG)</label><input id="sellPrice" type="number" min="1">
-    <label>Foto kont lan</label><input type="file" id="sellPhotoInput" accept="image/*" onchange="previewImage(this,'sellPreview')">
-    <img id="sellPreview" class="preview-img" alt="Aperçu kont">
-    <button class="submit-btn" id="sellSubmitBtn" onclick="submitAccountForSale()">🚀 VOYE KONT LAN</button>
-  </div>
-</div>
-
-<!-- MODAL KOMANTÈ KLIYAN YO -->
-<div class="modal" id="commentsModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h3>💬 Komantè Kliyan Yo</h3>
-      <button class="close-btn" onclick="closeModal('commentsModal')">✖</button>
-    </div>
-    <label>Non ou</label><input id="commentName" placeholder="Non ou">
-    <label>Nòt ou</label><select id="commentRating"><option>⭐⭐⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐</option></select>
-    <label>Komantè ou</label><input id="commentText" placeholder="Ekri avi ou sou sèvis la...">
-    <button class="submit-btn" id="commentBtn" onclick="submitComment()">💬 VOYE KOMANTÈ</button>
-    <div id="commentsList" style="margin-top:14px"></div>
-  </div>
-</div>
-
-<!-- MODAL ISTORIK -->
-<div class="modal" id="historyModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h3>📜 Istorik Rechaj & Kòmand</h3>
-      <button class="close-btn" onclick="closeModal('historyModal')">✖</button>
-    </div>
-    <div id="historyContent"></div>
-  </div>
-</div>
-
-<!-- ZOOM PHOTO -->
-<div class="modal" id="photoZoomModal" onclick="this.style.display='none'">
-  <div class="modal-content">
-    <img id="zoomedImg" style="width:100%;border-radius:10px" alt="Kont FF">
-    <p id="zoomedCaption" style="margin:8px 0"></p>
-    <button class="submit-btn">Fèmen</button>
-  </div>
-</div>
-
-<!-- LOGIN ADMIN -->
 <div class="modal" id="loginModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h3>🔐 Aksè Administratè</h3>
-      <button class="close-btn" onclick="closeModal('loginModal')">✖</button>
-    </div>
-    <label>Imèl administratè a</label><input type="email" id="adminEmailInput">
-    <label>Modpas administratè a</label><input type="password" id="adminPassInput">
-    <div class="err-msg" id="loginError"></div>
-    <button class="submit-btn" id="loginBtn" onclick="verifyAdmin()">Konekte</button>
-  </div>
+<div class="modal-content">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3>🔒 Aksè Administratè</h3><button onclick="closeLoginModal()" aria-label="Fèmen" style="background:none;border:0;color:white;font-size:1.2rem;cursor:pointer">✕</button></div>
+<label for="adminPassInput">Antre kòd administratè a :</label><input type="password" id="adminPassInput" placeholder="Kòd sekrè...">
+<div class="err-msg" id="loginError">❌ Kòd administratè a pa bon!</div>
+<button class="submit-btn" onclick="verifyAdmin()">Konekte</button>
+<p class="notice">Remak: kòd ki verifye nan navigatè a pa yon pwoteksyon reyèl. Mete Firebase Authentication ak règ Firestore anvan itilizasyon piblik.</p>
 </div>
-
-<!-- PANÈL ADMIN KONPLÈ -->
+</div>
 <div class="modal" id="adminModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h3>📊 Panèl Administrasyon</h3>
-      <div style="display:flex;gap:6px">
-        <button class="adm-btn" style="background:#dc2626" onclick="logoutAdmin()">Dekonekte</button>
-        <button class="close-btn" onclick="closeModal('adminModal')">✖</button>
-      </div>
-    </div>
-    <div class="admin-tabs">
-      <button class="tab-btn active" id="adm-tab-recharges" onclick="switchAdminTab('recharges')">💳 Rechaj</button>
-      <button class="tab-btn" id="adm-tab-orders" onclick="switchAdminTab('orders')">📦 Kòmand</button>
-      <button class="tab-btn" id="adm-tab-accounts" onclick="switchAdminTab('accounts')">🎮 Kont</button>
-      <button class="tab-btn" id="adm-tab-prices" onclick="switchAdminTab('prices')">💰 Pri</button>
-      <button class="tab-btn" id="adm-tab-settings" onclick="switchAdminTab('settings')">🎨 Aparans</button>
-      <button class="tab-btn" id="adm-tab-promo" onclick="switchAdminTab('promo')">🎁 Promo</button>
-    </div>
-    <div id="adminRechargesView"></div>
-    <div id="adminOrdersView" style="display:none"></div>
-    <div id="adminAccountsView" style="display:none"></div>
-    <div id="adminPricesView" style="display:none"></div>
-    <div id="adminSettingsView" style="display:none"></div>
-    <div id="adminPromoView" style="display:none"></div>
-  </div>
+<div class="modal-content">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3>⚙️ Panèl Administrasyon</h3><button onclick="closeAdmin()" aria-label="Fèmen" style="background:none;border:0;color:white;font-size:1.2rem;cursor:pointer">✕</button></div>
+<div class="admin-tabs">
+<button class="tab-btn active" id="adm-tab-orders" onclick="switchAdminTab('orders')">📦 Kòmand yo</button>
+<button class="tab-btn" id="adm-tab-prices" onclick="switchAdminTab('prices')">💰 Chanje Pri</button>
+</div>
+<div id="adminOrdersView"></div><div id="adminPricesView" style="display:none"></div>
+</div>
 </div>
 
 <script type="module">
-const base="https://gstatic.com";
-const [{initializeApp},{getFirestore,collection,addDoc,onSnapshot,doc,updateDoc,deleteDoc,setDoc,query,orderBy},{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}]=await Promise.all([
-  import(base+"firebase-app.js"),
-  import(base+"firebase-firestore.js"),
-  import(base+"firebase-auth.js")
-]);
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, setDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig={
-  apiKey:"AIzaSyBTgiia920bZDmsFb61Jm9rUgY0BlkQ_a8",
-  authDomain:"firebaseapp.com",
-  projectId:"nova-diamond",
-  storageBucket:"nova-diamond.firebasestorage.app",
-  messagingSenderId:"468880702660",
-  appId:"1:468880702660:web:f9635c304675da02d81d91"
+const firebaseConfig = {
+  apiKey: "AIzaSyBTgiia920bZDmsFb61Jm9rUgY0BlkQ_a8",
+  authDomain: "nova-diamond.firebaseapp.com",
+  projectId: "nova-diamond",
+  storageBucket: "nova-diamond.firebasestorage.app",
+  messagingSenderId: "468880702660",
+  appId: "1:468880702660:web:f9635c304675da02d81d91"
 };
-const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
 
-const defaults=[
-  {id:"ff1",game:"ff",name:"100 Dyaman FF",price:165,icon:"💎"},
-  {id:"ff2",game:"ff",name:"310 Dyaman FF",price:435,icon:"💎"},
-  {id:"ff3",game:"ff",name:"520 Dyaman FF",price:700,icon:"💎"},
-  {id:"ff4",game:"ff",name:"1,060 Dyaman FF",price:1350,icon:"💎"},
-  {id:"ff5",game:"ff",name:"2,180 Dyaman FF",price:2650,icon:"💎"},
-  {id:"ff6",game:"ff",name:"5,600 Dyaman FF",price:6300,icon:"💎"},
-  {id:"ff7",game:"ff",name:"Membership Semèn",price:325,icon:"🎟️"},
-  {id:"ff8",game:"ff",name:"Booyah Pass",price:590,icon:"👑"},
-  {id:"ff9",game:"ff",name:"Membership Mwa",price:1450,icon:"🎫"},
-  {id:"bs1",game:"bs",name:"50 + 5 Gold BS",price:115,icon:"🪙"},
-  {id:"bs2",game:"bs",name:"100 + 5 Gold BS",price:185,icon:"🪙"},
-  {id:"bs3",game:"bs",name:"300 + 20 Gold BS",price:530,icon:"🪙"},
-  {id:"bs4",game:"bs",name:"500 + 40 Gold BS",price:880,icon:"🪙"},
-  {id:"bs5",game:"bs",name:"1000 + 100 Gold BS",price:1750,icon:"🪙"},
-  {id:"bs6",game:"bs",name:"2000 + 260 Gold BS",price:3350,icon:"🪙"},
-  {id:"bs7",game:"bs",name:"Strike Pass Elite",price:720,icon:"⚡"},
-  {id:"bs8",game:"bs",name:"Strike Pass Premium",price:1520,icon:"🔥"}
+const defaultProducts = [
+  {id:"p1",cat:"dyaman",name:"100 Dyaman",price:150,icon:"💎"},
+  {id:"p2",cat:"dyaman",name:"310 Dyaman",price:400,icon:"💎"},
+  {id:"p3",cat:"dyaman",name:"520 Dyaman",price:650,icon:"💎"},
+  {id:"p4",cat:"dyaman",name:"1,060 Dyaman",price:1250,icon:"💎"},
+  {id:"p5",cat:"dyaman",name:"2,180 Dyaman",price:2450,icon:"💎"},
+  {id:"p6",cat:"dyaman",name:"5,600 Dyaman",price:5900,icon:"💎"},
+  {id:"p7",cat:"pass",name:"Membership Semèn",price:300,icon:"🎟️"},
+  {id:"p8",cat:"pass",name:"Booyah Pass",price:550,icon:"👑"},
+  {id:"p9",cat:"pass",name:"Membership Mwa",price:1350,icon:"🏆"},
+  {id:"p10",cat:"pass",name:"Level Up Pass",price:750,icon:"⚡"}
 ];
 
-let allProducts=[...defaults],liveAccounts=[],liveOrders=[],liveRecharges=[];
-let activeGame="ff",selectedProdId=null,currentAdminUser=null;
+let allProducts = [...defaultProducts], currentCat = "dyaman", selectedProdId = null, liveOrders = [];
+let db, configRef;
 
-let site={
-  natcash:"+50956441805",
-  youtube:"https://youtube.com",
-  promoCode:"NOVA10",
-  promoPercent:10,
-  promoActive:true,
-  tickerText:"🔥 BYENVINI SOU NOVA DIAMOND HAITI • FREE FIRE & BLOOD STRIKE TOP UP RAPID • AL CHÈCHE KÒD PROMO RABÈ OU SOU CHANÈL YOUTUBE NOU AN ! 💎",
-  siteTitle:"Top Up Free Fire & Blood Strike 🔥",
-  siteDescription:"Tape sou jwèt ou a anba a pou w antre wè pake yo, epi rechaje balans ou pou kòmande.",
-  weeklyTitle:"🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !",
-  primaryColor:"#7c3aed",
-  accentColor:"#ec4899",
-  goldColor:"#fbbf24",
-  bgColor:"#060510",
-  background:"",
-  ffPhoto:"",
-  bsPhoto:""
-};
+const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 
-let deviceId=localStorage.getItem("nova_device_id");
-if(!deviceId){
-  deviceId="dev_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
-  localStorage.setItem("nova_device_id",deviceId);
+function getSelectedProduct(){ return allProducts.find(p => p.id === selectedProdId) || null; }
+function getFinalPrice(){
+  const p=getSelectedProduct(); if(!p) return 0;
+  return $("promoCode").value.trim().toUpperCase()==="NOVA10" ? Math.round(Number(p.price)*.9) : Number(p.price);
 }
-
-const catalogRef=doc(db,"settings","catalog");
-const siteRef=doc(db,"settings","site");
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'"}[c]));
-
-/* OUVRI JWÈ A (FF OSWA BS) AK BÒT KÒMAND LAN ANNDAN L */
-window.openGameCatalog=game=>{
-  activeGame=game;
-  \$("gamesHomeView").style.display="none";
-  \$("gameProductsView").style.display="block";
-  \$("activeGameHeader").textContent=game==="ff"?"🔥 Pake Free Fire (Dyaman & Pass)":"🔫 Pake Blood Strike (Gold & Pass)";
-  \$("uidLabel").textContent=game==="ff"?"ID Jwè Free Fire (UID)":"ID Jwè Blood Strike (UID)";
-  \$("playerId").placeholder=game==="ff"?"Antre UID Free Fire ou a":"Antre UID Blood Strike ou a";
+window.renderProducts = function(){
+  const grid=$("product-grid"), products=allProducts.filter(p=>p.cat===currentCat);
+  if(!products.length){grid.innerHTML='<p class="notice">Pa gen pwodwi nan kategori sa a pou kounye a.</p>';return;}
+  grid.innerHTML=products.map(p=>`
+    <div class="card ${selectedProdId===p.id?"selected":""}" role="button" tabindex="0" onclick="selectProduct('${escapeHTML(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectProduct('${escapeHTML(p.id)}')}">
+      <span class="gem">${escapeHTML(p.icon||"💎")}</span><div class="prod-name">${escapeHTML(p.name)}</div>
+      <div class="prod-price">${Number(p.price).toLocaleString()} <span>HTG</span></div>
+      <button class="buy-btn" type="button" onclick="event.stopPropagation();selectProduct('${escapeHTML(p.id)}')">🛒 Achte</button>
+    </div>`).join("");
+};
+window.switchTab = function(cat){
+  currentCat=cat;
+  $("tab-dyaman").classList.toggle("active",cat==="dyaman");
+  $("tab-pass").classList.toggle("active",cat==="pass");
   renderProducts();
-  updateSummary();
-  window.scrollTo({top:0,behavior:"smooth"});
 };
-
-window.backToGames=()=>{
-  selectedProdId=null;
-  \$("gameProductsView").style.display="none";
-  \$("gamesHomeView").style.display="block";
+window.selectProduct = function(id){selectedProdId=id;renderProducts();updateSummary();};
+window.updateSummary = function(){
+  const p=getSelectedProduct();
+  if(!p){$("summaryText").textContent="Chwazi yon pwodwi pou wè pri a.";return;}
+  const discounted=getFinalPrice()<Number(p.price);
+  $("summaryText").innerHTML=`<strong>Pwodwi:</strong> ${escapeHTML(p.name)}<br><strong>Total pou peye:</strong> <span style="color:#f59e0b;font-weight:800">${getFinalPrice().toLocaleString()} HTG</span>${discounted?'<span style="color:#10b981;font-size:.78rem"> (10% rabè aplike!)</span>':""}`;
 };
+window.renderProducts();
+updateSummary();
 
-function getUserBalance(){
-  const approved=liveRecharges
-    .filter(r=>r.deviceId===deviceId && r.status==="Apwouve")
-    .reduce((sum,r)=>sum+Number(r.amount||0),0);
-  const spent=liveOrders
-    .filter(o=>o.deviceId===deviceId && o.status!=="Refize")
-    .reduce((sum,o)=>sum+Number(o.price||0),0);
-  return Math.max(0,approved-spent);
+try {
+  const app=initializeApp(firebaseConfig);
+  db=getFirestore(app);
+  configRef=doc(db,"settings","catalog");
+
+  onSnapshot(configRef, async snap=>{
+    try{
+      if(snap.exists() && Array.isArray(snap.data().items) && snap.data().items.length){
+        allProducts=snap.data().items;
+      }else if(!snap.exists()){
+        await setDoc(configRef,{items:defaultProducts});
+        allProducts=[...defaultProducts];
+      }
+      if(selectedProdId && !allProducts.some(p=>p.id===selectedProdId)) selectedProdId=null;
+      renderProducts();updateSummary();renderAdminPrices();
+      $("connectionStatus").textContent="✓ Koneksyon ak katalòg la aktif.";
+      $("connectionStatus").style.color="#10b981";
+    }catch(err){console.error(err);$("connectionStatus").textContent="Erè nan lekti katalòg la: "+err.message;}
+  },err=>{
+    console.error("Catalog listener:",err);
+    $("connectionStatus").textContent="Firebase pa pèmèt li katalòg la. Verifye règ Firestore yo.";
+    $("connectionStatus").style.color="#ef4444";
+  });
+
+  const ordersQuery=query(collection(db,"orders"),orderBy("createdAt","desc"));
+  onSnapshot(ordersQuery,snapshot=>{
+    liveOrders=snapshot.docs.map(d=>({docId:d.id,...d.data()}));
+    renderAdminOrders();
+  },err=>{
+    console.error("Orders listener:",err);
+    $("adminOrdersView").innerHTML='<p class="notice">Li pa posib chaje kòmand yo. Verifye règ Firestore yo.</p>';
+  });
+}catch(err){
+  console.error("Firebase init:",err);
+  $("connectionStatus").textContent="Erè koneksyon Firebase. Verifye konfigirasyon pwojè a.";
+  $("connectionStatus").style.color="#ef4444";
 }
 
-function refreshWalletUI(){
-  const bal=getUserBalance();
-  \$("walletBalanceText").textContent=bal.toLocaleString()+" HTG";
-  \$("walletPill").classList.toggle("has-funds",bal>0);
-  const p=selected();
-  const needed=p?finalPrice():0;
-  const box=\$("walletStatusBox");
-  if(bal<=0){
-    box.className="wallet-alert";
-    box.innerHTML=`⚠️ Ou gen <b>0 HTG</b> sou kont ou. Klike sou <b>+ 0 HTG</b> anlè a pou rechaje anvan ou kòmande.`;
-  }else if(p && bal<needed){
-    box.className="wallet-alert";
-    box.innerHTML=`⚠️ Balans ou se <b>\${bal.toLocaleString()} HTG</b>, men pwodwi a koute <b>\({needed.toLocaleString()} HTG</b>. Rechaje <b>\){(needed-bal).toLocaleString()} HTG</b> anplis.`;
-  }else{
-    box.className="wallet-alert ok";
-    box.innerHTML=`✅ Balans disponib : <b>\${bal.toLocaleString()} HTG</b> — Ou pare pou pase kòmand!`;
-  }
-}
-
-function validateNatcashRef(ref){
-  const clean=ref.trim().toUpperCase();
-  if(clean.length<6 || clean.length>30) return "Referans NatCash la dwe gen ant 6 ak 30 karaktè.";
-  if(!/^[A-Z0-9-]+$/.test(clean)) return "Referans NatCash la pa dwe gen espas oswa karaktè espesyal.";
-  if(/^(.)\1+$/.test(clean) || ["123456","1234567","12345678","000000","111111","ABCDEF","TEST"].includes(clean)){
-    return "Referans NatCash sa a pa valid. Antre vrè nimewo tranzaksyon ou resevwa nan SMS NatCash la.";
-  }
-  const alreadyUsed=liveRecharges.some(r=>String(r.txRef||"").trim().toUpperCase()===clean && r.status!=="Refize");
-  if(alreadyUsed) return "Referans tranzaksyon sa a deja itilize sou sit la!";
-  return null;
-}
-
-window.openRechargeModal=()=>$("rechargeModal").style.display="block";
-window.submitRecharge=async()=>{
-  const user=$("recUser").value.trim();
-  const amount=Number($("recAmount").value);
-  const ref=$("recRef").value.trim().toUpperCase();
-  if(!user) return alert("Antre non ou oswa nimewo WhatsApp ou.");
-  if(!amount || amount<50) return alert("Montan minimòm pou rechaje se 50 HTG.");
-  const refErr=validateNatcashRef(ref);
-  if(refErr) return alert("❌ "+refErr);
-
-  const btn=$("recSubmitBtn");
-  btn.disabled=true;
-  try{
-    await addDoc(collection(db,"recharges"),{
-      deviceId,user,amount,txRef:ref,status:"An atant",
-      date:new Date().toLocaleString(),createdAt:Date.now()
-    });
-    $("recAmount").value="";$("recRef").value="";
-    closeModal("rechargeModal");
-    alert("✅ Demann rechaj "+amount.toLocaleString()+" HTG la voye! Kou administratè a konfime NatCash la, kòb la ap parèt nan + HTG anlè a.");
-  }catch(e){
-    alert("Erè: "+e.message);
-  }finally{btn.disabled=false;}
-};
-
-window.openDrawer=()=>$("drawerBackdrop").style.display="block";
-window.closeDrawer=()=>$("drawerBackdrop").style.display="none";
-window.closeModal=id=>$(id).style.display="none";
-
-function selected(){
-  if(!selectedProdId) return null;
-  if(selectedProdId.startsWith("acc_")){
-    const a=liveAccounts.find(x=>x.docId===selectedProdId.slice(4));
-    return a?{id:selectedProdId,name:"Kont FF: "+a.title,price:a.price,isAccount:true,accDocId:a.docId}:null;
-  }
-  return allProducts.find(p=>p.id===selectedProdId)||null;
-}
-
-function finalPrice(){
-  const p=selected();
-  if(!p) return 0;
-  const code=$("promoCode").value.trim().toUpperCase();
-  if(!p.isAccount && site.promoActive && code && code===String(site.promoCode).trim().toUpperCase()){
-    return Math.round(Number(p.price)*(1-Number(site.promoPercent)/100));
-  }
-  return Number(p.price);
-}
-
-window.renderProducts=()=>{
-  const grid=$("product-grid");
-  const arr=allProducts.filter(p=>(p.game||p.cat)===activeGame);
-  grid.innerHTML=arr.map(p=>`
-    <div class="card \({selectedProdId===p.id?"selected":""}" onclick="selectProduct('\){p.id}')">
-      <span class="gem">\${esc(p.icon||"💎")}</span>
-      <div class="prod-name">\${esc(p.name)}</div>
-      <div class="prod-price">\${Number(p.price).toLocaleString()} <span>HTG</span></div>
-      <button class="buy-btn">\${selectedProdId===p.id?"✓ Chwazi":"Chwazi"}</button>
-    </div>
-  `).join("");
-};
-
-window.selectProduct=id=>{
-  selectedProdId=id;
-  renderProducts();
-  updateSummary();
-  $("orderFormBox").scrollIntoView({behavior:"smooth",block:"nearest"});
-};
-
-window.updateSummary=()=>{
-  const p=selected();
-  if(!p){
-    $("summaryText").innerHTML="Chwazi yon pake anlè a pou wè pri a.";
-    refreshWalletUI();
-    return;
-  }
-  const fp=finalPrice();
-  const disc=fp<Number(p.price)?` <span style="color:var(--green)">(-\${site.promoPercent}% kòd YouTube aplike!)</span>`:"";
-  $("summaryText").innerHTML=`<b>Pwodwi :</b> \${esc(p.name)}<br><b>Pri pou peye :</b> <span style="color:var(--gold);font-weight:900">\({fp.toLocaleString()} HTG</span>\){disc}`;
-  refreshWalletUI();
-};
-
-window.submitOrder=async()=>{
-  const p=selected();
-  if(!p) return alert("Chwazi yon pwodwi dabò.");
-  const cost=finalPrice();
-  const bal=getUserBalance();
-  if(bal<cost){
-    alert(`❌ Balans ou pa ase (\${bal.toLocaleString()} HTG). Rechaje pòtfèy ou a dabò!`);
-    openRechargeModal();
-    return;
-  }
-  const pid=$("playerId").value.trim();
-  const name=$("playerName").value.trim();
-  if(!pid || pid.length<5) return alert("Antre yon UID jwè ki valid.");
-  if(!name) return alert("Antre non jwè a oswa WhatsApp ou.");
-
-  const btn=$("submitBtn");
-  btn.disabled=true;
+window.submitOrder=async function(){
+  const p=getSelectedProduct(),name=$("playerName").value.trim(),pid=$("playerId").value.trim(),ref=$("txRef").value.trim();
+  if(!p)return alert("Tanpri chwazi yon pwodwi dabò!");
+  if(!name||!pid)return alert("Tanpri antre non jwè ou ak ID jwè ou!");
+  if(!ref)return alert("Tanpri antre referans tranzaksyon NatCash la!");
+  if(!db)return alert("Koneksyon Firebase la poko disponib. Eseye ankò pita.");
+  const btn=$("submitBtn");btn.disabled=true;btn.textContent="Ap voye kòmand lan...";
   try{
     await addDoc(collection(db,"orders"),{
-      deviceId,product:p.name,price:cost,playerName:name,playerId:pid,
-      status:"An atant",date:new Date().toLocaleString(),createdAt:Date.now()
+      product:p.name,productId:p.id,price:getFinalPrice(),playerName:name,playerId:pid,
+      promoCode:$("promoCode").value.trim().toUpperCase()==="NOVA10"?"NOVA10":"",
+      txRef:ref,status:"An atant",date:new Date().toLocaleString(),createdAt:Date.now()
     });
-    if(p.isAccount && p.accDocId){
-      await updateDoc(doc(db,"accounts",p.accDocId),{status:"Vann"});
-    }
-    alert("✅ Kòmand lan pase ak siksè! "+cost.toLocaleString()+" HTG dedwi sou balans ou.");
-  }catch(e){
-    alert("Erè: "+e.message);
-  }finally{btn.disabled=false;}
+    alert("✅ Kòmand ou an soumèt avèk siksè! Li rete an atant verifikasyon peman.");
+    $("txRef").value="";
+  }catch(e){console.error(e);alert("❌ Erè pandan n ap voye kòmand lan. Verifye koneksyon ak règ Firestore yo.");}
+  finally{btn.disabled=false;btn.textContent="✓ SOUMÈT KÒMAND";}
 };
 
-window.openBuyAccountsModal=()=>{
-  const list=$("accountsModalList");
-  const pub=liveAccounts.filter(a=>a.status==="Pibliye");
-  list.innerHTML=pub.length?pub.map(a=>`
+window.openLoginModal=()=>{$("adminPassInput").value="";$("loginError").style.display="none";$("loginModal").style.display="block";};
+window.closeLoginModal=()=>{$("loginModal").style.display="none";};
+window.verifyAdmin=function(){
+  // Demo-only gate. This password is visible in the downloaded source and is NOT secure.
+  if($("adminPassInput").value.trim()==="NOVA2026"){
+    closeLoginModal();renderAdminOrders();renderAdminPrices();$("adminModal").style.display="block";
+  }else $("loginError").style.display="block";
+};
+window.closeAdmin=()=>$("adminModal").style.display="none";
+window.switchAdminTab=function(tab){
+  $("adm-tab-orders").classList.toggle("active",tab==="orders");
+  $("adm-tab-prices").classList.toggle("active",tab==="prices");
+  $("adminOrdersView").style.display=tab==="orders"?"block":"none";
+  $("adminPricesView").style.display=tab==="prices"?"block":"none";
+};
+function renderAdminOrders(){
+  const list=$("adminOrdersView");if(!list)return;
+  if(!liveOrders.length){list.innerHTML='<p class="notice">Poko gen okenn kòmand ki fèt.</p>';return;}
+  list.innerHTML=liveOrders.map(o=>`
     <div class="order-item">
-      \${a.photo?`<img src="${a.photo}" style="width:100%;height:140px;object-fit:cover;border-radius:9px;margin-bottom:7px;cursor:pointer" onclick="zoomPhoto('${a.photo}','${esc(a.title)}',${Number(a.price)})">`:""}
-      <b>\${esc(a.title)}</b>
-      <p style="color:var(--muted);font-size:.76rem;margin:3px 0">\${esc(a.desc||"Kont Free Fire Verifye")}</p>
-      <div style="color:var(--gold);font-weight:900;margin:6px 0">\${Number(a.price).toLocaleString()} HTG</div>
-      <button class="buy-btn" onclick="selectAccountFromModal('\${a.docId}')">🛒 Achte Kont Sa a</button>
-    </div>
-  `).join(""):'<p style="color:var(--muted);text-align:center;padding:15px">Poko gen kont FF pibliye kounye a.</p>';
-  $("buyAccountsModal").style.display="block";
-};
-
-window.selectAccountFromModal=docId=>{
-  selectedProdId="acc_"+docId;
-  closeModal("buyAccountsModal");
-  $("gamesHomeView").style.display="none";
-  $("gameProductsView").style.display="block";
-  $("product-grid").innerHTML="";
-  $("activeGameHeader").textContent="🎮 Achte Kont Free Fire";
-  $("uidLabel").textContent="Nimewo WhatsApp ou (pou resevwa kont lan)";
-  $("playerId").placeholder="Antre +509...";
-  updateSummary();
-};
-
-window.openSellModal=()=>$("sellAccountModal").style.display="block";
-
-function imageData(file,max=650){
-  return new Promise((resolve,reject)=>{
-    const r=new FileReader();
-    r.onload=()=>{
-      const im=new Image();
-      im.onload=()=>{
-        const scale=Math.min(1,max/im.width),c=document.createElement("canvas");
-        c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
-        c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-        resolve(c.toDataURL("image/jpeg",.72));
-      };
-      im.onerror=reject;im.src=r.result;
-    };
-    r.onerror=reject;r.readAsDataURL(file);
-  });
-}
-window.previewImage=(input,id)=>{if(input.files?.[0]){$(id).src=URL.createObjectURL(input.files[0]);$(id).style.display="block"}};
-window.zoomPhoto=(src,title,price)=>{$("zoomedImg").src=src;$("zoomedCaption").textContent=`\({title} —\){Number(price).toLocaleString()} HTG`;$("photoZoomModal").style.display="block"};
-
-window.submitAccountForSale=async()=>{
-  const sellerName=$("sellName").value.trim(),sellerWhatsapp=$("sellWhatsapp").value.trim(),title=$("sellTitle").value.trim(),price=Number($("sellPrice").value),file=$("sellPhotoInput").files[0];
-  if(!sellerName||!sellerWhatsapp||!title||price<=0||!file) return alert("Tanpri ranpli tout chan yo epi chwazi foto a.");
-  const b=$("sellSubmitBtn");b.disabled=true;
-  try{
-    await addDoc(collection(db,"accounts"),{sellerName,sellerWhatsapp,title,desc:"Vandè: "+sellerName,price,photo:await imageData(file),status:"An atant",createdAt:Date.now()});
-    alert("✅ Kont lan voye bay administratè a pou verifikasyon!");
-    closeModal("sellAccountModal");
-  }catch(e){alert("Erè: "+e.message)}finally{b.disabled=false}
-};
-
-window.openCommentsModal=()=>$("commentsModal").style.display="block";
-window.submitComment=async()=>{
-  const name=$("commentName").value.trim(),text=$("commentText").value.trim();
-  if(!name||!text) return alert("Antre non ou ak komantè ou.");
-  const b=$("commentBtn");b.disabled=true;
-  try{
-    await addDoc(collection(db,"comments"),{name,text,rating:$("commentRating").value,createdAt:Date.now()});
-    $("commentName").value="";$("commentText").value="";
-    alert("Mèsi pou komantè ou!");
-  }catch(e){alert("Erè: "+e.message)}finally{b.disabled=false}
-};
-
-window.openMyHistoryModal=()=>{
-  const myRec=liveRecharges.filter(r=>r.deviceId===deviceId);
-  const myOrd=liveOrders.filter(o=>o.deviceId===deviceId);
-  $("historyContent").innerHTML=`
-    <h4 style="margin-bottom:6px;color:var(--green)">💳 Rechaj Pòtfèy Mwen</h4>
-    \${myRec.length?myRec.map(r=>`<div class="order-item"><b>+${Number(r.amount).toLocaleString()} HTG</b> — Ref: ${esc(r.txRef)}<br><small>${esc(r.date)} | Estati: <b>${esc(r.status)}</b></small></div>`).join(""):'<p style="font-size:.8rem;color:var(--muted);margin-bottom:10px">Poko gen rechaj.</p>'}
-    <h4 style="margin:12px 0 6px;color:var(--gold)">📦 Kòmand Mwen Yo</h4>
-    \${myOrd.length?myOrd.map(o=>`<div class="order-item"><b>${esc(o.product)}</b> (${Number(o.price).toLocaleString()} HTG)<br><small>UID: ${esc(o.playerId)} | Estati: <b>${esc(o.status)}</b></small></div>`).join(""):'<p style="font-size:.8rem;color:var(--muted)">Poko gen kòmand.</p>'}
-  `;
-  $("historyModal").style.display="block";
-};
-
-function weekly(){
-  const since=Date.now()-604800000,counts={};
-  liveOrders.filter(o=>(o.createdAt||0)>=since&&o.status!=="Refize").forEach(o=>{
-    const id=(o.playerId||"").trim();if(!id)return;
-    counts[id]??={playerId:id,playerName:o.playerName||"Jwè",total:0};
-    counts[id].total++;
-  });
-  const arr=Object.values(counts).sort((a,b)=>b.total-a.total);
-  $("weeklyLeaderboard").innerHTML=arr.length?arr.slice(0,3).map((p,i)=>`<div class="leader-row">#\${i+1} esc(p.playerName) — <b>{p.total}/600</b></div>`).join(""):"Poko gen kòmand semèn sa a.";
-}
-
-onSnapshot(catalogRef,async s=>{
-  if(s.exists()&&Array.isArray(s.data().items)&&s.data().items.length) allProducts=s.data().items;
-  else await setDoc(catalogRef,{items:defaults},{merge:true});
-  renderProducts();updateSummary();renderAdminPrices();
-});
-onSnapshot(query(collection(db,"recharges"),orderBy("createdAt","desc")),s=>{
-  liveRecharges=s.docs.map(d=>({docId:d.id,...d.data()}));
-  refreshWalletUI();renderAdminRecharges();
-});
-onSnapshot(query(collection(db,"orders"),orderBy("createdAt","desc")),s=>{
-  liveOrders=s.docs.map(d=>({docId:d.id,...d.data()}));
-  refreshWalletUI();renderAdminOrders();weekly();
-});
-onSnapshot(query(collection(db,"accounts"),orderBy("createdAt","desc")),s=>{
-  liveAccounts=s.docs.map(d=>({docId:d.id,...d.data()}));
-  renderAdminAccounts();
-});
-onSnapshot(query(collection(db,"comments"),orderBy("createdAt","desc")),s=>{
-  $("commentsList").innerHTML=s.empty?"Poko gen komantè.":s.docs.map(d=>{const c=d.data();return `<div class="order-item"><b>esc(c.name)</b> <span>{esc(c.rating)}</span><p style="margin-top:4px">\({esc(c.text)}</p></div>`}).join(""); }); onSnapshot(siteRef,s=>{ if(s.exists()) site={...site,...s.data()}; applySite();renderAdminSettings();renderAdminPromo();updateSummary(); });  function applySite(){ $("heroTitle").textContent=site.siteTitle; $("heroDescription").textContent=site.siteDescription; $("natcashNumber").textContent=site.natcash; $("weeklyTitle").textContent=site.weeklyTitle; if(site.tickerText) $("tickerText").textContent=site.tickerText; if(site.ffPhoto){ $("ffCoverImg").src=site.ffPhoto; $("ffCoverImg").style.display="block"; $("ffArtIcon").style.display="none"; } if(site.bsPhoto){ $("bsCoverImg").src=site.bsPhoto; $("bsCoverImg").style.display="block"; $("bsArtIcon").style.display="none"; } const ytUrl=site.youtube && site.youtube.startsWith("http") ? site.youtube : "https://youtube.com"; $("heroYtBtn").href=ytUrl; $("drawerYtLink").href=ytUrl; if(site.primaryColor) document.documentElement.style.setProperty("--purple",site.primaryColor); if(site.accentColor) document.documentElement.style.setProperty("--accent",site.accentColor); if(site.goldColor) document.documentElement.style.setProperty("--gold",site.goldColor); if(site.bgColor) document.documentElement.style.setProperty("--bg",site.bgColor); if(site.background) document.body.style.backgroundImage=`linear-gradient(rgba(6,5,16,.85),rgba(6,5,16,.92)),url("\){site.background}")`;
-  else document.body.style.backgroundImage="";
-}
-
-onAuthStateChanged(auth,u=>currentAdminUser=u);
-let taps=0,timer;$("secretAdminTrigger").onclick=()=>{taps++;clearTimeout(timer);if(taps>=3){taps=0;openLoginModal()}else timer=setTimeout(()=>taps=0,850)};
-window.openLoginModal=()=>{if(currentAdminUser){openAdmin();return}$("loginModal").style.display="block";$("loginError").style.display="none"};
-window.verifyAdmin=async()=>{
-  const b=$("loginBtn");b.disabled=true;
-  try{await signInWithEmailAndPassword(auth,$("adminEmailInput").value.trim(),$("adminPassInput").value);closeModal("loginModal");openAdmin()}
-  catch(e){$("loginError").textContent="Erè koneksyon: "+e.code;$("loginError").style.display="block"}finally{b.disabled=false}
-};
-function openAdmin(){renderAdminRecharges();renderAdminOrders();renderAdminAccounts();renderAdminPrices();renderAdminSettings();renderAdminPromo();$("adminModal").style.display="block"}
-window.logoutAdmin=async()=>{await signOut(auth);closeModal("adminModal")};
-window.switchAdminTab=tab=>{
-  ["recharges","orders","accounts","prices","settings","promo"].forEach(x=>{
-    $("adm-tab-"+x).classList.toggle("active",x===tab);
-    $("admin"+x[0].toUpperCase()+x.slice(1)+"View").style.display=x===tab?"block":"none";
-  });
-};
-
-window.renderAdminRecharges=()=>{
-  $("adminRechargesView").innerHTML=liveRecharges.length?liveRecharges.map(r=>`
-    <div class="order-item">
-      <b>💳 +Number(r.amount).toLocaleString() HTG — {esc(r.user)}</b>
-      <p>Ref NatCash : <b style="color:var(--gold)">\${esc(r.txRef)}</b></p>
-      <small>\({esc(r.date)} \vert{} Estati : <b>\){esc(r.status)}</b></small>
-      <div class="adm-actions">
-        \${r.status!=="Apwouve"?`<button class="adm-btn" style="background:#059669" onclick="approveRecharge('${r.docId}')">✔️ Apwouve (+HTG)</button>`:""}
-        \${r.status!=="Refize"?`<button class="adm-btn" style="background:#b45309" onclick="refuseRecharge('${r.docId}')">✖ Refize</button>`:""}
-        <button class="adm-btn" style="background:#dc2626" onclick="deleteRecharge('\${r.docId}')">Efase</button>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px">
+        <strong>${escapeHTML(o.product)} (${Number(o.price||0).toLocaleString()} HTG)</strong>
+        <span class="status-badge ${o.status==="Livre"?"done":"pending"}">${escapeHTML(o.status||"An atant")}</span>
       </div>
-    </div>
-  `).join(""):"Poko gen demann rechaj.";
+      <div>Jwè: <strong>${escapeHTML(o.playerName)}</strong> | ID: <strong>${escapeHTML(o.playerId)}</strong></div>
+      <div>Ref NatCash: <strong style="color:#10b981">${escapeHTML(o.txRef)}</strong></div>
+      <div style="font-size:.74rem;color:#9ca3af;margin-top:4px">${escapeHTML(o.date||"")}</div>
+      ${o.status!=="Livre"?`<button onclick="markDone('${escapeHTML(o.docId)}')" style="margin-top:8px;background:#10b981;color:white;border:0;padding:6px 10px;border-radius:6px;font-weight:700;cursor:pointer">✓ Make kòm Livre</button>`:""}
+    </div>`).join("");
+}
+window.markDone=async function(id){
+  if(!db)return alert("Firebase pa konekte.");
+  if(!confirm("Èske ou konfime kòmand sa a livre?"))return;
+  try{await updateDoc(doc(db,"orders",id),{status:"Livre"});}
+  catch(e){console.error(e);alert("Pa kapab mete kòmand lan kòm Livre. Verifye dwa administratè yo.");}
 };
-window.approveRecharge=id=>updateDoc(doc(db,"recharges",id),{status:"Apwouve"});
-window.refuseRecharge=id=>updateDoc(doc(db,"recharges",id),{status:"Refize"});
-window.deleteRecharge=id=>confirm("Efase rechaj sa a?")&&deleteDoc(doc(db,"recharges",id));
-
-window.renderAdminOrders=()=>{
-  $("adminOrdersView").innerHTML=liveOrders.length?liveOrders.map(o=>`
-    <div class="order-item">
-      <b>esc(o.product) ({Number(o.price).toLocaleString()} HTG)</b>
-      <p>\({esc(o.playerName)} \vert{} UID: <b>\){esc(o.playerId)}</b></p>
-      <small>esc(o.date) — {esc(o.status
+function renderAdminPrices(){
+  const view=$("adminPricesView");if(!view)return;
+  view.innerHTML=allProducts.map((p,i)=>`
+    <div class="price-row"><span style="font-size:.86rem;font-weight:600">${escapeHTML(p.icon||"💎")} ${escapeHTML(p.name)}</span>
+    <div style="display:flex;align-items:center;gap:6px"><input type="number" min="1" step="1" id="price-inp-${i}" value="${Number(p.price)}"><span style="font-size:.8rem;color:#9ca3af">HTG</span></div></div>`).join("")+
+    '<button class="submit-btn" onclick="savePrices()">💾 Anrejistre Nouvo Pri yo</button>';
+}
+window.savePrices=async function(){
+  if(!db||!configRef)return alert("Firebase pa konekte.");
+  const updated=allProducts.map((p,i)=>{
+    const field=$("price-inp-"+i),value=Number(field?.value);
+    if(!Number.isFinite(value)||value<=0)throw new Error("Mete yon pri ki valab pou chak pwodwi.");
+    return {...p,price:Math.round(value)};
+  });
+  try{await setDoc(configRef,{items:updated});alert("Pri yo anrejistre. Kliyan yo ap wè mizajou a.");}
+  catch(e){console.error(e);alert("Pa kapab anrejistre pri yo. Verifye dwa administratè yo.");}
+};
+$("adminPassInput").addEventListener("keydown",e=>{if(e.key==="Enter")verifyAdmin();});
+document.querySelectorAll(".modal").forEach(modal=>modal.addEventListener("click",e=>{if(e.target===modal)modal.style.display="none";}));
+</script>
+</body>
+</html>
