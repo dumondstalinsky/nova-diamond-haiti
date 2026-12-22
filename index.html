@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NOVA DIAMOND HAITI — #1 Top Up Free Fire, Blood Strike & PUBG</title>
+<title>NOVA DIAMOND HAITI — #1 Top Up Free Fire & Blood Strike</title>
 <meta name="theme-color" content="#060510">
 <style>
 :root{
@@ -152,8 +152,10 @@ input[type=checkbox]{width:auto}
   display:flex;align-items:center;gap:8px;font-weight:900;font-size:.84rem;
   text-decoration:none;box-shadow:0 8px 24px rgba(37,211,102,.45);border:2px solid #fff;
 }
-.video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:#000;margin:10px 0}
-.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.anim-guide{background:#0a0915;border:1px solid var(--purple);border-radius:14px;padding:14px;margin:10px 0;text-align:center}
+.anim-step{display:none;animation:fadeIn .35s ease}
+.anim-step.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -161,7 +163,7 @@ input[type=checkbox]{width:auto}
 <div class="container">
   <div class="ticker-wrap">
     <div class="ticker" id="tickerText">
-      🔥 BYENVINI SOU NOVA DIAMOND HAITI • FREE FIRE, BLOOD STRIKE, PUBG & DLS TOP UP RAPID • AL CHÈCHE KÒD PROMO RABÈ OU SOU CHANÈL YOUTUBE NOU AN ! 💎
+      🔥 BYENVINI SOU NOVA DIAMOND HAITI • FREE FIRE & BLOOD STRIKE TOP UP RAPID • AL CHÈCHE KÒD PROMO RABÈ OU SOU CHANÈL YOUTUBE NOU AN ! 💎
     </div>
   </div>
 
@@ -187,7 +189,7 @@ input[type=checkbox]{width:auto}
 
   <section class="hero">
     <div class="hero-badge" id="adminStatusBadge">🟢 ADMIN ANLIY • LIVREZON 5 A 10 MINIT</div>
-    <h1 id="heroTitle">Top Up Free Fire, Blood Strike & Plis 🔥</h1>
+    <h1 id="heroTitle">Top Up Free Fire & Blood Strike 🔥</h1>
     <p id="heroDescription">Tape sou jwèt ou a anba a pou w wè pri yo, epi rechaje balans ou pou kòmande.</p>
     <div class="hero-btns">
       <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="yt-pill-btn" id="heroYtBtn">
@@ -228,8 +230,21 @@ input[type=checkbox]{width:auto}
         ⚠️ Ou ka wè tout pri yo anlè a, men fòk ou rechaje kont ou (+ HTG) pou pase kòmand.
       </div>
 
-      <label id="uidLabel">ID Jwè (UID)</label>
-      <input id="playerId" placeholder="Antre UID jwè ou a">
+      <!-- CHAN POU JWÈT KI GEN UID -->
+      <div id="uidInputGroup">
+        <label id="uidLabel">ID Jwè (UID)</label>
+        <input id="playerId" placeholder="Antre UID jwè ou a">
+      </div>
+
+      <!-- CHAN POU JWÈT KI PA GEN UID (EX: DLS, FC MOBILE, EFOOTBALL) -->
+      <div id="loginInputGroup" style="display:none">
+        <label id="loginMethodLabel">Kalite Kont (Konami ID / EA / Google / Facebook)</label>
+        <input id="gameLoginType" placeholder="Egzanp: Google, Konami ID, Facebook...">
+        <label>Imèl oswa Nimewo Kont Jwèt la</label>
+        <input id="gameAccountEmail" placeholder="Antre imèl kont jwèt la">
+        <label>Modpas Kont Jwèt la (Pou nou ka mete pake a)</label>
+        <input type="text" id="gameAccountPass" placeholder="Antre modpas kont jwèt la">
+      </div>
 
       <label>Non jwè / WhatsApp</label>
       <input id="playerName" placeholder="Non nan jwèt la oswa +509...">
@@ -259,7 +274,7 @@ input[type=checkbox]{width:auto}
     <button class="drawer-item" onclick="closeDrawer();openClientAuth()">👤 Kont Mwen (Google / Imèl)</button>
     <button class="drawer-item drawer-ref" onclick="closeDrawer();openReferralModal()">🎁 Envite Zanmi (Genyen HTG)</button>
     <button class="drawer-item" onclick="closeDrawer();openRechargeModal()">💳 Rechaje Balans (+ HTG)</button>
-    <button class="drawer-item" onclick="closeDrawer();openTutorialModal()">🎬 Videyo : Kijan pou w Top Up</button>
+    <button class="drawer-item" onclick="closeDrawer();openTutorialModal()">🎬 Gid Anime : Kijan pou w Top Up</button>
     <button class="drawer-item" onclick="closeDrawer();openBuyAccountsModal()">🎮 Achte Kont Free Fire</button>
     <button class="drawer-item" onclick="closeDrawer();openSellModal()">📸 Vann Kont Free Fire Ou</button>
     <button class="drawer-item" onclick="closeDrawer();openCommentsModal()">💬 Komantè Kliyan Yo</button>
@@ -291,21 +306,37 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- MODAL VIDEYO TITORYÈL -->
+<!-- MODAL GID ANIME TITORYÈL -->
 <div class="modal" id="tutorialModal">
   <div class="modal-content">
     <div class="modal-head">
       <h3>🎬 Kijan pou w Top Up sou Sit la</h3>
       <button class="close-btn" onclick="closeModal('tutorialModal')">✖</button>
     </div>
-    <div class="video-box" id="tutorialVideoContainer"></div>
-    <p style="font-size:.8rem;color:#cbd5e1;line-height:1.5;margin-top:8px">
-      1. Chwazi jwèt ou a pou w wè pri yo.<br>
-      2. Konekte ak Google/Imèl epi peze <b>+ 0 HTG</b> pou rechaje via NatCash.<br>
-      3. Antre UID ou epi pase kòmand ou — livrezon an fèt nan <b>5 a 10 minit</b> !
-    </p>
+    <div class="anim-guide">
+      <div class="anim-step active" id="animStep1">
+        <div style="font-size:2.6rem;margin-bottom:6px">🎮 ➔ 💎</div>
+        <b style="color:var(--gold)">ETAP 1 : Chwazi Jwèt & Pake Ou</b>
+        <p style="font-size:.8rem;color:#cbd5e1;margin-top:5px">Tape sou jwèt ou a (Free Fire, Blood Strike...) pou w wè tout pri yo an Goud (HTG).</p>
+      </div>
+      <div class="anim-step" id="animStep2">
+        <div style="font-size:2.6rem;margin-bottom:6px">👤 ➔ 💳</div>
+        <b style="color:var(--green)">ETAP 2 : Konekte & Rechaje (+ HTG)</b>
+        <p style="font-size:.8rem;color:#cbd5e1;margin-top:5px">Konekte ak Google/Imèl, peze <b>+ 0 HTG</b> anlè a, voye NatCash epi antre referans SMS la.</p>
+      </div>
+      <div class="anim-step" id="animStep3">
+        <div style="font-size:2.6rem;margin-bottom:6px">🚀 ➔ ⚡</div>
+        <b style="color:#67e8f9">ETAP 3 : Pase Kòmand & Resevwa</b>
+        <p style="font-size:.8rem;color:#cbd5e1;margin-top:5px">Antre UID ou (oswa enfòmasyon kont lan) epi peze Kòmande. Livrezon an fèt nan <b>5 a 10 minit</b> !</p>
+      </div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:12px">
+        <button class="adm-btn" style="background:var(--purple)" onclick="showAnimStep(1)">1</button>
+        <button class="adm-btn" style="background:var(--purple)" onclick="showAnimStep(2)">2</button>
+        <button class="adm-btn" style="background:var(--purple)" onclick="showAnimStep(3)">3</button>
+      </div>
+    </div>
     <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="submit-btn" id="tutYtBtn" style="display:block;text-align:center;text-decoration:none;margin-top:10px;background:#dc2626">
-      ▶️ Abòne ak Chanèl YouTube Nou an
+      ▶️ Gade Videyo sou Chanèl YouTube Nou an
     </a>
   </div>
 </div>
@@ -491,12 +522,10 @@ function notifyAdmin(subject, message) {
   }).catch(() => {});
 }
 
+// SÈLMAN FREE FIRE AK BLOOD STRIKE PA DEFO (Ou ka ajoute DLS, FC Mobile, eFootball nan Panèl Admin lan)
 const defaultGames = [
-  { id: "ff", name: "Free Fire", sub: "Dyaman & Pass", badge: "🔥 POPILÈ", icon: "🔥💎", photo: "", uidLabel: "ID Jwè Free Fire (UID)" },
-  { id: "bs", name: "Blood Strike", sub: "Gold & Strike Pass", badge: "🔫 POPILÈ", icon: "🔫🪙", photo: "", uidLabel: "ID Jwè Blood Strike (UID)" },
-  { id: "pubg", name: "PUBG Mobile", sub: "UC & Royale Pass", badge: "🪂 NOUVO", icon: "🪂💰", photo: "", uidLabel: "ID Jwè PUBG (UID)" },
-  { id: "dls", name: "DLS 26", sub: "Gems & Coins", badge: "⚽ NOUVO", icon: "⚽💎", photo: "", uidLabel: "Kòd / ID Kont DLS" },
-  { id: "fc", name: "Flex City", sub: "Gold & VIP Pass", badge: "🏎️ NOUVO", icon: "🏎️💵", photo: "", uidLabel: "ID Jwè Flex City" }
+  { id: "ff", name: "Free Fire", sub: "Dyaman & Pass", badge: "🔥 POPILÈ", icon: "🔥💎", photo: "", inputType: "uid", uidLabel: "ID Jwè Free Fire (UID)" },
+  { id: "bs", name: "Blood Strike", sub: "Gold & Strike Pass", badge: "🔫 NOUVO", icon: "🔫🪙", photo: "", inputType: "uid", uidLabel: "ID Jwè Blood Strike (UID)" }
 ];
 
 const defaults = [
@@ -514,14 +543,9 @@ const defaults = [
   {id:"bs3",game:"bs",name:"300 + 20 Gold BS",price:530,icon:"🪙"},
   {id:"bs4",game:"bs",name:"500 + 40 Gold BS",price:880,icon:"🪙"},
   {id:"bs5",game:"bs",name:"1000 + 100 Gold BS",price:1750,icon:"🪙"},
-  {id:"bs6",game:"bs",name:"Strike Pass Elite",price:720,icon:"⚡"},
-  {id:"pubg1",game:"pubg",name:"60 UC PUBG",price:175,icon:"💰"},
-  {id:"pubg2",game:"pubg",name:"325 UC PUBG",price:820,icon:"💰"},
-  {id:"pubg3",game:"pubg",name:"660 UC PUBG",price:1590,icon:"👑"},
-  {id:"dls1",game:"dls",name:"100 Gems DLS",price:220,icon:"💎"},
-  {id:"dls2",game:"dls",name:"500 Gems DLS",price:950,icon:"💎"},
-  {id:"fc1",game:"fc",name:"100 Gold Flex City",price:210,icon:"💵"},
-  {id:"fc2",game:"fc",name:"500 Gold Flex City",price:920,icon:"💵"}
+  {id:"bs6",game:"bs",name:"2000 + 260 Gold BS",price:3350,icon:"🪙"},
+  {id:"bs7",game:"bs",name:"Strike Pass Elite",price:720,icon:"⚡"},
+  {id:"bs8",game:"bs",name:"Strike Pass Premium",price:1520,icon:"🔥"}
 ];
 
 let allGames = [...defaultGames], allProducts = [...defaults];
@@ -532,14 +556,13 @@ let site = {
   natcash: "+50956441805",
   whatsapp: "+50956441805",
   youtube: "https://" + "www.youtube" + ".com/@novadiamondayiti",
-  tutorialVideo: "https://" + "www.youtube" + ".com/embed?listType=user_uploads&list=novadiamondayiti",
   adminOnline: true,
   refBonus: 50,
   promoCode: "NOVA10",
   promoPercent: 10,
   promoActive: true,
-  tickerText: "🔥 BYENVINI SOU NOVA DIAMOND HAITI • FREE FIRE, BLOOD STRIKE, PUBG & DLS TOP UP RAPID • AL CHÈCHE KÒD PROMO RABÈ OU SOU CHANÈL YOUTUBE NOU AN ! 💎",
-  siteTitle: "Top Up Free Fire, Blood Strike & Plis 🔥",
+  tickerText: "🔥 BYENVINI SOU NOVA DIAMOND HAITI • FREE FIRE & BLOOD STRIKE TOP UP RAPID • AL CHÈCHE KÒD PROMO RABÈ OU SOU CHANÈL YOUTUBE NOU AN ! 💎",
+  siteTitle: "Top Up Free Fire & Blood Strike 🔥",
   siteDescription: "Tape sou jwèt ou a anba a pou w wè pri yo, epi rechaje balans ou pou kòmande.",
   weeklyTitle: "🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !",
   primaryColor: "#7c3aed",
@@ -548,7 +571,6 @@ let site = {
   bgColor: "#060510"
 };
 
-// Sove kòd parennaj (?ref=UID) si yon zanmi ouvri lyen envitasyon an
 const urlParams = new URLSearchParams(window.location.search);
 if (urlParams.get("ref")) {
   localStorage.setItem("nova_referred_by", urlParams.get("ref"));
@@ -573,11 +595,18 @@ window.openCommentsModal = () => { renderComments(); $("commentsModal").style.di
 window.openBuyAccountsModal = () => { renderAccountsModal(); $("buyAccountsModal").style.display = "block"; };
 window.openMyHistoryModal = () => { renderHistory(); $("historyModal").style.display = "block"; };
 
+let animTimer = null;
+window.showAnimStep = n => {
+  [1, 2, 3].forEach(i => $("animStep" + i).classList.toggle("active", i === n));
+};
 window.openTutorialModal = () => {
-  let vid = site.tutorialVideo || "";
-  if (vid.includes("watch?v=")) vid = vid.replace("watch?v=", "embed/");
-  else if (vid.includes("youtu.be/")) vid = "https://" + "www.youtube" + ".com/embed/" + vid.split("youtu.be/")[1].split("?")[0];
-  $("tutorialVideoContainer").innerHTML = `<iframe src="${esc(vid)}" allowfullscreen></iframe>`;
+  let step = 1;
+  showAnimStep(1);
+  clearInterval(animTimer);
+  animTimer = setInterval(() => {
+    step = step >= 3 ? 1 : step + 1;
+    showAnimStep(step);
+  }, 3200);
   $("tutorialModal").style.display = "block";
 };
 
@@ -674,12 +703,22 @@ window.renderGamesGrid = () => {
 window.openGameCatalog = gameId => {
   activeGame = gameId;
   selectedProdId = null;
-  const gObj = allGames.find(x => x.id === gameId) || { name: gameId.toUpperCase(), uidLabel: "ID Jwè (UID)" };
+  const gObj = allGames.find(x => x.id === gameId) || { name: gameId.toUpperCase(), inputType: "uid", uidLabel: "ID Jwè (UID)" };
   $("gamesHomeView").style.display = "none";
   $("gameProductsView").style.display = "block";
   $("activeGameHeader").textContent = "🎮 Pake " + gObj.name;
-  $("uidLabel").textContent = gObj.uidLabel || ("ID Jwè " + gObj.name);
-  $("playerId").placeholder = "Antre " + (gObj.uidLabel || "UID ou a");
+
+  if (gObj.inputType === "login") {
+    $("uidInputGroup").style.display = "none";
+    $("loginInputGroup").style.display = "block";
+    $("loginMethodLabel").textContent = "Kalite Koneksyon Kont " + gObj.name + " (Google / Konami / EA / Facebook)";
+  } else {
+    $("uidInputGroup").style.display = "block";
+    $("loginInputGroup").style.display = "none";
+    $("uidLabel").textContent = gObj.uidLabel || ("ID Jwè " + gObj.name);
+    $("playerId").placeholder = "Antre " + (gObj.uidLabel || "UID ou a");
+  }
+
   renderProducts();
   updateSummary();
   refreshWalletUI();
@@ -834,9 +873,23 @@ window.submitOrder = async () => {
   if (!auth.currentUser) { openClientAuth(); return; }
   const p = selected();
   if (!p) return alert("Tanpri chwazi yon pake anvan!");
-  const uid = $("playerId").value.trim();
+  const gObj = allGames.find(x => x.id === activeGame) || { inputType: "uid" };
   const name = $("playerName").value.trim();
-  if (!p.isAccount && !uid) return alert("Antre ID jwè (UID) ou a.");
+
+  let accountInfo = "";
+  if (p.isAccount) {
+    accountInfo = "Kont FF";
+  } else if (gObj.inputType === "login") {
+    const lType = $("gameLoginType").value.trim();
+    const lEmail = $("gameAccountEmail").value.trim();
+    const lPass = $("gameAccountPass").value.trim();
+    if (!lType || !lEmail || !lPass) return alert("Ranpli kalite koneksyon an, imèl la ak modpas kont jwèt la.");
+    accountInfo = `${lType} | ${lEmail} | Pass: ${lPass}`;
+  } else {
+    const uid = $("playerId").value.trim();
+    if (!uid) return alert("Antre ID jwè (UID) ou a.");
+    accountInfo = uid;
+  }
   if (!name) return alert("Antre non jwè a oswa nimewo WhatsApp ou.");
 
   const price = finalPrice();
@@ -859,7 +912,7 @@ window.submitOrder = async () => {
       game: p.isAccount ? "account" : activeGame,
       productName: p.name,
       price,
-      playerId: uid || "Kont FF",
+      playerId: accountInfo,
       playerName: name,
       promoUsed: price < Number(p.price) ? $("promoCode").value.trim().toUpperCase() : "",
       referredBy: (isFirstOrder && refBy && refBy !== auth.currentUser.uid) ? refBy : "",
@@ -872,11 +925,13 @@ window.submitOrder = async () => {
       await updateDoc(doc(db, "accounts", p.accDocId), { status: "Vann" });
     }
 
-    notifyAdmin("🚀 Nouvo Kòmand: " + p.name, `Jwè: ${name}\nUID: ${uid || "Kont FF"}\nPwodwi: ${p.name}\nPri: ${price} HTG`);
+    notifyAdmin("🚀 Nouvo Kòmand: " + p.name, `Jwè: ${name}\nKont/UID: ${accountInfo}\nPwodwi: ${p.name}\nPri: ${price} HTG`);
     const waNum = (site.whatsapp || site.natcash || "+50956441805").replace(/\D/g, "");
-    const waUrl = "https://" + "wa.me/" + waNum + "?text=" + encodeURIComponent(`Bonjou NOVA DIAMOND, mwen fèk pase kòmand:\nPake: ${p.name}\nUID: ${uid || "Kont FF"}\nNon: ${name}`);
+    const waUrl = "https://" + "wa.me/" + waNum + "?text=" + encodeURIComponent(`Bonjou NOVA DIAMOND, mwen fèk pase kòmand:\nPake: ${p.name}\nUID/Kont: ${accountInfo}\nNon: ${name}`);
     selectedProdId = null;
     $("playerId").value = "";
+    $("gameAccountEmail").value = "";
+    $("gameAccountPass").value = "";
     renderProducts();
     updateSummary();
     alert("✅ Kòmand ou an pase avèk siksè! Livrezon ap fèt nan 5 a 10 minit.");
@@ -1018,7 +1073,7 @@ function renderHistory() {
     ${myOrd.length ? myOrd.map(o => `
       <div class="order-item">
         <b>${esc(o.productName)}</b> (${Number(o.price).toLocaleString()} HTG)<br>
-        UID: ${esc(o.playerId)} • <b>${esc(o.status)}</b><br>
+        UID/Kont: ${esc(o.playerId)} • <b>${esc(o.status)}</b><br>
         <small style="color:var(--muted)">${esc(o.date)}</small>
       </div>
     `).join("") : `<p style="font-size:.8rem;color:var(--muted)">Okenn kòmand.</p>`}
@@ -1131,10 +1186,11 @@ window.addNewGameAdmin = async () => {
   const name = $("newGameName").value.trim();
   const sub = $("newGameSub").value.trim() || "Top Up Rapid";
   const icon = $("newGameIcon").value.trim() || "🎮";
+  const inputType = $("newGameInputType").value;
   const uidLabel = $("newGameUid").value.trim() || ("ID Jwè " + name);
-  if (!name) return alert("Antre non jwèt la (ex: eFootball, FC Mobile).");
+  if (!name) return alert("Antre non jwèt la (ex: DLS, FC Mobile, eFootball).");
   const id = name.toLowerCase().replace(/[^a-z0-9]/g, "") + "_" + Date.now().toString().slice(-3);
-  const updatedGames = [...allGames, { id, name, sub, badge: "🔥 NOUVO", icon, photo: "", uidLabel }];
+  const updatedGames = [...allGames, { id, name, sub, badge: "🔥 NOUVO", icon, photo: "", inputType, uidLabel }];
   await setDoc(catalogRef, { items: allProducts, games: updatedGames }, { merge: true });
   alert("✅ Jwèt " + name + " ajoute!");
 };
@@ -1179,7 +1235,7 @@ function renderAllAdmin() {
   $("adminOrdersView").innerHTML = liveOrders.map(o => `
     <div class="order-item">
       <b>${esc(o.productName)}</b> (${Number(o.price).toLocaleString()} HTG)<br>
-      UID: <b>${esc(o.playerId)}</b> • ${esc(o.playerName)}<br>
+      UID/Kont: <b>${esc(o.playerId)}</b> • ${esc(o.playerName)}<br>
       Estati: <b>${esc(o.status)}</b>
       <div class="adm-actions">
         <button class="adm-btn" style="background:#059669" onclick="updDocStatus('orders','${o.docId}','Livre')">✓ Livre</button>
@@ -1205,17 +1261,22 @@ function renderAllAdmin() {
     <h4 style="margin-bottom:6px;color:var(--gold)">🎮 Jwèt Disponib Yo</h4>
     ${allGames.map((g, i) => `
       <div class="edit-prod-row">
-        <span style="flex:1;font-size:.82rem"><b>${esc(g.icon)} ${esc(g.name)}</b></span>
+        <span style="flex:1;font-size:.82rem"><b>${esc(g.icon)} ${esc(g.name)}</b> <small style="color:var(--muted)">(${g.inputType === "login" ? "Imèl/Modpas" : "UID"})</small></span>
         <button class="adm-btn" style="background:#dc2626" onclick="delGameAdmin(${i})">✖</button>
       </div>
     `).join("")}
     <div class="edit-prod-card" style="margin-top:8px">
-      <b style="font-size:.8rem">➕ Ajoute yon Nouvo Jwèt (eFootball, FC Mobile...)</b>
-      <input id="newGameName" placeholder="Non jwèt la (ex: eFootball)">
-      <input id="newGameSub" placeholder="Sou-tit (ex: Coins & Pack)">
+      <b style="font-size:.8rem">➕ Ajoute yon Nouvo Jwèt (DLS, FC Mobile, eFootball...)</b>
+      <input id="newGameName" placeholder="Non jwèt la (ex: DLS, FC Mobile, eFootball)">
+      <input id="newGameSub" placeholder="Sou-tit (ex: Gems & Coins)">
+      <label style="font-size:.73rem">Ki enfòmasyon kliyan an dwe bay pou jwèt sa a ?</label>
+      <select id="newGameInputType">
+        <option value="login">Kont Imèl + Modpas (Pou DLS, FC Mobile, eFootball...)</option>
+        <option value="uid">ID Jwè / UID (Pou Free Fire, Blood Strike, PUBG...)</option>
+      </select>
       <div class="edit-prod-row">
         <input id="newGameIcon" placeholder="Ikòn (ex: ⚽)" style="width:85px">
-        <input id="newGameUid" placeholder="Non ID a (ex: Owner ID)">
+        <input id="newGameUid" placeholder="Tèks ID (si l gen UID)">
       </div>
       <button class="adm-btn" style="background:#7c3aed;width:100%" onclick="addNewGameAdmin()">➕ Ajoute Jwèt La</button>
     </div>
@@ -1240,10 +1301,10 @@ function renderAllAdmin() {
     <div class="edit-prod-card" style="margin-top:12px">
       <b style="font-size:.8rem">➕ Ajoute yon Nouvo Pake Dyaman / Coins</b>
       <select id="newProdGame">${allGames.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select>
-      <input id="newProdName" placeholder="Non pake a (ex: 1050 eFootball Coins)">
+      <input id="newProdName" placeholder="Non pake a (ex: 500 Gems DLS)">
       <div class="edit-prod-row">
         <input id="newProdPrice" type="number" placeholder="Pri (HTG)">
-        <input id="newProdIcon" placeholder="Ikòn (🪙)" style="width:85px">
+        <input id="newProdIcon" placeholder="Ikòn (💎)" style="width:85px">
       </div>
       <button class="adm-btn" style="background:#059669;width:100%" onclick="addNewProdAdmin()">➕ Ajoute Pake Sa a</button>
     </div>
@@ -1254,7 +1315,6 @@ function renderAllAdmin() {
     <label>Nimewo NatCash</label><input id="setNatcash" value="${esc(site.natcash)}">
     <label>Nimewo WhatsApp Sipò (Bouton Èd)</label><input id="setWhatsapp" value="${esc(site.whatsapp || site.natcash)}">
     <label>Lyen Chanèl YouTube</label><input id="setYt" value="${esc(site.youtube)}">
-    <label>Lyen Videyo Titoryèl (Kijan pou Top Up)</label><input id="setTutVid" value="${esc(site.tutorialVideo || "")}">
     <label>Bonis Envite Zanmi (HTG)</label><input type="number" id="setRefBonus" value="${site.refBonus || 50}">
     <label>Tèks Ticker</label><input id="setTicker" value="${esc(site.tickerText)}">
     <label>Tit Prensipal</label><input id="setTitle" value="${esc(site.siteTitle)}">
@@ -1287,7 +1347,6 @@ window.saveSiteSettings = async () => {
     natcash: $("setNatcash").value.trim(),
     whatsapp: $("setWhatsapp").value.trim(),
     youtube: $("setYt").value.trim(),
-    tutorialVideo: $("setTutVid").value.trim(),
     refBonus: Number($("setRefBonus").value) || 50,
     tickerText: $("setTicker").value.trim(),
     siteTitle: $("setTitle").value.trim()
