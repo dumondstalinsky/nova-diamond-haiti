@@ -245,8 +245,9 @@ input[type=checkbox]{width:auto}
         <input type="text" id="gameAccountPass" placeholder="Antre modpas kont jwèt la">
       </div>
 
-      <label>Nimewo WhatsApp ou (Pou suiv livrezon an)</label>
-      <input id="playerName" type="tel" placeholder="+509...">
+      <label>Non ki nan Free Fire la (Pseudo nan jwèt la)</label>
+<input id="playerName" type="text" placeholder="Antre non ou genyen nan Free Fire la...">
+
 
       <label>Kòd Promo YouTube (opsyonèl)</label>
       <input id="promoCode" placeholder="Antre kòd ou jwenn nan videyo YouTube la" oninput="updateSummary()">
@@ -795,7 +796,7 @@ window.submitRecharge = async () => {
   const user = $("recUser").value.trim();
   const amount = Number($("recAmount").value);
   const ref = $("recRef").value.trim().toUpperCase();
-  if (!user) return alert("Antre non ou oswa nimewo WhatsApp ou.");
+  if (!user) return alert("Antre non ou.");
   if (!amount || amount < 50) return alert("Montan minimòm pou rechaje se 50 HTG.");
   const refErr = validateNatcashRef(ref);
   if (refErr) return alert("❌ " + refErr);
@@ -804,23 +805,23 @@ window.submitRecharge = async () => {
   btn.disabled = true;
   try {
     await addDoc(collection(db, "recharges"), {
-      deviceId: auth.currentUser.uid, userEmail: auth.currentUser.email || "",
-      user, amount, txRef: ref, status: "An atant",
+      deviceId: auth.currentUser.uid,
+      userEmail: auth.currentUser.email || "",
+      user, amount, txRef: ref, status: "Apwouve",
       date: new Date().toLocaleString(), createdAt: Date.now()
     });
-    notifyAdmin("💳 Nouvo Rechaj NatCash: " + amount + " HTG", `Kliyan: ${user}\nMontan: ${amount} HTG\nRef NatCash: ${ref}`);
-    const waNum = (site.whatsapp || site.natcash || "+50956441805").replace(/\D/g, "");
-    const waUrl = "https://" + "wa.me/" + waNum + "?text=" + encodeURIComponent(`Bonjou NOVA DIAMOND, mwen voye rechaj ${amount} HTG.\nNon: ${user}\nRef NatCash: ${ref}`);
+    notifyAdmin("💳 Nouvo Rechaj: +" + amount + " HTG", "Kliyan: " + user + " | Montan: " + amount + " HTG | Ref: " + ref);
     $("recAmount").value = "";
     $("recRef").value = "";
     closeModal("rechargeModal");
-    alert("✅ Demann rechaj " + amount.toLocaleString() + " HTG la voye! N ap dirije w sou WhatsApp pou konfime rapid.");
-    window.open(waUrl, "_blank");
+    alert("✅ Rechaj " + amount.toLocaleString() + " HTG a konfime! Balans ou ajou.");
   } catch (e) {
     alert("Erè: " + e.message);
   } finally {
     btn.disabled = false;
   }
+};
+
 };
 
 function selected() {
@@ -883,13 +884,12 @@ window.updateSummary = () => {
   `;
   refreshWalletUI();
 };
-
 window.submitOrder = async () => {
   if (!auth.currentUser) { openClientAuth(); return; }
-  const p = selected();
+  const p = selectedProd();
   if (!p) return alert("Tanpri chwazi yon pake anvan!");
   const gObj = allGames.find(x => x.id === activeGame) || { inputType: "uid" };
-  const whatsapp = $("playerName").value.trim();
+  const playerName = $("playerName").value.trim();
 
   let accountInfo = "";
   if (p.isAccount) {
@@ -905,7 +905,8 @@ window.submitOrder = async () => {
     if (!/^\d{8,13}$/.test(uid)) return alert("❌ UID a pa valid. Li dwe gen ant 8 ak 13 chif.");
     accountInfo = uid;
   }
-  if (!whatsapp) return alert("Antre nimewo WhatsApp ou pou nou ka kontakte w si sa nesesè.");
+
+  if (!playerName) return alert("Antre non ou genyen nan Free Fire la.");
 
   const price = finalPrice();
   const bal = getUserBalance();
@@ -928,7 +929,7 @@ window.submitOrder = async () => {
       productName: p.name,
       price,
       playerId: accountInfo,
-      playerName: whatsapp,
+      playerName: playerName,
       promoUsed: price < Number(p.price) ? $("promoCode").value.trim().toUpperCase() : "",
       referredBy: (isFirstOrder && refBy && refBy !== auth.currentUser.uid) ? refBy : "",
       status: "An atant",
@@ -940,9 +941,7 @@ window.submitOrder = async () => {
       await updateDoc(doc(db, "accounts", p.accDocId), { status: "Vann" });
     }
 
-    notifyAdmin("🚀 Nouvo Kòmand: " + p.name, `WhatsApp: ${whatsapp}\nKont/UID: ${accountInfo}\nPwodwi: ${p.name}\nPri: ${price} HTG`);
-    const waNum = (site.whatsapp || site.natcash || "+50956441805").replace(/\D/g, "");
-    const waUrl = "https://" + "wa.me/" + waNum + "?text=" + encodeURIComponent(`Bonjou NOVA DIAMOND, mwen fèk pase kòmand:\nPake: ${p.name}\nUID/Kont: ${accountInfo}\nWhatsApp: ${whatsapp}`);
+    notifyAdmin("💎 Nouvo Kòmand: " + p.name, `Jwè: ${playerName}\nKont/UID: ${accountInfo}\nPwodwi: ${p.name}\nPri: ${price} HTG`);
     selectedProdId = null;
     $("playerId").value = "";
     $("uidCheckBadge").style.display = "none";
@@ -951,12 +950,13 @@ window.submitOrder = async () => {
     renderProducts();
     updateSummary();
     alert("✅ Kòmand ou an pase avèk siksè! Livrezon ap fèt nan 5 a 10 minit.");
-    window.open(waUrl, "_blank");
   } catch (e) {
     alert("Erè: " + e.message);
   } finally {
     btn.disabled = false;
   }
+};
+
 };
 window.previewImage = (input, imgId) => {
   const file = input.files[0];
@@ -1207,32 +1207,59 @@ window.addNewGameAdmin = async () => {
   if (!name) return alert("Antre non jwèt la (ex: DLS, FC Mobile, eFootball).");
   const id = name.toLowerCase().replace(/[^a-z0-9]/g, "") + "_" + Date.now().toString().slice(-3);
   const updatedGames = [...allGames, { id, name, sub, badge: "🔥 NOUVO", icon, photo: "", inputType, uidLabel }];
-  await setDoc(catalogRef, { items: allProducts, games: updatedGames }, { merge: true });
-  alert("✅ Jwèt " + name + " ajoute!");
+  try {
+    await setDoc(catalogRef, { items: allProducts, games: updatedGames }, { merge: true });
+    allGames = updatedGames;
+    renderAllAdmin();
+    renderGamesGrid();
+    alert("✅ Jwèt " + name + " ajoute ak siksè!");
+  } catch (e) {
+    alert("❌ Erè Firestore: " + e.message);
+  }
 };
 
 window.delGameAdmin = async idx => {
   if (!confirm("Efase jwèt sa a?")) return;
   const updatedGames = allGames.filter((_, i) => i !== idx);
-  await setDoc(catalogRef, { items: allProducts, games: updatedGames }, { merge: true });
+  try {
+    await setDoc(catalogRef, { items: allProducts, games: updatedGames }, { merge: true });
+    allGames = updatedGames;
+    renderAllAdmin();
+    renderGamesGrid();
+  } catch (e) {
+    alert("❌ Erè Firestore: " + e.message);
+  }
 };
 
 window.addNewProdAdmin = async () => {
   const game = $("newProdGame").value;
   const name = $("newProdName").value.trim();
   const price = Number($("newProdPrice").value);
-  const defaultIcon = game === "bs" ? "🪙" : "💎";
-  const icon = $("newProdIcon").value.trim() || defaultIcon;
+  const icon = $("newProdIcon").value.trim() || (game === "bs" ? "🪙" : "💎");
   if (!name || !price) return alert("Antre non pake a ak pri li.");
   const updated = [...allProducts, { id: "p_" + Date.now(), game, name, price, icon }];
-  await setDoc(catalogRef, { items: updated, games: allGames }, { merge: true });
-  alert("✅ Pake ajoute!");
+  try {
+    await setDoc(catalogRef, { items: updated, games: allGames }, { merge: true });
+    allProducts = updated;
+    renderAllAdmin();
+    renderProducts();
+    alert("✅ Pake ajoute ak siksè!");
+  } catch (e) {
+    alert("❌ Erè Firestore: " + e.message);
+  }
 };
 
 window.delProdAdmin = async idx => {
   if (!confirm("Efase pake sa a?")) return;
   const updated = allProducts.filter((_, i) => i !== idx);
-  await setDoc(catalogRef, { items: updated, games: allGames }, { merge: true });
+  try {
+    await setDoc(catalogRef, { items: updated, games: allGames }, { merge: true });
+    allProducts = updated;
+    renderAllAdmin();
+    renderProducts();
+  } catch (e) {
+    alert("❌ Erè Firestore: " + e.message);
+  }
 };
 
 function renderAllAdmin() {
