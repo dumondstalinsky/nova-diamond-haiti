@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NOVA DIAMOND HAITI — Top Up Free Fire & Blood Strike</title>
-<meta name="theme-color" content="#080712">
+<title>NOVA DIAMOND HAITI — #1 Top Up Free Fire & Blood Strike</title>
+<meta name="theme-color" content="#060510">
 <style>
 :root{
-  --bg:#080712;
-  --card:#131122;
-  --card-2:#1a1730;
-  --border:#2d284a;
+  --bg:#060510;
+  --card:#110f22;
+  --card2:#191633;
+  --border:#2d2752;
   --purple:#7c3aed;
   --accent:#ec4899;
   --gold:#fbbf24;
@@ -22,209 +22,285 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 body{
   background:
-    radial-gradient(circle at 15% -10%,rgba(124,58,237,.28),transparent 42%),
-    radial-gradient(circle at 90% 25%,rgba(236,72,153,.14),transparent 38%),
+    radial-gradient(circle at 15% -8%,rgba(124,58,237,.36),transparent 42%),
+    radial-gradient(circle at 90% 18%,rgba(236,72,153,.2),transparent 38%),
+    radial-gradient(circle at 50% 95%,rgba(16,185,129,.12),transparent 45%),
     var(--bg);
   color:var(--text);
-  padding-bottom:50px;
+  padding-bottom:65px;
   min-height:100vh;
+  overflow-x:hidden;
 }
-.container{max-width:520px;margin:auto;padding:14px 16px}
+.container{max-width:500px;margin:auto;padding:10px 14px}
 
-/* TOP BAR + WALLET PILL + 3 BARS MENU */
+/* BANYÈ K AP DEFILE ANLÈ A (TICKER) */
+.ticker-wrap{
+  width:100%;overflow:hidden;
+  background:linear-gradient(90deg,rgba(124,58,237,.22),rgba(236,72,153,.22),rgba(124,58,237,.22));
+  border:1px solid rgba(167,139,250,.28);border-radius:12px;
+  padding:7px 0;margin-bottom:10px;
+}
+.ticker{
+  display:inline-block;white-space:nowrap;
+  animation:marquee 20s linear infinite;
+  font-size:.74rem;font-weight:800;color:#e9d5ff;letter-spacing:.3px;
+}
+@keyframes marquee{
+  0%{transform:translateX(100%)}
+  100%{transform:translateX(-100%)}
+}
+
+/* TOPBAR + WALLET (+ 0 HTG) + MENU 3 BA */
 .topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:12px 14px;margin-bottom:16px;
-  background:rgba(19,17,34,.85);backdrop-filter:blur(12px);
-  border:1px solid var(--border);border-radius:18px;
-  position:sticky;top:10px;z-index:50;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:11px 13px;margin-bottom:14px;
+  background:rgba(17,15,34,.88);backdrop-filter:blur(16px);
+  border:1px solid rgba(167,139,250,.28);border-radius:18px;
+  position:sticky;top:8px;z-index:60;
+  box-shadow:0 12px 34px rgba(0,0,0,.5);
 }
 .brand-wrap{display:flex;align-items:center;gap:9px;cursor:pointer}
 .brand-logo{
-  width:36px;height:36px;border-radius:11px;
+  width:38px;height:38px;border-radius:12px;
   background:linear-gradient(135deg,var(--purple),var(--accent));
-  display:flex;align-items:center;justify-content:center;font-size:1.15rem;
-  box-shadow:0 4px 14px rgba(124,58,237,.45);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  box-shadow:0 0 20px rgba(124,58,237,.6);
+  animation:pulseGlow 3s ease-in-out infinite;
+}
+@keyframes pulseGlow{
+  0%,100%{box-shadow:0 0 14px rgba(124,58,237,.5)}
+  50%{box-shadow:0 0 26px rgba(236,72,153,.8)}
 }
 .brand{
-  font-size:1rem;font-weight:900;letter-spacing:.4px;
+  font-size:1.02rem;font-weight:900;letter-spacing:.4px;
   background:linear-gradient(90deg,#fff,#ddd6fe,#67e8f9);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.subtitle{font-size:.64rem;color:var(--muted);letter-spacing:1.2px}
+.subtitle{font-size:.61rem;color:#a5b4fc;letter-spacing:1.3px;font-weight:800}
 
 .top-actions{display:flex;align-items:center;gap:8px}
-/* Wallet Pill tankou foto a (+ 0 HTG) */
 .wallet-pill{
   display:flex;align-items:center;gap:8px;
-  background:#181320;border:1.5px solid rgba(248,113,113,.38);
+  background:#1a1220;border:1.5px solid rgba(248,113,113,.45);
   padding:6px 12px 6px 7px;border-radius:999px;
-  cursor:pointer;transition:.18s ease;
+  cursor:pointer;transition:.2s ease;
 }
-.wallet-pill:hover{border-color:var(--red);transform:translateY(-1px)}
+.wallet-pill:hover{transform:translateY(-1px);border-color:var(--red)}
 .wallet-plus{
   width:26px;height:26px;border-radius:8px;
-  background:rgba(248,113,113,.16);color:var(--red);
+  background:rgba(248,113,113,.2);color:var(--red);
   display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:1.1rem;line-height:1;
+  font-weight:900;font-size:1.15rem;line-height:1;
 }
-.wallet-amt{color:var(--red);font-weight:800;font-size:.88rem;letter-spacing:.3px}
-.wallet-pill.has-funds{border-color:rgba(16,185,129,.45);background:#0f1f1b}
-.wallet-pill.has-funds .wallet-plus{background:rgba(16,185,129,.2);color:var(--green)}
+.wallet-amt{color:var(--red);font-weight:900;font-size:.86rem}
+.wallet-pill.has-funds{border-color:rgba(16,185,129,.55);background:#0c221b}
+.wallet-pill.has-funds .wallet-plus{background:rgba(16,185,129,.24);color:var(--green)}
 .wallet-pill.has-funds .wallet-amt{color:var(--green)}
 
-/* 3 Horizontal Bars Hamburger */
 .menu-btn{
   width:40px;height:40px;border-radius:12px;
-  background:var(--card-2);border:1px solid var(--border);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  cursor:pointer;
+  background:var(--card2);border:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5px;
+  cursor:pointer;transition:.18s ease;
 }
-.menu-btn span{display:block;width:19px;height:2.3px;background:#fff;border-radius:3px}
+.menu-btn:hover{border-color:var(--purple)}
+.menu-btn span{display:block;width:19px;height:2.4px;background:#fff;border-radius:3px}
 
-/* SLIDE DRAWER MENU */
+/* SLIDE DRAWER MENU 3 BA */
 .drawer-backdrop{
-  display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);
-  backdrop-filter:blur(4px);z-index:120;
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);
+  backdrop-filter:blur(6px);z-index:120;
 }
 .drawer{
-  position:fixed;top:0;right:0;width:285px;max-width:84vw;height:100%;
-  background:linear-gradient(165deg,#17142b,#0d0c18);
-  border-left:1px solid var(--border);padding:20px 16px;
+  position:fixed;top:0;right:0;width:288px;max-width:85vw;height:100%;
+  background:linear-gradient(165deg,#181430,#0a0916);
+  border-left:1px solid var(--border);padding:20px 15px;
   display:flex;flex-direction:column;gap:9px;overflow-y:auto;
-  box-shadow:-12px 0 40px rgba(0,0,0,.6);
+  box-shadow:-14px 0 42px rgba(0,0,0,.7);
+  animation:slideIn .22s ease-out;
+}
+@keyframes slideIn{
+  from{transform:translateX(100%)}
+  to{transform:translateX(0)}
 }
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:4px}
 .drawer-item{
   display:flex;align-items:center;gap:11px;width:100%;text-align:left;
   background:var(--card);border:1px solid var(--border);color:var(--text);
   padding:12px 13px;border-radius:13px;font-weight:700;font-size:.88rem;cursor:pointer;
-  text-decoration:none;
+  text-decoration:none;transition:.16s ease;
 }
-.drawer-item:hover{border-color:var(--purple);background:#201b38}
-.drawer-yt{background:linear-gradient(110deg,#b91c1c,#ef4444);border-color:rgba(255,255,255,.2)}
+.drawer-item:hover{border-color:var(--purple);background:#221c40;transform:translateX(-2px)}
+.drawer-yt{background:linear-gradient(110deg,#b91c1c,#ef4444);border-color:rgba(255,255,255,.22)}
 
-/* HERO COMPACT & PREMIUM */
+/* HERO ULTRA PREMIUM */
 .hero{
+  position:relative;overflow:hidden;
   background:linear-gradient(135deg,#2e1065 0%,#1e1b4b 52%,#0f172a 100%);
-  border:1px solid rgba(167,139,250,.42);border-radius:20px;
-  padding:18px 16px;text-align:center;margin-bottom:16px;
-  box-shadow:0 14px 34px rgba(88,28,135,.25);
+  border:1px solid rgba(167,139,250,.48);border-radius:22px;
+  padding:18px 15px;text-align:center;margin-bottom:16px;
+  box-shadow:0 16px 38px rgba(88,28,135,.34);
+}
+.hero::after{
+  content:"";position:absolute;top:-50%;left:-60%;width:45%;height:200%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  transform:rotate(25deg);animation:shimmer 5s infinite;pointer-events:none;
+}
+@keyframes shimmer{
+  0%{left:-60%}
+  100%{left:140%}
 }
 .hero-badge{
-  display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
-  padding:4px 12px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:1px;color:#e9d5ff;
+  display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);
+  padding:4px 12px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:1px;color:#e9d5ff;
 }
-.hero h1{font-size:1.32rem;margin:8px 0 6px;font-weight:900}
-.hero p{font-size:.82rem;color:#cbd5e1;line-height:1.45;margin-bottom:12px}
+.hero h1{font-size:1.3rem;margin:7px 0 5px;font-weight:900}
+.hero p{font-size:.8rem;color:#cbd5e1;line-height:1.45;margin-bottom:12px}
 .yt-pill-btn{
   display:inline-flex;align-items:center;gap:7px;
   background:linear-gradient(95deg,#dc2626,#ea580c);color:#fff;
-  padding:8px 15px;border-radius:999px;font-size:.78rem;font-weight:800;
-  text-decoration:none;box-shadow:0 6px 18px rgba(220,38,38,.35);
+  padding:9px 16px;border-radius:999px;font-size:.78rem;font-weight:800;
+  text-decoration:none;box-shadow:0 6px 20px rgba(220,38,38,.45);
+  transition:.18s ease;
 }
+.yt-pill-btn:hover{transform:scale(1.03)}
 
-/* GAME & CATEGORY TABS */
-.game-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.tab-btn{
-  background:var(--card);border:1px solid var(--border);color:#cbd5e1;
-  padding:11px 6px;border-radius:13px;font-weight:800;font-size:.8rem;cursor:pointer;
-  transition:.16s ease;
+/* KAT JWÈ YO AK GWO FOTO */
+.section-label{
+  font-size:.9rem;font-weight:900;color:#f1f5f9;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:space-between;
 }
-.tab-btn.active{
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.game-card{
+  position:relative;border-radius:20px;overflow:hidden;height:192px;
+  border:2px solid rgba(167,139,250,.32);cursor:pointer;
+  box-shadow:0 12px 28px rgba(0,0,0,.48);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.game-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--gold);
+  box-shadow:0 16px 34px rgba(124,58,237,.45);
+}
+.game-card img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .4s ease;
+}
+.game-card:hover img{transform:scale(1.08)}
+.game-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,5,16,.97) 14%,rgba(6,5,16,.32) 58%,transparent 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:13px;
+}
+.game-chip{
+  position:absolute;top:10px;left:10px;
+  background:rgba(124,58,237,.92);color:#fff;font-size:.63rem;font-weight:900;
+  padding:3px 9px;border-radius:999px;letter-spacing:.5px;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);
+}
+.game-title{font-size:1.08rem;font-weight:900;color:#fff;margin-bottom:3px}
+.game-sub{font-size:.72rem;color:#cbd5e1;display:flex;align-items:center;justify-content:space-between}
+.game-enter{
   background:linear-gradient(110deg,var(--purple),var(--accent));
-  color:#fff;border-color:rgba(255,255,255,.25);
-  box-shadow:0 6px 18px rgba(124,58,237,.35);
+  padding:4px 9px;border-radius:8px;font-weight:900;color:#fff;font-size:.69rem;
 }
 
-/* PRODUCT CARDS */
+/* VUE ANNDAN JWÈ A */
+.back-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--card2);border:1px solid var(--border);border-radius:14px;
+  padding:10px 12px;margin-bottom:13px;
+}
+.back-btn{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  color:#fff;padding:7px 12px;border-radius:10px;font-weight:800;font-size:.8rem;cursor:pointer;
+}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:18px}
 .card{
-  background:linear-gradient(160deg,var(--card-2),var(--card));
+  background:linear-gradient(160deg,var(--card2),var(--card));
   border:1.5px solid var(--border);border-radius:16px;padding:13px 10px;
-  text-align:center;cursor:pointer;position:relative;overflow:hidden;
+  text-align:center;cursor:pointer;position:relative;
   transition:transform .16s ease,border-color .16s ease;
 }
-.card:hover{transform:translateY(-2px);border-color:#7c3aed}
+.card:hover{transform:translateY(-2px);border-color:var(--purple)}
 .card.selected{
   border-color:var(--gold);
-  background:linear-gradient(160deg,#2b1f47,#19152e);
-  box-shadow:0 0 0 2px rgba(251,191,36,.2),0 10px 24px rgba(0,0,0,.3);
+  background:linear-gradient(160deg,#2c1e4a,#18142e);
+  box-shadow:0 0 0 2px rgba(251,191,36,.24),0 10px 24px rgba(0,0,0,.35);
 }
-.tag-game{
-  position:absolute;top:8px;right:8px;font-size:.62rem;font-weight:800;
-  padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.08);color:#cbd5e1;
-}
-.gem{font-size:1.85rem;display:block;margin:4px 0 6px}
-.acc-img{width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:7px}
+.gem{font-size:1.95rem;display:block;margin:3px 0 6px}
 .prod-name{font-size:.86rem;font-weight:800;margin-bottom:4px}
-.acc-desc{font-size:.72rem;color:var(--muted);margin-bottom:6px}
-.prod-price{font-size:1.15rem;color:var(--gold);font-weight:900;margin:6px 0 9px}
+.prod-price{font-size:1.16rem;color:var(--gold);font-weight:900;margin:5px 0 9px}
 .prod-price span{font-size:.72rem;color:#fff}
 .buy-btn,.submit-btn{
   width:100%;background:linear-gradient(110deg,var(--purple),#4f46e5);
   color:#fff;border:0;padding:11px;border-radius:11px;font-weight:800;font-size:.85rem;cursor:pointer;
+  box-shadow:0 6px 16px rgba(124,58,237,.3);
 }
 .submit-btn:disabled{opacity:.6;cursor:wait}
 
-/* ORDER & WALLET BOX */
+/* BOX KÒMAND */
 .box{
   background:var(--card);border:1px solid var(--border);border-radius:18px;
   padding:16px;margin-bottom:16px;
+  box-shadow:0 10px 26px rgba(0,0,0,.3);
 }
-.sec-title{font-size:.98rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.sec-title{font-size:.96rem;font-weight:800;margin-bottom:11px;display:flex;align-items:center;gap:8px}
 .step-num{
-  background:var(--purple);color:#fff;width:22px;height:22px;border-radius:50%;
-  display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;
+  background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;width:22px;height:22px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:900;
 }
 label{display:block;font-size:.78rem;font-weight:700;color:#cbd5e1;margin:8px 0 5px}
 input,select,textarea{
-  width:100%;background:#0b0a16;border:1px solid var(--border);color:#fff;
+  width:100%;background:#0a0915;border:1px solid var(--border);color:#fff;
   padding:11px 12px;border-radius:11px;margin-bottom:9px;font-size:.88rem;outline:none;
 }
 input:focus,select:focus,textarea:focus{border-color:var(--purple)}
 input[type=checkbox]{width:auto}
 .summary-box{
-  background:#0d0c1b;border:1px dashed var(--border);padding:12px;border-radius:12px;
+  background:#0d0c1c;border:1px dashed var(--border);padding:12px;border-radius:12px;
   font-size:.84rem;line-height:1.55;margin:8px 0 12px;
 }
 .wallet-alert{
-  background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);
-  color:#fecaca;padding:10px 12px;border-radius:11px;font-size:.8rem;margin-bottom:10px;
+  background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.38);
+  color:#fecaca;padding:10px 12px;border-radius:11px;font-size:.79rem;margin-bottom:10px;
 }
 .wallet-alert.ok{
-  background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4);color:#a7f3d0;
+  background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.42);color:#a7f3d0;
 }
 
-/* WEEKLY LEADERBOARD */
+/* DEFI SEMÈN */
 .reward-banner{
   background:linear-gradient(135deg,#3b1d06,#1d130a);
   border:1px solid rgba(251,191,36,.55);border-radius:16px;padding:14px;margin-bottom:16px;
 }
-.reward-title{font-weight:900;color:#fde68a;font-size:.88rem;margin-bottom:4px}
+.reward-title{font-weight:900;color:#fde68a;font-size:.86rem;margin-bottom:5px}
 .leader-row,.order-item{
-  background:#0b0a16;border:1px solid var(--border);border-radius:11px;
+  background:#0a0915;border:1px solid var(--border);border-radius:11px;
   padding:10px 12px;margin:7px 0;font-size:.82rem;
 }
 
 /* MODALS */
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(5px);z-index:140;padding:14px;overflow:auto}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);z-index:140;padding:14px;overflow:auto}
 .modal-content{
-  max-width:470px;margin:18px auto;background:linear-gradient(160deg,#19162d,#100f1d);
+  max-width:470px;margin:16px auto;background:linear-gradient(160deg,#19162d,#100f1d);
   border:1px solid #3c3663;border-radius:18px;padding:18px;
 }
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.close-btn{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+.close-btn{background:none;border:0;color:#fff;font-size:1.25rem;cursor:pointer}
 .natcash-card{
   background:#0d211b;border:1px solid #059669;border-radius:13px;padding:12px;margin-bottom:12px;text-align:center;
 }
-.phone-num{font-size:1.4rem;font-weight:900;color:var(--green);margin:4px 0}
+.phone-num{font-size:1.42rem;font-weight:900;color:var(--green);margin:4px 0}
 .admin-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
-.admin-tabs .tab-btn{padding:9px 4px;font-size:.75rem}
+.admin-tabs .tab-btn{
+  background:var(--card);border:1px solid var(--border);color:#cbd5e1;
+  padding:9px 4px;border-radius:10px;font-weight:800;font-size:.75rem;cursor:pointer;
+}
+.admin-tabs .tab-btn.active{background:linear-gradient(110deg,var(--purple),var(--accent));color:#fff}
 .adm-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .adm-btn{border:0;padding:7px 10px;border-radius:8px;font-weight:800;color:#fff;font-size:.74rem;cursor:pointer}
-.price-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b0a16;padding:9px;border-radius:10px;margin-bottom:7px}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0a0915;padding:9px;border-radius:10px;margin-bottom:7px}
 .price-row input{width:95px;margin:0;text-align:right}
 .preview-img{width:100%;max-height:170px;object-fit:cover;border-radius:10px;display:none;margin:8px 0}
 .err-msg{color:#f87171;display:none;margin:8px 0;font-size:.8rem}
@@ -233,18 +309,25 @@ input[type=checkbox]{width:auto}
 <body>
 
 <div class="container">
+  <!-- BANYÈ K AP DEFILE ANLÈ A -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="tickerText">
+      🔥 BYENVINI SOU NOVA DIAMOND HAITI • FREE FIRE & BLOOD STRIKE TOP UP RAPID • AL CHÈCHE KÒD PROMO RABÈ OU SOU CHANÈL YOUTUBE NOU AN ! 💎
+    </div>
+  </div>
+
   <!-- TOPBAR AK PÒTFÈY (+ 0 HTG) AK MENU 3 BA -->
   <header class="topbar">
     <div class="brand-wrap" id="secretAdminTrigger">
       <div class="brand-logo">💎</div>
       <div>
         <div class="brand">NOVA DIAMOND</div>
-        <div class="subtitle">HAITI GAMING STORE</div>
+        <div class="subtitle">#1 TOP UP AYISYEN</div>
       </div>
     </div>
 
     <div class="top-actions">
-      <div class="wallet-pill" id="walletPill" onclick="openRechargeModal()" title="Rechaje kont ou">
+      <div class="wallet-pill" id="walletPill" onclick="openRechargeModal()" title="Rechaje balans ou">
         <span class="wallet-plus">+</span>
         <span class="wallet-amt" id="walletBalanceText">0 HTG</span>
       </div>
@@ -254,26 +337,60 @@ input[type=checkbox]{width:auto}
     </div>
   </header>
 
-  <!-- HERO (MWENS EKRITI, PI BÈL) -->
+  <!-- HERO -->
   <section class="hero">
     <div class="hero-badge">⚡ LIVREZON RAPID • 100% SEKIRIZE</div>
-    <h1 id="heroTitle">Free Fire & Blood Strike Top Up 🔥</h1>
-    <p id="heroDescription">Rechaje pòtfèy ou a, chwazi pake w la epi resevwa dyaman oswa gold ou touswit.</p>
+    <h1 id="heroTitle">Top Up Free Fire & Blood Strike 🔥</h1>
+    <p id="heroDescription">Tape sou jwèt ou a anba a pou w antre wè pake yo, epi rechaje balans ou pou kòmande.</p>
     <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="yt-pill-btn" id="heroYtBtn">
       ▶️ Al chèche kòd promo sou YouTube nou
     </a>
   </section>
 
-  <!-- KATEGORI PWODWI YO (FREE FIRE + BLOOD STRIKE) -->
-  <div class="game-tabs">
-    <button class="tab-btn active" id="tab-ff" onclick="switchTab('ff')">🔥 Free Fire</button>
-    <button class="tab-btn" id="tab-bs" onclick="switchTab('bs')">🔫 Blood Strike</button>
-    <button class="tab-btn" id="tab-pass" onclick="switchTab('pass')">👑 Pass & VIP</button>
+  <!-- ETAP 1 : KAT JWÈ YO AK GWO FOTO -->
+  <div id="gamesHomeView">
+    <div class="section-label">
+      <span>🎮 Chwazi Jwèt Ou a</span>
+      <span style="font-size:.73rem;color:var(--gold)">Tape pou antre ➜</span>
+    </div>
+
+    <div class="games-grid">
+      <div class="game-card" onclick="openGameCatalog('ff')">
+        <span class="game-chip">🔥 POPILÈ</span>
+        <img id="ffCoverImg" src="https://unsplash.com" alt="Free Fire">
+        <div class="game-overlay">
+          <div class="game-title">Free Fire</div>
+          <div class="game-sub">
+            <span>Dyaman & Pass</span>
+            <span class="game-enter">Antre ➜</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-card" onclick="openGameCatalog('bs')">
+        <span class="game-chip" style="background:rgba(236,72,153,.94)">🔫 NOUVO</span>
+        <img id="bsCoverImg" src="https://unsplash.com" alt="Blood Strike">
+        <div class="game-overlay">
+          <div class="game-title">Blood Strike</div>
+          <div class="game-sub">
+            <span>Gold & Strike Pass</span>
+            <span class="game-enter">Antre ➜</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="grid" id="product-grid">Chajman pwodwi yo...</div>
+  <!-- ETAP 2 : ANNDAN JWÈ A -->
+  <div id="gameProductsView" style="display:none">
+    <div class="back-bar">
+      <button class="back-btn" onclick="backToGames()">⬅ Retounen</button>
+      <b id="activeGameHeader" style="font-size:.95rem;color:var(--gold)">🔥 Pake Free Fire</b>
+    </div>
+    <div class="grid" id="product-grid"></div>
+  </div>
 
-  <!-- BÒT KÒMAND LAN (ITILIZE BALANS RECHAJE A) -->
+  <!-- BÒT KÒMAND LAN -->
   <div class="box">
     <div class="sec-title"><span class="step-num">✓</span> Finalize Kòmand Ou</div>
 
@@ -282,7 +399,7 @@ input[type=checkbox]{width:auto}
     </div>
 
     <label>ID Jwè (UID Free Fire oswa Blood Strike)</label>
-    <input id="playerId" placeholder="Antre UID jwè ou a (egzanp: 284910482)">
+    <input id="playerId" placeholder="Antre UID jwè ou a">
 
     <label>Non jwè / WhatsApp</label>
     <input id="playerName" placeholder="Non nan jwèt la oswa +509...">
@@ -290,7 +407,7 @@ input[type=checkbox]{width:auto}
     <label>Kòd Promo YouTube (opsyonèl)</label>
     <input id="promoCode" placeholder="Antre kòd ou jwenn nan videyo YouTube la" oninput="updateSummary()">
 
-    <div class="summary-box" id="summaryText">Chwazi yon pwodwi anlè a pou wè pri a.</div>
+    <div class="summary-box" id="summaryText">Tape sou Free Fire oswa Blood Strike anlè a pou w chwazi yon pwodwi.</div>
 
     <button class="submit-btn" id="submitBtn" onclick="submitOrder()">🚀 PASE KÒMAND AK BALANS MWEN</button>
   </div>
@@ -339,20 +456,19 @@ input[type=checkbox]{width:auto}
     <label>Referans / Transcode NatCash la (Obligatwa)</label>
     <input id="recRef" placeholder="Antre kòd referans tranzaksyon NatCash la">
     <p style="font-size:.73rem;color:var(--muted);margin-bottom:10px">
-      ⚠️ Tout fo referans oswa referans ki deja itilize ap refize otomatikman.
+      ⚠️ Tout fo referans oswa referans ki deja itilize ap bloke otomatikman.
     </p>
     <button class="submit-btn" id="recSubmitBtn" onclick="submitRecharge()">✔️ VOYE DEMANN RECHAJE</button>
   </div>
 </div>
 
-<!-- MODAL ACHTE KONT FF (NAN MENU 3 BA A) -->
+<!-- MODAL ACHTE KONT FF -->
 <div class="modal" id="buyAccountsModal">
   <div class="modal-content">
     <div class="modal-head">
       <h3>🎮 Kont Free Fire Disponib</h3>
       <button class="close-btn" onclick="closeModal('buyAccountsModal')">✖</button>
     </div>
-    <p style="font-size:.78rem;color:var(--muted);margin-bottom:10px">Chwazi yon kont pou achte l dirèkteman ak balans pòtfèy ou a.</p>
     <div id="accountsModalList"></div>
   </div>
 </div>
@@ -374,7 +490,7 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- MODAL KOMANTÈ KLIYAN YO (NAN MENU 3 BA A) -->
+<!-- MODAL KOMANTÈ KLIYAN YO -->
 <div class="modal" id="commentsModal">
   <div class="modal-content">
     <div class="modal-head">
@@ -389,7 +505,7 @@ input[type=checkbox]{width:auto}
   </div>
 </div>
 
-<!-- MODAL ISTORIK RECHAJE AK KÒMAND -->
+<!-- MODAL ISTORIK -->
 <div class="modal" id="historyModal">
   <div class="modal-content">
     <div class="modal-head">
@@ -433,7 +549,6 @@ input[type=checkbox]{width:auto}
         <button class="close-btn" onclick="closeModal('adminModal')">✖</button>
       </div>
     </div>
-    <div id="adminRewardAlert" style="color:var(--gold);font-size:.82rem;margin-bottom:8px"></div>
     <div class="admin-tabs">
       <button class="tab-btn active" id="adm-tab-recharges" onclick="switchAdminTab('recharges')">💳 Rechaj</button>
       <button class="tab-btn" id="adm-tab-orders" onclick="switchAdminTab('orders')">📦 Kòmand</button>
@@ -469,33 +584,28 @@ const firebaseConfig={
 };
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
 
-/* KATALÒG AK PRI KI GEN BENEFIS SOU MACHE A (FREE FIRE + BLOOD STRIKE) */
 const defaults=[
-  // Free Fire
-  {id:"ff1",cat:"ff",game:"FF",name:"100 Dyaman FF",price:165,icon:"💎"},
-  {id:"ff2",cat:"ff",game:"FF",name:"310 Dyaman FF",price:435,icon:"💎"},
-  {id:"ff3",cat:"ff",game:"FF",name:"520 Dyaman FF",price:700,icon:"💎"},
-  {id:"ff4",cat:"ff",game:"FF",name:"1,060 Dyaman FF",price:1350,icon:"💎"},
-  {id:"ff5",cat:"ff",game:"FF",name:"2,180 Dyaman FF",price:2650,icon:"💎"},
-  {id:"ff6",cat:"ff",game:"FF",name:"5,600 Dyaman FF",price:6300,icon:"💎"},
-  // Blood Strike (Pri Tizegame + maj benefis ou)
-  {id:"bs1",cat:"bs",game:"BS",name:"50 + 5 Gold BS",price:115,icon:"🪙"},
-  {id:"bs2",cat:"bs",game:"BS",name:"100 + 5 Gold BS",price:185,icon:"🪙"},
-  {id:"bs3",cat:"bs",game:"BS",name:"300 + 20 Gold BS",price:530,icon:"🪙"},
-  {id:"bs4",cat:"bs",game:"BS",name:"500 + 40 Gold BS",price:880,icon:"🪙"},
-  {id:"bs5",cat:"bs",game:"BS",name:"1000 + 100 Gold BS",price:1750,icon:"🪙"},
-  {id:"bs6",cat:"bs",game:"BS",name:"2000 + 260 Gold BS",price:3350,icon:"🪙"},
-  // Pass & VIP
-  {id:"p1",cat:"pass",game:"FF",name:"Membership Semèn FF",price:325,icon:"🎟️"},
-  {id:"p2",cat:"pass",game:"FF",name:"Booyah Pass FF",price:590,icon:"👑"},
-  {id:"p3",cat:"pass",game:"FF",name:"Membership Mwa FF",price:1450,icon:"🎫"},
-  {id:"p4",cat:"pass",game:"BS",name:"Strike Pass Elite BS",price:720,icon:"⚡"},
-  {id:"p5",cat:"pass",game:"BS",name:"Strike Pass Premium BS",price:1520,icon:"🔥"},
-  {id:"p6",cat:"pass",game:"BS",name:"Level Up Pass BS",price:400,icon:"🚀"}
+  {id:"ff1",game:"ff",name:"100 Dyaman FF",price:165,icon:"💎"},
+  {id:"ff2",game:"ff",name:"310 Dyaman FF",price:435,icon:"💎"},
+  {id:"ff3",game:"ff",name:"520 Dyaman FF",price:700,icon:"💎"},
+  {id:"ff4",game:"ff",name:"1,060 Dyaman FF",price:1350,icon:"💎"},
+  {id:"ff5",game:"ff",name:"2,180 Dyaman FF",price:2650,icon:"💎"},
+  {id:"ff6",game:"ff",name:"5,600 Dyaman FF",price:6300,icon:"💎"},
+  {id:"ff7",game:"ff",name:"Membership Semèn",price:325,icon:"🎟️"},
+  {id:"ff8",game:"ff",name:"Booyah Pass",price:590,icon:"👑"},
+  {id:"ff9",game:"ff",name:"Membership Mwa",price:1450,icon:"🎫"},
+  {id:"bs1",game:"bs",name:"50 + 5 Gold BS",price:115,icon:"🪙"},
+  {id:"bs2",game:"bs",name:"100 + 5 Gold BS",price:185,icon:"🪙"},
+  {id:"bs3",game:"bs",name:"300 + 20 Gold BS",price:530,icon:"🪙"},
+  {id:"bs4",game:"bs",name:"500 + 40 Gold BS",price:880,icon:"🪙"},
+  {id:"bs5",game:"bs",name:"1000 + 100 Gold BS",price:1750,icon:"🪙"},
+  {id:"bs6",game:"bs",name:"2000 + 260 Gold BS",price:3350,icon:"🪙"},
+  {id:"bs7",game:"bs",name:"Strike Pass Elite",price:720,icon:"⚡"},
+  {id:"bs8",game:"bs",name:"Strike Pass Premium",price:1520,icon:"🔥"}
 ];
 
 let allProducts=[...defaults],liveAccounts=[],liveOrders=[],liveRecharges=[];
-let currentCat="ff",selectedProdId=null,currentAdminUser=null;
+let activeGame="ff",selectedProdId=null,currentAdminUser=null;
 
 let site={
   natcash:"+50956441805",
@@ -503,17 +613,19 @@ let site={
   promoCode:"NOVA10",
   promoPercent:10,
   promoActive:true,
-  siteTitle:"Free Fire & Blood Strike Top Up 🔥",
-  siteDescription:"Rechaje pòtfèy ou a, chwazi pake w la epi resevwa dyaman oswa gold ou touswit.",
+  tickerText:"🔥 BYENVINI SOU NOVA DIAMOND HAITI • FREE FIRE & BLOOD STRIKE TOP UP RAPID • AL CHÈCHE KÒD PROMO RABÈ OU SOU CHANÈL YOUTUBE NOU AN ! 💎",
+  siteTitle:"Top Up Free Fire & Blood Strike 🔥",
+  siteDescription:"Tape sou jwèt ou a anba a pou w antre wè pake yo, epi rechaje balans ou pou kòmande.",
   weeklyTitle:"🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !",
   primaryColor:"#7c3aed",
   accentColor:"#ec4899",
   goldColor:"#fbbf24",
-  bgColor:"#080712",
-  background:""
+  bgColor:"#060510",
+  background:"",
+  ffPhoto:"https://unsplash.com",
+  bsPhoto:"https://unsplash.com"
 };
 
-/* IDENTIFYAN APARÈY KLIYAN AN POU BALANS PÒTFÈY LA */
 let deviceId=localStorage.getItem("nova_device_id");
 if(!deviceId){
   deviceId="dev_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
@@ -525,7 +637,18 @@ const siteRef=doc(db,"settings","site");
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'"}[c]));
 
-/* KALKIL BALANS REYÈL KLIYAN AN (RECHAJ APWOUVE - KÒMAND KI PASE) */
+window.openGameCatalog=game=>{
+  activeGame=game;
+  $("gamesHomeView").style.display="none";
+  $("gameProductsView").style.display="block";
+  $("activeGameHeader").textContent=game==="ff"?"🔥 Pake Free Fire (Dyaman & Pass)":"🔫 Pake Blood Strike (Gold & Pass)";
+  renderProducts();
+};
+window.backToGames=()=>{
+  $("gameProductsView").style.display="none";
+  $("gamesHomeView").style.display="block";
+};
+
 function getUserBalance(){
   const approved=liveRecharges
     .filter(r=>r.deviceId===deviceId && r.status==="Apwouve")
@@ -555,7 +678,6 @@ function refreshWalletUI(){
   }
 }
 
-/* VALIDASYON STRIK REFERANS NATCASH */
 function validateNatcashRef(ref){
   const clean=ref.trim().toUpperCase();
   if(clean.length<6 || clean.length>30) return "Referans NatCash la dwe gen ant 6 ak 30 karaktè.";
@@ -568,7 +690,6 @@ function validateNatcashRef(ref){
   return null;
 }
 
-/* RECHAJE PÒTFÈY */
 window.openRechargeModal=()=>$("rechargeModal").style.display="block";
 window.submitRecharge=async()=>{
   const user=$("recUser").value.trim();
@@ -594,12 +715,10 @@ window.submitRecharge=async()=>{
   }finally{btn.disabled=false;}
 };
 
-/* MENU 3 BA & MODALS */
 window.openDrawer=()=>$("drawerBackdrop").style.display="block";
 window.closeDrawer=()=>$("drawerBackdrop").style.display="none";
 window.closeModal=id=>$(id).style.display="none";
 
-/* PWODWI & SELEKSYON */
 function selected(){
   if(!selectedProdId) return null;
   if(selectedProdId.startsWith("acc_")){
@@ -621,22 +740,15 @@ function finalPrice(){
 
 window.renderProducts=()=>{
   const grid=$("product-grid");
-  const arr=allProducts.filter(p=>p.cat===currentCat);
+  const arr=allProducts.filter(p=>(p.game||p.cat)===activeGame);
   grid.innerHTML=arr.map(p=>`
     <div class="card ${selectedProdId===p.id?"selected":""}" onclick="selectProduct('${p.id}')">
-      <span class="tag-game">${esc(p.game||"TOPUP")}</span>
       <span class="gem">${esc(p.icon||"💎")}</span>
       <div class="prod-name">${esc(p.name)}</div>
       <div class="prod-price">${Number(p.price).toLocaleString()} <span>HTG</span></div>
       <button class="buy-btn">${selectedProdId===p.id?"✓ Chwazi":"Chwazi"}</button>
     </div>
   `).join("");
-};
-
-window.switchTab=cat=>{
-  currentCat=cat;
-  ["ff","bs","pass"].forEach(x=>$("tab-"+x).classList.toggle("active",x===cat));
-  renderProducts();
 };
 
 window.selectProduct=id=>{
@@ -648,7 +760,7 @@ window.selectProduct=id=>{
 window.updateSummary=()=>{
   const p=selected();
   if(!p){
-    $("summaryText").innerHTML="Chwazi yon pwodwi anlè a pou wè pri a.";
+    $("summaryText").innerHTML="Tape sou Free Fire oswa Blood Strike anlè a pou w chwazi yon pwodwi.";
     refreshWalletUI();
     return;
   }
@@ -658,7 +770,6 @@ window.updateSummary=()=>{
   refreshWalletUI();
 };
 
-/* PASE KÒMAND AK BALANS PÒTFÈY LA */
 window.submitOrder=async()=>{
   const p=selected();
   if(!p) return alert("Chwazi yon pwodwi dabò.");
@@ -690,7 +801,6 @@ window.submitOrder=async()=>{
   }finally{btn.disabled=false;}
 };
 
-/* KONT FREE FIRE (ACHTE AK VANN NAN MENU 3 BA A) */
 window.openBuyAccountsModal=()=>{
   const list=$("accountsModalList");
   const pub=liveAccounts.filter(a=>a.status==="Pibliye");
@@ -746,7 +856,6 @@ window.submitAccountForSale=async()=>{
   }catch(e){alert("Erè: "+e.message)}finally{b.disabled=false}
 };
 
-/* KOMANTÈ & ISTORIK */
 window.openCommentsModal=()=>$("commentsModal").style.display="block";
 window.submitComment=async()=>{
   const name=$("commentName").value.trim(),text=$("commentText").value.trim();
@@ -771,7 +880,6 @@ window.openMyHistoryModal=()=>{
   $("historyModal").style.display="block";
 };
 
-/* WEEKLY LEADERBOARD */
 function weekly(){
   const since=Date.now()-604800000,counts={};
   liveOrders.filter(o=>(o.createdAt||0)>=since&&o.status!=="Refize").forEach(o=>{
@@ -783,7 +891,6 @@ function weekly(){
   $("weeklyLeaderboard").innerHTML=arr.length?arr.slice(0,3).map((p,i)=>`<div class="leader-row">#${i+1} ${esc(p.playerName)} — <b>${p.total}/600</b></div>`).join(""):"Poko gen kòmand semèn sa a.";
 }
 
-/* FIREBASE REALTIME LISTENERS */
 onSnapshot(catalogRef,async s=>{
   if(s.exists()&&Array.isArray(s.data().items)&&s.data().items.length) allProducts=s.data().items;
   else await setDoc(catalogRef,{items:defaults},{merge:true});
@@ -814,6 +921,9 @@ function applySite(){
   $("heroDescription").textContent=site.siteDescription;
   $("natcashNumber").textContent=site.natcash;
   $("weeklyTitle").textContent=site.weeklyTitle;
+  if(site.tickerText) $("tickerText").textContent=site.tickerText;
+  if(site.ffPhoto) $("ffCoverImg").src=site.ffPhoto;
+  if(site.bsPhoto) $("bsCoverImg").src=site.bsPhoto;
   const ytUrl=site.youtube && site.youtube.startsWith("http") ? site.youtube : "https://youtube.com";
   $("heroYtBtn").href=ytUrl;
   $("drawerYtLink").href=ytUrl;
@@ -821,11 +931,10 @@ function applySite(){
   if(site.accentColor) document.documentElement.style.setProperty("--accent",site.accentColor);
   if(site.goldColor) document.documentElement.style.setProperty("--gold",site.goldColor);
   if(site.bgColor) document.documentElement.style.setProperty("--bg",site.bgColor);
-  if(site.background) document.body.style.backgroundImage=`linear-gradient(rgba(8,7,18,.86),rgba(8,7,18,.92)),url("${site.background}")`;
+  if(site.background) document.body.style.backgroundImage=`linear-gradient(rgba(6,5,16,.85),rgba(6,5,16,.92)),url("${site.background}")`;
   else document.body.style.backgroundImage="";
 }
 
-/* ADMIN AUTH & PANEL */
 onAuthStateChanged(auth,u=>currentAdminUser=u);
 let taps=0,timer;$("secretAdminTrigger").onclick=()=>{taps++;clearTimeout(timer);if(taps>=3){taps=0;openLoginModal()}else timer=setTimeout(()=>taps=0,850)};
 window.openLoginModal=()=>{if(currentAdminUser){openAdmin();return}$("loginModal").style.display="block";$("loginError").style.display="none"};
@@ -877,59 +986,4 @@ window.renderAdminOrders=()=>{
 };
 window.markDone=id=>updateDoc(doc(db,"orders",id),{status:"Livre"});
 window.refuseOrder=id=>confirm("Refize kòmand sa a (kòb la ap retounen sou balans kliyan an)?")&&updateDoc(doc(db,"orders",id),{status:"Refize"});
-window.deleteOrder=id=>confirm("Efase kòmand sa a?")&&deleteDoc(doc(db,"orders",id));
-
-window.renderAdminAccounts=()=>{
-  $("adminAccountsView").innerHTML=`
-    <div class="order-item">
-      <b>➕ Pibliye yon Kont FF</b>
-      <input id="admAccTitle" placeholder="Tit kont lan">
-      <input id="admAccDesc" placeholder="Deskripsyon">
-      <input id="admAccPrice" type="number" placeholder="Pri HTG">
-      <input id="admAccPhoto" type="file" accept="image/*">
-      <button class="submit-btn" onclick="adminPublishAccount()">Pibliye Kont</button>
-    </div>`+liveAccounts.map(a=>`
-    <div class="order-item">
-      <b>${esc(a.title)} — ${Number(a.price).toLocaleString()} HTG</b>
-      <p>Estati: ${esc(a.status)}</p>
-      <div class="adm-actions">
-        <button class="adm-btn" style="background:#059669" onclick="approveAccount('${a.docId}')">Pibliye</button>
-        <button class="adm-btn" style="background:#b45309" onclick="refuseAccount('${a.docId}')">Refize</button>
-        <button class="adm-btn" style="background:#dc2626" onclick="deleteAccount('${a.docId}')">Efase</button>
-      </div>
-    </div>
-  `).join("");
-};
-window.adminPublishAccount=async()=>{
-  const title=$("admAccTitle").value.trim(),price=Number($("admAccPrice").value),file=$("admAccPhoto").files[0];
-  if(!title||price<=0||!file) return alert("Ranpli tit, pri ak foto.");
-  await addDoc(collection(db,"accounts"),{title,desc:$("admAccDesc").value.trim(),price,photo:await imageData(file),status:"Pibliye",createdAt:Date.now()});
-  alert("Kont pibliye!");
-};
-window.approveAccount=id=>updateDoc(doc(db,"accounts",id),{status:"Pibliye"});
-window.refuseAccount=id=>updateDoc(doc(db,"accounts",id),{status:"Refize"});
-window.deleteAccount=id=>confirm("Efase kont sa a?")&&deleteDoc(doc(db,"accounts",id));
-
-window.renderAdminPrices=()=>{
-  $("adminPricesView").innerHTML=allProducts.map((p,i)=>`
-    <div class="price-row">
-      <span>${esc(p.icon)} ${esc(p.name)}</span>
-      <input type="number" min="1" id="price-${i}" value="${Number(p.price)}">
-      <button class="adm-btn" style="background:#dc2626" onclick="deleteStoreProduct('${p.id}')">✖</button>
-    </div>
-  `).join("")+`
-    <button class="submit-btn" onclick="savePrices()">💾 Anrejistre Tout Pri Yo</button>
-    <hr style="margin:14px 0;border-color:var(--border)">
-    <h4>➕ Ajoute Nouvo Pwodwi</h4>
-    <select id="newCat"><option value="ff">Free Fire</option><option value="bs">Blood Strike</option><option value="pass">Pass & VIP</option></select>
-    <input id="newName" placeholder="Non pwodwi (egzanp: 800 Gold BS)">
-    <input id="newPrice" type="number" min="1" placeholder="Pri HTG">
-    <button class="submit-btn" onclick="addNewProduct()">➕ Ajoute Pwodwi</button>
-  `;
-};
-window.savePrices=async()=>{
-  const items=allProducts.map((p,i)=>({...p,price:Math.max(1,Number($("price-"+i).value)||p.price)}));
-  await setDoc(catalogRef,{items},{merge:true});
-  alert("Pri yo mete ajou!");
-};
-window.addNewProduct=async
+window.deleteOrder=id=>confirm("Efase kòmand sa a?")&&deleteDoc(doc(db,"
