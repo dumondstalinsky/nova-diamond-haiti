@@ -24,7 +24,6 @@ body{
   background:
     radial-gradient(circle at 15% -8%,rgba(124,58,237,.36),transparent 42%),
     radial-gradient(circle at 90% 18%,rgba(236,72,153,.2),transparent 38%),
-    radial-gradient(circle at 50% 95%,rgba(16,185,129,.12),transparent 45%),
     var(--bg);
   color:var(--text);
   padding-bottom:65px;
@@ -33,7 +32,7 @@ body{
 }
 .container{max-width:500px;margin:auto;padding:10px 14px}
 
-/* BANYÈ K AP DEFILE ANLÈ A (TICKER) */
+/* BANYÈ K AP DEFILE ANLÈ A */
 .ticker-wrap{
   width:100%;overflow:hidden;
   background:linear-gradient(90deg,rgba(124,58,237,.22),rgba(236,72,153,.22),rgba(124,58,237,.22));
@@ -54,7 +53,7 @@ body{
 .topbar{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:11px 13px;margin-bottom:14px;
-  background:rgba(17,15,34,.88);backdrop-filter:blur(16px);
+  background:rgba(17,15,34,.92);backdrop-filter:blur(16px);
   border:1px solid rgba(167,139,250,.28);border-radius:18px;
   position:sticky;top:8px;z-index:60;
   box-shadow:0 12px 34px rgba(0,0,0,.5);
@@ -65,11 +64,6 @@ body{
   background:linear-gradient(135deg,var(--purple),var(--accent));
   display:flex;align-items:center;justify-content:center;font-size:1.2rem;
   box-shadow:0 0 20px rgba(124,58,237,.6);
-  animation:pulseGlow 3s ease-in-out infinite;
-}
-@keyframes pulseGlow{
-  0%,100%{box-shadow:0 0 14px rgba(124,58,237,.5)}
-  50%{box-shadow:0 0 26px rgba(236,72,153,.8)}
 }
 .brand{
   font-size:1.02rem;font-weight:900;letter-spacing:.4px;
@@ -85,7 +79,6 @@ body{
   padding:6px 12px 6px 7px;border-radius:999px;
   cursor:pointer;transition:.2s ease;
 }
-.wallet-pill:hover{transform:translateY(-1px);border-color:var(--red)}
 .wallet-plus{
   width:26px;height:26px;border-radius:8px;
   background:rgba(248,113,113,.2);color:var(--red);
@@ -101,9 +94,8 @@ body{
   width:40px;height:40px;border-radius:12px;
   background:var(--card2);border:1px solid var(--border);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5px;
-  cursor:pointer;transition:.18s ease;
+  cursor:pointer;
 }
-.menu-btn:hover{border-color:var(--purple)}
 .menu-btn span{display:block;width:19px;height:2.4px;background:#fff;border-radius:3px}
 
 /* SLIDE DRAWER MENU 3 BA */
@@ -117,38 +109,23 @@ body{
   border-left:1px solid var(--border);padding:20px 15px;
   display:flex;flex-direction:column;gap:9px;overflow-y:auto;
   box-shadow:-14px 0 42px rgba(0,0,0,.7);
-  animation:slideIn .22s ease-out;
-}
-@keyframes slideIn{
-  from{transform:translateX(100%)}
-  to{transform:translateX(0)}
 }
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:4px}
 .drawer-item{
   display:flex;align-items:center;gap:11px;width:100%;text-align:left;
   background:var(--card);border:1px solid var(--border);color:var(--text);
   padding:12px 13px;border-radius:13px;font-weight:700;font-size:.88rem;cursor:pointer;
-  text-decoration:none;transition:.16s ease;
+  text-decoration:none;
 }
-.drawer-item:hover{border-color:var(--purple);background:#221c40;transform:translateX(-2px)}
+.drawer-item:hover{border-color:var(--purple);background:#221c40}
 .drawer-yt{background:linear-gradient(110deg,#b91c1c,#ef4444);border-color:rgba(255,255,255,.22)}
 
-/* HERO ULTRA PREMIUM */
+/* HERO */
 .hero{
-  position:relative;overflow:hidden;
   background:linear-gradient(135deg,#2e1065 0%,#1e1b4b 52%,#0f172a 100%);
   border:1px solid rgba(167,139,250,.48);border-radius:22px;
   padding:18px 15px;text-align:center;margin-bottom:16px;
   box-shadow:0 16px 38px rgba(88,28,135,.34);
-}
-.hero::after{
-  content:"";position:absolute;top:-50%;left:-60%;width:45%;height:200%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
-  transform:rotate(25deg);animation:shimmer 5s infinite;pointer-events:none;
-}
-@keyframes shimmer{
-  0%{left:-60%}
-  100%{left:140%}
 }
 .hero-badge{
   display:inline-block;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);
@@ -161,42 +138,40 @@ body{
   background:linear-gradient(95deg,#dc2626,#ea580c);color:#fff;
   padding:9px 16px;border-radius:999px;font-size:.78rem;font-weight:800;
   text-decoration:none;box-shadow:0 6px 20px rgba(220,38,38,.45);
-  transition:.18s ease;
 }
-.yt-pill-btn:hover{transform:scale(1.03)}
 
-/* KAT JWÈ YO AK GWO FOTO */
+/* KAT JWÈ YO AK BÈL AFICH GAMING (PA JANM KASE) */
 .section-label{
   font-size:.9rem;font-weight:900;color:#f1f5f9;margin-bottom:10px;
   display:flex;align-items:center;justify-content:space-between;
 }
 .games-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
 .game-card{
-  position:relative;border-radius:20px;overflow:hidden;height:192px;
-  border:2px solid rgba(167,139,250,.32);cursor:pointer;
+  position:relative;border-radius:20px;overflow:hidden;height:195px;
+  border:2px solid rgba(167,139,250,.35);cursor:pointer;
   box-shadow:0 12px 28px rgba(0,0,0,.48);
-  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+  transition:transform .2s ease,border-color .2s ease;
+  background:linear-gradient(145deg,#311068,#16122e);
 }
-.game-card:hover{
-  transform:translateY(-4px);
-  border-color:var(--gold);
-  box-shadow:0 16px 34px rgba(124,58,237,.45);
-}
+.game-card.bs-bg{background:linear-gradient(145deg,#581349,#17122e)}
+.game-card:hover{transform:translateY(-3px);border-color:var(--gold)}
 .game-card img{
   width:100%;height:100%;object-fit:cover;display:block;
-  transition:transform .4s ease;
 }
-.game-card:hover img{transform:scale(1.08)}
 .game-overlay{
   position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(6,5,16,.97) 14%,rgba(6,5,16,.32) 58%,transparent 100%);
+  background:linear-gradient(to top,rgba(6,5,16,.97) 16%,rgba(6,5,16,.28) 60%,transparent 100%);
   display:flex;flex-direction:column;justify-content:flex-end;padding:13px;
 }
 .game-chip{
   position:absolute;top:10px;left:10px;
   background:rgba(124,58,237,.92);color:#fff;font-size:.63rem;font-weight:900;
   padding:3px 9px;border-radius:999px;letter-spacing:.5px;
-  box-shadow:0 4px 12px rgba(0,0,0,.4);
+}
+.game-art-icon{
+  position:absolute;top:38px;left:50%;transform:translateX(-50%);
+  font-size:3.2rem;filter:drop-shadow(0 6px 16px rgba(0,0,0,.6));
+  pointer-events:none;
 }
 .game-title{font-size:1.08rem;font-weight:900;color:#fff;margin-bottom:3px}
 .game-sub{font-size:.72rem;color:#cbd5e1;display:flex;align-items:center;justify-content:space-between}
@@ -205,7 +180,7 @@ body{
   padding:4px 9px;border-radius:8px;font-weight:900;color:#fff;font-size:.69rem;
 }
 
-/* VUE ANNDAN JWÈ A */
+/* VUE ANNDAN JWÈ A (PWODWI + FÒMILÈ KÒMAND ANNDAN L) */
 .back-bar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   background:var(--card2);border:1px solid var(--border);border-radius:14px;
@@ -215,7 +190,7 @@ body{
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
   color:#fff;padding:7px 12px;border-radius:10px;font-weight:800;font-size:.8rem;cursor:pointer;
 }
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
 .card{
   background:linear-gradient(160deg,var(--card2),var(--card));
   border:1.5px solid var(--border);border-radius:16px;padding:13px 10px;
@@ -239,7 +214,7 @@ body{
 }
 .submit-btn:disabled{opacity:.6;cursor:wait}
 
-/* BOX KÒMAND */
+/* BOX KÒMAND (ANNDAN JWÈ A) */
 .box{
   background:var(--card);border:1px solid var(--border);border-radius:18px;
   padding:16px;margin-bottom:16px;
@@ -347,7 +322,7 @@ input[type=checkbox]{width:auto}
     </a>
   </section>
 
-  <!-- ETAP 1 : KAT JWÈ YO AK GWO FOTO -->
+  <!-- PAJ DAKÈY : KAT JWÈ YO SÈLMAN (SAN FÒMILÈ KÒMAND ANBA YO) -->
   <div id="gamesHomeView">
     <div class="section-label">
       <span>🎮 Chwazi Jwèt Ou a</span>
@@ -357,7 +332,8 @@ input[type=checkbox]{width:auto}
     <div class="games-grid">
       <div class="game-card" onclick="openGameCatalog('ff')">
         <span class="game-chip">🔥 POPILÈ</span>
-        <img id="ffCoverImg" src="https://unsplash.com" alt="Free Fire">
+        <div class="game-art-icon" id="ffArtIcon">🔥💎</div>
+        <img id="ffCoverImg" style="display:none" alt="Free Fire">
         <div class="game-overlay">
           <div class="game-title">Free Fire</div>
           <div class="game-sub">
@@ -367,9 +343,10 @@ input[type=checkbox]{width:auto}
         </div>
       </div>
 
-      <div class="game-card" onclick="openGameCatalog('bs')">
+      <div class="game-card bs-bg" onclick="openGameCatalog('bs')">
         <span class="game-chip" style="background:rgba(236,72,153,.94)">🔫 NOUVO</span>
-        <img id="bsCoverImg" src="https://unsplash.com" alt="Blood Strike">
+        <div class="game-art-icon" id="bsArtIcon">🔫🪙</div>
+        <img id="bsCoverImg" style="display:none" alt="Blood Strike">
         <div class="game-overlay">
           <div class="game-title">Blood Strike</div>
           <div class="game-sub">
@@ -379,44 +356,45 @@ input[type=checkbox]{width:auto}
         </div>
       </div>
     </div>
+
+    <!-- DEFI SEMÈN NAN SOU PAJ DAKÈY LA -->
+    <section class="reward-banner">
+      <div class="reward-title" id="weeklyTitle">🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !</div>
+      <div id="weeklyLeaderboard" style="font-size:.8rem;color:#fef3c7">Ap chaje klasman semèn nan...</div>
+    </section>
   </div>
 
-  <!-- ETAP 2 : ANNDAN JWÈ A -->
+  <!-- ANNDAN JWÈ A : PWODWI YO + FÒMILÈ ID / NON JWÈ A PARÈT LA SÈLMAN -->
   <div id="gameProductsView" style="display:none">
     <div class="back-bar">
       <button class="back-btn" onclick="backToGames()">⬅ Retounen</button>
       <b id="activeGameHeader" style="font-size:.95rem;color:var(--gold)">🔥 Pake Free Fire</b>
     </div>
+
     <div class="grid" id="product-grid"></div>
-  </div>
 
-  <!-- BÒT KÒMAND LAN -->
-  <div class="box">
-    <div class="sec-title"><span class="step-num">✓</span> Finalize Kòmand Ou</div>
+    <!-- BÒT KÒMAND LAN ANNDAN JWÈ A -->
+    <div class="box" id="orderFormBox">
+      <div class="sec-title"><span class="step-num">✓</span> Finalize Kòmand Ou</div>
 
-    <div id="walletStatusBox" class="wallet-alert">
-      ⚠️ Ou gen <b>0 HTG</b> sou kont ou. Klike sou <b>+ 0 HTG</b> anlè a pou rechaje anvan ou kòmande.
+      <div id="walletStatusBox" class="wallet-alert">
+        ⚠️ Ou gen <b>0 HTG</b> sou kont ou. Klike sou <b>+ 0 HTG</b> anlè a pou rechaje anvan ou kòmande.
+      </div>
+
+      <label id="uidLabel">ID Jwè (UID)</label>
+      <input id="playerId" placeholder="Antre UID jwè ou a">
+
+      <label>Non jwè / WhatsApp</label>
+      <input id="playerName" placeholder="Non nan jwèt la oswa +509...">
+
+      <label>Kòd Promo YouTube (opsyonèl)</label>
+      <input id="promoCode" placeholder="Antre kòd ou jwenn nan videyo YouTube la" oninput="updateSummary()">
+
+      <div class="summary-box" id="summaryText">Chwazi yon pake anlè a pou wè pri a.</div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitOrder()">🚀 PASE KÒMAND AK BALANS MWEN</button>
     </div>
-
-    <label>ID Jwè (UID Free Fire oswa Blood Strike)</label>
-    <input id="playerId" placeholder="Antre UID jwè ou a">
-
-    <label>Non jwè / WhatsApp</label>
-    <input id="playerName" placeholder="Non nan jwèt la oswa +509...">
-
-    <label>Kòd Promo YouTube (opsyonèl)</label>
-    <input id="promoCode" placeholder="Antre kòd ou jwenn nan videyo YouTube la" oninput="updateSummary()">
-
-    <div class="summary-box" id="summaryText">Tape sou Free Fire oswa Blood Strike anlè a pou w chwazi yon pwodwi.</div>
-
-    <button class="submit-btn" id="submitBtn" onclick="submitOrder()">🚀 PASE KÒMAND AK BALANS MWEN</button>
   </div>
-
-  <!-- DEFI SEMÈN NAN -->
-  <section class="reward-banner">
-    <div class="reward-title" id="weeklyTitle">🏆 DEFI SEMÈN NAN : 600+ KÒMAND = REKONPANS !</div>
-    <div id="weeklyLeaderboard" style="font-size:.8rem;color:#fef3c7">Ap chaje klasman semèn nan...</div>
-  </section>
 </div>
 
 <!-- MENU 3 BA (DRAWER) -->
@@ -622,8 +600,8 @@ let site={
   goldColor:"#fbbf24",
   bgColor:"#060510",
   background:"",
-  ffPhoto:"https://unsplash.com",
-  bsPhoto:"https://unsplash.com"
+  ffPhoto:"",
+  bsPhoto:""
 };
 
 let deviceId=localStorage.getItem("nova_device_id");
@@ -637,16 +615,23 @@ const siteRef=doc(db,"settings","site");
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'"}[c]));
 
+/* OUVRI JWÈ A (FF OSWA BS) AK BÒT KÒMAND LAN ANNDAN L */
 window.openGameCatalog=game=>{
   activeGame=game;
-  $("gamesHomeView").style.display="none";
-  $("gameProductsView").style.display="block";
-  $("activeGameHeader").textContent=game==="ff"?"🔥 Pake Free Fire (Dyaman & Pass)":"🔫 Pake Blood Strike (Gold & Pass)";
+  \$("gamesHomeView").style.display="none";
+  \$("gameProductsView").style.display="block";
+  \$("activeGameHeader").textContent=game==="ff"?"🔥 Pake Free Fire (Dyaman & Pass)":"🔫 Pake Blood Strike (Gold & Pass)";
+  \$("uidLabel").textContent=game==="ff"?"ID Jwè Free Fire (UID)":"ID Jwè Blood Strike (UID)";
+  \$("playerId").placeholder=game==="ff"?"Antre UID Free Fire ou a":"Antre UID Blood Strike ou a";
   renderProducts();
+  updateSummary();
+  window.scrollTo({top:0,behavior:"smooth"});
 };
+
 window.backToGames=()=>{
-  $("gameProductsView").style.display="none";
-  $("gamesHomeView").style.display="block";
+  selectedProdId=null;
+  \$("gameProductsView").style.display="none";
+  \$("gamesHomeView").style.display="block";
 };
 
 function getUserBalance(){
@@ -661,20 +646,20 @@ function getUserBalance(){
 
 function refreshWalletUI(){
   const bal=getUserBalance();
-  $("walletBalanceText").textContent=bal.toLocaleString()+" HTG";
-  $("walletPill").classList.toggle("has-funds",bal>0);
+  \$("walletBalanceText").textContent=bal.toLocaleString()+" HTG";
+  \$("walletPill").classList.toggle("has-funds",bal>0);
   const p=selected();
   const needed=p?finalPrice():0;
-  const box=$("walletStatusBox");
+  const box=\$("walletStatusBox");
   if(bal<=0){
     box.className="wallet-alert";
     box.innerHTML=`⚠️ Ou gen <b>0 HTG</b> sou kont ou. Klike sou <b>+ 0 HTG</b> anlè a pou rechaje anvan ou kòmande.`;
   }else if(p && bal<needed){
     box.className="wallet-alert";
-    box.innerHTML=`⚠️ Balans ou se <b>${bal.toLocaleString()} HTG</b>, men pwodwi a koute <b>${needed.toLocaleString()} HTG</b>. Rechaje <b>${(needed-bal).toLocaleString()} HTG</b> anplis.`;
+    box.innerHTML=`⚠️ Balans ou se <b>\${bal.toLocaleString()} HTG</b>, men pwodwi a koute <b>\({needed.toLocaleString()} HTG</b>. Rechaje <b>\){(needed-bal).toLocaleString()} HTG</b> anplis.`;
   }else{
     box.className="wallet-alert ok";
-    box.innerHTML=`✅ Balans disponib : <b>${bal.toLocaleString()} HTG</b> — Ou pare pou pase kòmand!`;
+    box.innerHTML=`✅ Balans disponib : <b>\${bal.toLocaleString()} HTG</b> — Ou pare pou pase kòmand!`;
   }
 }
 
@@ -742,11 +727,11 @@ window.renderProducts=()=>{
   const grid=$("product-grid");
   const arr=allProducts.filter(p=>(p.game||p.cat)===activeGame);
   grid.innerHTML=arr.map(p=>`
-    <div class="card ${selectedProdId===p.id?"selected":""}" onclick="selectProduct('${p.id}')">
-      <span class="gem">${esc(p.icon||"💎")}</span>
-      <div class="prod-name">${esc(p.name)}</div>
-      <div class="prod-price">${Number(p.price).toLocaleString()} <span>HTG</span></div>
-      <button class="buy-btn">${selectedProdId===p.id?"✓ Chwazi":"Chwazi"}</button>
+    <div class="card \({selectedProdId===p.id?"selected":""}" onclick="selectProduct('\){p.id}')">
+      <span class="gem">\${esc(p.icon||"💎")}</span>
+      <div class="prod-name">\${esc(p.name)}</div>
+      <div class="prod-price">\${Number(p.price).toLocaleString()} <span>HTG</span></div>
+      <button class="buy-btn">\${selectedProdId===p.id?"✓ Chwazi":"Chwazi"}</button>
     </div>
   `).join("");
 };
@@ -755,18 +740,19 @@ window.selectProduct=id=>{
   selectedProdId=id;
   renderProducts();
   updateSummary();
+  $("orderFormBox").scrollIntoView({behavior:"smooth",block:"nearest"});
 };
 
 window.updateSummary=()=>{
   const p=selected();
   if(!p){
-    $("summaryText").innerHTML="Tape sou Free Fire oswa Blood Strike anlè a pou w chwazi yon pwodwi.";
+    $("summaryText").innerHTML="Chwazi yon pake anlè a pou wè pri a.";
     refreshWalletUI();
     return;
   }
   const fp=finalPrice();
-  const disc=fp<Number(p.price)?` <span style="color:var(--green)">(-${site.promoPercent}% kòd YouTube aplike!)</span>`:"";
-  $("summaryText").innerHTML=`<b>Pwodwi :</b> ${esc(p.name)}<br><b>Pri pou peye :</b> <span style="color:var(--gold);font-weight:900">${fp.toLocaleString()} HTG</span>${disc}`;
+  const disc=fp<Number(p.price)?` <span style="color:var(--green)">(-\${site.promoPercent}% kòd YouTube aplike!)</span>`:"";
+  $("summaryText").innerHTML=`<b>Pwodwi :</b> \${esc(p.name)}<br><b>Pri pou peye :</b> <span style="color:var(--gold);font-weight:900">\({fp.toLocaleString()} HTG</span>\){disc}`;
   refreshWalletUI();
 };
 
@@ -776,7 +762,7 @@ window.submitOrder=async()=>{
   const cost=finalPrice();
   const bal=getUserBalance();
   if(bal<cost){
-    alert(`❌ Balans ou pa ase (${bal.toLocaleString()} HTG). Rechaje pòtfèy ou a dabò!`);
+    alert(`❌ Balans ou pa ase (\${bal.toLocaleString()} HTG). Rechaje pòtfèy ou a dabò!`);
     openRechargeModal();
     return;
   }
@@ -806,11 +792,11 @@ window.openBuyAccountsModal=()=>{
   const pub=liveAccounts.filter(a=>a.status==="Pibliye");
   list.innerHTML=pub.length?pub.map(a=>`
     <div class="order-item">
-      ${a.photo?`<img src="${a.photo}" style="width:100%;height:140px;object-fit:cover;border-radius:9px;margin-bottom:7px;cursor:pointer" onclick="zoomPhoto('${a.photo}','${esc(a.title)}',${Number(a.price)})">`:""}
-      <b>${esc(a.title)}</b>
-      <p style="color:var(--muted);font-size:.76rem;margin:3px 0">${esc(a.desc||"Kont Free Fire Verifye")}</p>
-      <div style="color:var(--gold);font-weight:900;margin:6px 0">${Number(a.price).toLocaleString()} HTG</div>
-      <button class="buy-btn" onclick="selectAccountFromModal('${a.docId}')">🛒 Achte Kont Sa a</button>
+      \${a.photo?`<img src="${a.photo}" style="width:100%;height:140px;object-fit:cover;border-radius:9px;margin-bottom:7px;cursor:pointer" onclick="zoomPhoto('${a.photo}','${esc(a.title)}',${Number(a.price)})">`:""}
+      <b>\${esc(a.title)}</b>
+      <p style="color:var(--muted);font-size:.76rem;margin:3px 0">\${esc(a.desc||"Kont Free Fire Verifye")}</p>
+      <div style="color:var(--gold);font-weight:900;margin:6px 0">\${Number(a.price).toLocaleString()} HTG</div>
+      <button class="buy-btn" onclick="selectAccountFromModal('\${a.docId}')">🛒 Achte Kont Sa a</button>
     </div>
   `).join(""):'<p style="color:var(--muted);text-align:center;padding:15px">Poko gen kont FF pibliye kounye a.</p>';
   $("buyAccountsModal").style.display="block";
@@ -819,9 +805,13 @@ window.openBuyAccountsModal=()=>{
 window.selectAccountFromModal=docId=>{
   selectedProdId="acc_"+docId;
   closeModal("buyAccountsModal");
+  $("gamesHomeView").style.display="none";
+  $("gameProductsView").style.display="block";
+  $("product-grid").innerHTML="";
+  $("activeGameHeader").textContent="🎮 Achte Kont Free Fire";
+  $("uidLabel").textContent="Nimewo WhatsApp ou (pou resevwa kont lan)";
+  $("playerId").placeholder="Antre +509...";
   updateSummary();
-  $("playerId").placeholder="Antre nimewo WhatsApp ou pou resevwa enfòmasyon kont lan";
-  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
 };
 
 window.openSellModal=()=>$("sellAccountModal").style.display="block";
@@ -843,7 +833,7 @@ function imageData(file,max=650){
   });
 }
 window.previewImage=(input,id)=>{if(input.files?.[0]){$(id).src=URL.createObjectURL(input.files[0]);$(id).style.display="block"}};
-window.zoomPhoto=(src,title,price)=>{$("zoomedImg").src=src;$("zoomedCaption").textContent=`${title} — ${Number(price).toLocaleString()} HTG`;$("photoZoomModal").style.display="block"};
+window.zoomPhoto=(src,title,price)=>{$("zoomedImg").src=src;$("zoomedCaption").textContent=`\({title} —\){Number(price).toLocaleString()} HTG`;$("photoZoomModal").style.display="block"};
 
 window.submitAccountForSale=async()=>{
   const sellerName=$("sellName").value.trim(),sellerWhatsapp=$("sellWhatsapp").value.trim(),title=$("sellTitle").value.trim(),price=Number($("sellPrice").value),file=$("sellPhotoInput").files[0];
@@ -873,9 +863,9 @@ window.openMyHistoryModal=()=>{
   const myOrd=liveOrders.filter(o=>o.deviceId===deviceId);
   $("historyContent").innerHTML=`
     <h4 style="margin-bottom:6px;color:var(--green)">💳 Rechaj Pòtfèy Mwen</h4>
-    ${myRec.length?myRec.map(r=>`<div class="order-item"><b>+${Number(r.amount).toLocaleString()} HTG</b> — Ref: ${esc(r.txRef)}<br><small>${esc(r.date)} | Estati: <b>${esc(r.status)}</b></small></div>`).join(""):'<p style="font-size:.8rem;color:var(--muted);margin-bottom:10px">Poko gen rechaj.</p>'}
+    \${myRec.length?myRec.map(r=>`<div class="order-item"><b>+${Number(r.amount).toLocaleString()} HTG</b> — Ref: ${esc(r.txRef)}<br><small>${esc(r.date)} | Estati: <b>${esc(r.status)}</b></small></div>`).join(""):'<p style="font-size:.8rem;color:var(--muted);margin-bottom:10px">Poko gen rechaj.</p>'}
     <h4 style="margin:12px 0 6px;color:var(--gold)">📦 Kòmand Mwen Yo</h4>
-    ${myOrd.length?myOrd.map(o=>`<div class="order-item"><b>${esc(o.product)}</b> (${Number(o.price).toLocaleString()} HTG)<br><small>UID: ${esc(o.playerId)} | Estati: <b>${esc(o.status)}</b></small></div>`).join(""):'<p style="font-size:.8rem;color:var(--muted)">Poko gen kòmand.</p>'}
+    \${myOrd.length?myOrd.map(o=>`<div class="order-item"><b>${esc(o.product)}</b> (${Number(o.price).toLocaleString()} HTG)<br><small>UID: ${esc(o.playerId)} | Estati: <b>${esc(o.status)}</b></small></div>`).join(""):'<p style="font-size:.8rem;color:var(--muted)">Poko gen kòmand.</p>'}
   `;
   $("historyModal").style.display="block";
 };
@@ -888,7 +878,7 @@ function weekly(){
     counts[id].total++;
   });
   const arr=Object.values(counts).sort((a,b)=>b.total-a.total);
-  $("weeklyLeaderboard").innerHTML=arr.length?arr.slice(0,3).map((p,i)=>`<div class="leader-row">#${i+1} ${esc(p.playerName)} — <b>${p.total}/600</b></div>`).join(""):"Poko gen kòmand semèn sa a.";
+  $("weeklyLeaderboard").innerHTML=arr.length?arr.slice(0,3).map((p,i)=>`<div class="leader-row">#\${i+1} esc(p.playerName) — <b>{p.total}/600</b></div>`).join(""):"Poko gen kòmand semèn sa a.";
 }
 
 onSnapshot(catalogRef,async s=>{
@@ -909,29 +899,7 @@ onSnapshot(query(collection(db,"accounts"),orderBy("createdAt","desc")),s=>{
   renderAdminAccounts();
 });
 onSnapshot(query(collection(db,"comments"),orderBy("createdAt","desc")),s=>{
-  $("commentsList").innerHTML=s.empty?"Poko gen komantè.":s.docs.map(d=>{const c=d.data();return `<div class="order-item"><b>${esc(c.name)}</b> <span>${esc(c.rating)}</span><p style="margin-top:4px">${esc(c.text)}</p></div>`}).join("");
-});
-onSnapshot(siteRef,s=>{
-  if(s.exists()) site={...site,...s.data()};
-  applySite();renderAdminSettings();renderAdminPromo();updateSummary();
-});
-
-function applySite(){
-  $("heroTitle").textContent=site.siteTitle;
-  $("heroDescription").textContent=site.siteDescription;
-  $("natcashNumber").textContent=site.natcash;
-  $("weeklyTitle").textContent=site.weeklyTitle;
-  if(site.tickerText) $("tickerText").textContent=site.tickerText;
-  if(site.ffPhoto) $("ffCoverImg").src=site.ffPhoto;
-  if(site.bsPhoto) $("bsCoverImg").src=site.bsPhoto;
-  const ytUrl=site.youtube && site.youtube.startsWith("http") ? site.youtube : "https://youtube.com";
-  $("heroYtBtn").href=ytUrl;
-  $("drawerYtLink").href=ytUrl;
-  if(site.primaryColor) document.documentElement.style.setProperty("--purple",site.primaryColor);
-  if(site.accentColor) document.documentElement.style.setProperty("--accent",site.accentColor);
-  if(site.goldColor) document.documentElement.style.setProperty("--gold",site.goldColor);
-  if(site.bgColor) document.documentElement.style.setProperty("--bg",site.bgColor);
-  if(site.background) document.body.style.backgroundImage=`linear-gradient(rgba(6,5,16,.85),rgba(6,5,16,.92)),url("${site.background}")`;
+  $("commentsList").innerHTML=s.empty?"Poko gen komantè.":s.docs.map(d=>{const c=d.data();return `<div class="order-item"><b>esc(c.name)</b> <span>{esc(c.rating)}</span><p style="margin-top:4px">\({esc(c.text)}</p></div>`}).join(""); }); onSnapshot(siteRef,s=>{ if(s.exists()) site={...site,...s.data()}; applySite();renderAdminSettings();renderAdminPromo();updateSummary(); });  function applySite(){ $("heroTitle").textContent=site.siteTitle; $("heroDescription").textContent=site.siteDescription; $("natcashNumber").textContent=site.natcash; $("weeklyTitle").textContent=site.weeklyTitle; if(site.tickerText) $("tickerText").textContent=site.tickerText; if(site.ffPhoto){ $("ffCoverImg").src=site.ffPhoto; $("ffCoverImg").style.display="block"; $("ffArtIcon").style.display="none"; } if(site.bsPhoto){ $("bsCoverImg").src=site.bsPhoto; $("bsCoverImg").style.display="block"; $("bsArtIcon").style.display="none"; } const ytUrl=site.youtube && site.youtube.startsWith("http") ? site.youtube : "https://youtube.com"; $("heroYtBtn").href=ytUrl; $("drawerYtLink").href=ytUrl; if(site.primaryColor) document.documentElement.style.setProperty("--purple",site.primaryColor); if(site.accentColor) document.documentElement.style.setProperty("--accent",site.accentColor); if(site.goldColor) document.documentElement.style.setProperty("--gold",site.goldColor); if(site.bgColor) document.documentElement.style.setProperty("--bg",site.bgColor); if(site.background) document.body.style.backgroundImage=`linear-gradient(rgba(6,5,16,.85),rgba(6,5,16,.92)),url("\){site.background}")`;
   else document.body.style.backgroundImage="";
 }
 
@@ -955,13 +923,13 @@ window.switchAdminTab=tab=>{
 window.renderAdminRecharges=()=>{
   $("adminRechargesView").innerHTML=liveRecharges.length?liveRecharges.map(r=>`
     <div class="order-item">
-      <b>💳 +${Number(r.amount).toLocaleString()} HTG — ${esc(r.user)}</b>
-      <p>Ref NatCash : <b style="color:var(--gold)">${esc(r.txRef)}</b></p>
-      <small>${esc(r.date)} | Estati : <b>${esc(r.status)}</b></small>
+      <b>💳 +Number(r.amount).toLocaleString() HTG — {esc(r.user)}</b>
+      <p>Ref NatCash : <b style="color:var(--gold)">\${esc(r.txRef)}</b></p>
+      <small>\({esc(r.date)} \vert{} Estati : <b>\){esc(r.status)}</b></small>
       <div class="adm-actions">
-        ${r.status!=="Apwouve"?`<button class="adm-btn" style="background:#059669" onclick="approveRecharge('${r.docId}')">✔️ Apwouve (+HTG)</button>`:""}
-        ${r.status!=="Refize"?`<button class="adm-btn" style="background:#b45309" onclick="refuseRecharge('${r.docId}')">✖ Refize</button>`:""}
-        <button class="adm-btn" style="background:#dc2626" onclick="deleteRecharge('${r.docId}')">Efase</button>
+        \${r.status!=="Apwouve"?`<button class="adm-btn" style="background:#059669" onclick="approveRecharge('${r.docId}')">✔️ Apwouve (+HTG)</button>`:""}
+        \${r.status!=="Refize"?`<button class="adm-btn" style="background:#b45309" onclick="refuseRecharge('${r.docId}')">✖ Refize</button>`:""}
+        <button class="adm-btn" style="background:#dc2626" onclick="deleteRecharge('\${r.docId}')">Efase</button>
       </div>
     </div>
   `).join(""):"Poko gen demann rechaj.";
@@ -973,17 +941,6 @@ window.deleteRecharge=id=>confirm("Efase rechaj sa a?")&&deleteDoc(doc(db,"recha
 window.renderAdminOrders=()=>{
   $("adminOrdersView").innerHTML=liveOrders.length?liveOrders.map(o=>`
     <div class="order-item">
-      <b>${esc(o.product)} (${Number(o.price).toLocaleString()} HTG)</b>
-      <p>${esc(o.playerName)} | UID: <b>${esc(o.playerId)}</b></p>
-      <small>${esc(o.date)} — ${esc(o.status)}</small>
-      <div class="adm-actions">
-        ${o.status!=="Livre"?`<button class="adm-btn" style="background:#059669" onclick="markDone('${o.docId}')">✔️ Livre</button>`:""}
-        ${o.status!=="Refize"?`<button class="adm-btn" style="background:#b45309" onclick="refuseOrder('${o.docId}')">Refize & Ranbouse</button>`:""}
-        <button class="adm-btn" style="background:#dc2626" onclick="deleteOrder('${o.docId}')">Efase</button>
-      </div>
-    </div>
-  `).join(""):"Poko gen kòmand.";
-};
-window.markDone=id=>updateDoc(doc(db,"orders",id),{status:"Livre"});
-window.refuseOrder=id=>confirm("Refize kòmand sa a (kòb la ap retounen sou balans kliyan an)?")&&updateDoc(doc(db,"orders",id),{status:"Refize"});
-window.deleteOrder=id=>confirm("Efase kòmand sa a?")&&deleteDoc(doc(db,"
+      <b>esc(o.product) ({Number(o.price).toLocaleString()} HTG)</b>
+      <p>\({esc(o.playerName)} \vert{} UID: <b>\){esc(o.playerId)}</b></p>
+      <small>esc(o.date) — {esc(o.status
