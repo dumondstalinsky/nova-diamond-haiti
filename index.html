@@ -256,14 +256,31 @@ input[type=checkbox]{width:auto}
       <b>☰ MENU NOVA DIAMOND</b>
       <button class="close-btn" onclick="closeDrawer()">✖</button>
     </div>
-
+    <button class="drawer-item" onclick="closeDrawer();openClientAuth()">👤 Kont Mwen (Google / Imèl)</button>
     <button class="drawer-item" onclick="closeDrawer();openRechargeModal()">💳 Rechaje Balans (+ HTG)</button>
     <button class="drawer-item" onclick="closeDrawer();openBuyAccountsModal()">🎮 Achte Kont Free Fire</button>
     <button class="drawer-item" onclick="closeDrawer();openSellModal()">📸 Vann Kont Free Fire Ou</button>
     <button class="drawer-item" onclick="closeDrawer();openCommentsModal()">💬 Komantè Kliyan Yo</button>
     <button class="drawer-item" onclick="closeDrawer();openMyHistoryModal()">📜 Istorik Rechaj & Kòmand</button>
     <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="drawer-item drawer-yt" id="drawerYtLink">▶️ Chanèl YouTube (Kòd Promo)</a>
-    <button class="drawer-item" style="margin-top:auto;border-color:#7c3aed" onclick="closeDrawer();openLoginModal()">🔐 Panèl Administratè</button>
+  </div>
+</div>
+
+<div class="modal" id="clientAuthModal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <h3>👤 Kont Kliyan (Google / Imèl)</h3>
+      <button class="close-btn" onclick="closeModal('clientAuthModal')">✖</button>
+    </div>
+    <p id="clientAccountStatus" style="font-size:.82rem;color:#a7f3d0;margin-bottom:10px"></p>
+    <button class="submit-btn" style="background:#fff;color:#111;margin-bottom:12px" onclick="loginWithGoogle()">🔵 Kontinye ak Google</button>
+    <label>Imèl ou</label><input type="email" id="cliEmail" placeholder="egzanp@gmail.com">
+    <label>Modpas</label><input type="password" id="cliPass" placeholder="Minimòm 6 karaktè">
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="submit-btn" onclick="loginClientEmail()">Konekte</button>
+      <button class="submit-btn" style="background:var(--card2);border:1px solid var(--border)" onclick="registerClientEmail()">Kreye Kont</button>
+    </div>
+    <button class="submit-btn" id="clientLogoutBtn" style="background:#dc2626;margin-top:10px;display:none" onclick="logoutClient()">Dekonekte Kont Mwen</button>
   </div>
 </div>
 
@@ -389,11 +406,10 @@ input[type=checkbox]{width:auto}
 </div>
 <script type="module">
 const base = "https://" + "www.gstatic" + ".com/firebasejs/10.12.2/";
-
 const [
   { initializeApp },
   { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, query, orderBy },
-  { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+  { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
 ] = await Promise.all([
   import(base + "firebase-app.js"),
   import(base + "firebase-firestore.js"),
@@ -402,8 +418,7 @@ const [
 
 const firebaseConfig = {
   apiKey: "AIzaSyBTgiia920bZDmsFb61Jm9rUgY0BlkQ_a8",
-    authDomain: "nova-diamond" + ".firebaseapp.com",
-
+  authDomain: "nova-diamond" + ".firebaseapp.com",
   projectId: "nova-diamond",
   storageBucket: "nova-diamond.firebasestorage.app",
   messagingSenderId: "468880702660",
@@ -413,6 +428,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
+const ADMIN_EMAIL = "dumondstalinsky3@gmail.com";
 
 const defaults = [
   {id:"ff1",game:"ff",name:"100 Dyaman FF",price:165,icon:"💎"},
@@ -469,11 +485,42 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 window.openDrawer = () => $("drawerBackdrop").style.display = "block";
 window.closeDrawer = () => $("drawerBackdrop").style.display = "none";
 window.closeModal = id => $(id).style.display = "none";
-window.openRechargeModal = () => $("rechargeModal").style.display = "block";
 window.openSellModal = () => $("sellAccountModal").style.display = "block";
 window.openCommentsModal = () => { renderComments(); $("commentsModal").style.display = "block"; };
 window.openBuyAccountsModal = () => { renderAccountsModal(); $("buyAccountsModal").style.display = "block"; };
 window.openMyHistoryModal = () => { renderHistory(); $("historyModal").style.display = "block"; };
+
+window.openClientAuth = () => {
+  const u = auth.currentUser;
+  $("clientAccountStatus").textContent = u ? "✅ Konekte kòm : " + (u.email || u.displayName) : "⚠️ Ou poko konekte. Konekte pou sove balans HTG ou.";
+  $("clientLogoutBtn").style.display = u ? "block" : "none";
+  $("clientAuthModal").style.display = "block";
+};
+
+window.loginWithGoogle = async () => {
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); closeModal("clientAuthModal"); }
+  catch (e) { alert("Erè Google: " + e.message); }
+};
+window.loginClientEmail = async () => {
+  try { await signInWithEmailAndPassword(auth, $("cliEmail").value.trim(), $("cliPass").value); closeModal("clientAuthModal"); }
+  catch (e) { alert("Imèl oswa modpas la pa bon."); }
+};
+window.registerClientEmail = async () => {
+  if ($("cliPass").value.length < 6) return alert("Modpas la dwe gen omwen 6 karaktè.");
+  try { await createUserWithEmailAndPassword(auth, $("cliEmail").value.trim(), $("cliPass").value); closeModal("clientAuthModal"); alert("✅ Kont kreye!"); }
+  catch (e) { alert("Erè: " + e.message); }
+};
+window.logoutClient = async () => {
+  await signOut(auth);
+  closeModal("clientAuthModal");
+  alert("Ou dekonekte.");
+};
+
+window.openRechargeModal = () => {
+  if (!auth.currentUser) { openClientAuth(); return; }
+  $("rechargeModal").style.display = "block";
+};
+
 window.openLoginModal = () => {
   if (currentAdminUser) {
     renderAllAdmin();
@@ -527,7 +574,10 @@ function refreshWalletUI() {
   const p = selected();
   const needed = p ? finalPrice() : 0;
   const box = $("walletStatusBox");
-  if (bal <= 0) {
+  if (!auth.currentUser) {
+    box.className = "wallet-alert";
+    box.innerHTML = `👤 <b>Konekte ak Google oswa Imèl</b> anvan ou rechaje oswa pase kòmand. <a href="javascript:openClientAuth()" style="color:#fde68a;font-weight:900">Klike la pou konekte ➜</a>`;
+  } else if (bal <= 0) {
     box.className = "wallet-alert";
     box.innerHTML = `⚠️ Ou gen <b>0 HTG</b> sou kont ou. Klike sou <b>+ 0 HTG</b> anlè a pou rechaje anvan ou kòmande.`;
   } else if (p && bal < needed) {
@@ -552,6 +602,7 @@ function validateNatcashRef(ref) {
 }
 
 window.submitRecharge = async () => {
+  if (!auth.currentUser) { openClientAuth(); return; }
   const user = $("recUser").value.trim();
   const amount = Number($("recAmount").value);
   const ref = $("recRef").value.trim().toUpperCase();
@@ -564,7 +615,8 @@ window.submitRecharge = async () => {
   btn.disabled = true;
   try {
     await addDoc(collection(db, "recharges"), {
-      deviceId, user, amount, txRef: ref, status: "An atant",
+      deviceId: auth.currentUser.uid, userEmail: auth.currentUser.email || "",
+      user, amount, txRef: ref, status: "An atant",
       date: new Date().toLocaleString(), createdAt: Date.now()
     });
     $("recAmount").value = "";
@@ -636,6 +688,7 @@ window.updateSummary = () => {
 };
 
 window.submitOrder = async () => {
+  if (!auth.currentUser) { openClientAuth(); return; }
   const p = selected();
   if (!p) return alert("Tanpri chwazi yon pake anvan!");
   const uid = $("playerId").value.trim();
@@ -655,7 +708,8 @@ window.submitOrder = async () => {
   btn.disabled = true;
   try {
     await addDoc(collection(db, "orders"), {
-      deviceId,
+      deviceId: auth.currentUser.uid,
+      userEmail: auth.currentUser.email || "",
       game: p.isAccount ? "account" : activeGame,
       productName: p.name,
       price,
@@ -850,6 +904,11 @@ window.verifyAdmin = async () => {
   const pass = $("adminPassInput").value;
   const err = $("loginError");
   err.style.display = "none";
+  if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+    err.textContent = "Imèl sa a pa gen otorizasyon administratè.";
+    err.style.display = "block";
+    return;
+  }
   $("loginBtn").disabled = true;
   try {
     await signInWithEmailAndPassword(auth, email, pass);
@@ -869,7 +928,12 @@ window.logoutAdmin = async () => {
   closeModal("adminModal");
 };
 
-onAuthStateChanged(auth, user => { currentAdminUser = user; });
+onAuthStateChanged(auth, user => {
+  currentAdminUser = (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) ? user : null;
+  deviceId = user ? user.uid : (localStorage.getItem("nova_device_id") || "");
+  refreshWalletUI();
+  if (currentAdminUser) renderAllAdmin();
+});
 
 window.switchAdminTab = tab => {
   ["recharges", "orders", "accounts", "prices", "settings", "promo"].forEach(t => {
