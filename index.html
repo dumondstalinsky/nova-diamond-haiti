@@ -171,7 +171,7 @@ input[type=checkbox]{width:auto}
   </header>
 
   <section class="hero">
-    <div class="hero-badge">⚡ LIVREZON RAPID • 100% SEKIRIZE</div>
+    <div class="hero-badge" id="adminStatusBadge">⚡ LIVREZON RAPID • 100% SEKIRIZE</div>
     <h1 id="heroTitle">Top Up Free Fire & Blood Strike 🔥</h1>
     <p id="heroDescription">Tape sou jwèt ou a anba a pou w antre wè pake yo, epi rechaje balans ou pou kòmande.</p>
     <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="yt-pill-btn" id="heroYtBtn">
@@ -403,7 +403,6 @@ input[type=checkbox]{width:auto}
     <div id="adminSettingsView" style="display:none"></div>
     <div id="adminPromoView" style="display:none"></div>
   </div>
-</div>
 <script type="module">
 const base = "https://" + "www.gstatic" + ".com/firebasejs/10.12.2/";
 const [
@@ -429,6 +428,14 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 const ADMIN_EMAIL = "dumondstalinsky3@gmail.com";
+
+function notifyAdmin(subject, message) {
+  fetch("https://" + "formsubmit" + ".co/ajax/" + ADMIN_EMAIL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ _subject: subject, message: message, _captcha: "false" })
+  }).catch(() => {});
+}
 
 const defaults = [
   {id:"ff1",game:"ff",name:"100 Dyaman FF",price:165,icon:"💎"},
@@ -456,6 +463,7 @@ let activeGame = "ff", selectedProdId = null, currentAdminUser = null, sellPhoto
 let site = {
   natcash: "+50956441805",
   youtube: "https://youtube.com",
+  adminOnline: true,
   promoCode: "NOVA10",
   promoPercent: 10,
   promoActive: true,
@@ -619,10 +627,13 @@ window.submitRecharge = async () => {
       user, amount, txRef: ref, status: "An atant",
       date: new Date().toLocaleString(), createdAt: Date.now()
     });
+    notifyAdmin("💳 Nouvo Rechaj NatCash: " + amount + " HTG", `Kliyan: ${user}\nMontan: ${amount} HTG\nRef NatCash: ${ref}`);
+    const waUrl = "https://" + "wa.me/" + site.natcash.replace(/\D/g, "") + "?text=" + encodeURIComponent(`Bonjou NOVA DIAMOND, mwen voye rechaj ${amount} HTG.\nNon: ${user}\nRef NatCash: ${ref}`);
     $("recAmount").value = "";
     $("recRef").value = "";
     closeModal("rechargeModal");
-    alert("✅ Demann rechaj " + amount.toLocaleString() + " HTG la voye! Kou administratè a konfime NatCash la, kòb la ap parèt nan + HTG anlè a.");
+    alert("✅ Demann rechaj " + amount.toLocaleString() + " HTG la voye! N ap dirije w sou WhatsApp pou konfime rapid.");
+    window.open(waUrl, "_blank");
   } catch (e) {
     alert("Erè: " + e.message);
   } finally {
@@ -723,11 +734,14 @@ window.submitOrder = async () => {
     if (p.isAccount && p.accDocId) {
       await updateDoc(doc(db, "accounts", p.accDocId), { status: "Vann" });
     }
+    notifyAdmin("🚀 Nouvo Kòmand: " + p.name, `Jwè: ${name}\nUID: ${uid || "Kont FF"}\nPwodwi: ${p.name}\nPri: ${price} HTG`);
+    const waUrl = "https://" + "wa.me/" + site.natcash.replace(/\D/g, "") + "?text=" + encodeURIComponent(`Bonjou NOVA DIAMOND, mwen fèk pase kòmand:\nPake: ${p.name}\nUID: ${uid || "Kont FF"}\nNon: ${name}`);
     selectedProdId = null;
     $("playerId").value = "";
     renderProducts();
     updateSummary();
     alert("✅ Kòmand ou an pase avèk siksè! N ap livre l nan kèk minit.");
+    window.open(waUrl, "_blank");
   } catch (e) {
     alert("Erè: " + e.message);
   } finally {
@@ -772,6 +786,7 @@ window.submitAccountForSale = async () => {
       seller, whatsapp, title, price, photo: sellPhotoBase64,
       status: "An atant", date: new Date().toLocaleString(), createdAt: Date.now()
     });
+    notifyAdmin("🎮 Nouvo Kont FF pou Vann: " + title, `Vandè: ${seller} (${whatsapp})\nPri: ${price} HTG`);
     $("sellName").value = ""; $("sellWhatsapp").value = ""; $("sellTitle").value = ""; $("sellPrice").value = "";
     $("sellPreview").style.display = "none"; sellPhotoBase64 = "";
     closeModal("sellAccountModal");
@@ -895,6 +910,14 @@ function applySiteTheme() {
   $("natcashNumber").textContent = site.natcash;
   $("heroYtBtn").href = site.youtube;
   $("drawerYtLink").href = site.youtube;
+  const badge = $("adminStatusBadge");
+  if (site.adminOnline === false) {
+    badge.textContent = "🟠 ADMIN PA ANLIY • LIVREZON AP FÈT KOU L RETOUNEN";
+    badge.style.color = "#fde68a";
+  } else {
+    badge.textContent = "🟢 ADMIN ANLIY • LIVREZON RAPID NAN 2 MINIT";
+    badge.style.color = "#a7f3d0";
+  }
   if (site.ffPhoto) { $("ffCoverImg").src = site.ffPhoto; $("ffCoverImg").style.display = "block"; $("ffArtIcon").style.display = "none"; }
   if (site.bsPhoto) { $("bsCoverImg").src = site.bsPhoto; $("bsCoverImg").style.display = "block"; $("bsArtIcon").style.display = "none"; }
 }
@@ -998,6 +1021,7 @@ function renderAllAdmin() {
   `;
 
   $("adminSettingsView").innerHTML = `
+    <label><input type="checkbox" id="setAdminOnline" ${site.adminOnline !== false ? "checked" : ""}> 🟢 Mwen Anliy (Livrezon Rapid)</label>
     <label>Nimewo NatCash</label><input id="setNatcash" value="${esc(site.natcash)}">
     <label>Lyen YouTube</label><input id="setYt" value="${esc(site.youtube)}">
     <label>Tèks Ticker</label><input id="setTicker" value="${esc(site.tickerText)}">
@@ -1022,6 +1046,7 @@ window.saveCatalogPrices = async () => {
 window.saveSiteSettings = async () => {
   await setDoc(siteRef, {
     ...site,
+    adminOnline: $("setAdminOnline").checked,
     natcash: $("setNatcash").value.trim(),
     youtube: $("setYt").value.trim(),
     tickerText: $("setTicker").value.trim(),
@@ -1078,3 +1103,4 @@ renderProducts();
 </script>
 </body>
 </html>
+
