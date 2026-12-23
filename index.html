@@ -1396,13 +1396,6 @@ onSnapshot(catalogRef, snap => {
   }
 });
 
-    promoActive: $("setPromoAct").checked
-  }, { merge: true });
-  alert("✅ Kòd promo anrejistre!");
-};
-
-onSnapshot(siteRef, snap => {
-  if (snap.exists()) { site = { ...site, ...snap.data() }; applySiteTheme(); }
 }, err => console.warn("Site settings:", err));
 
 onSnapshot(catalogRef, snap => {
