@@ -1393,9 +1393,21 @@ onSnapshot(siteRef, snap => {
 onSnapshot(catalogRef, snap => {
   if (snap.exists()) {
     const d = snap.data();
-    if (Array.isArray(d.games) && d.games.length) allGames = d.games;
-    if (Array.isArray(d.items) && d.items.length) {
-      allProducts = d.items.map(p => ({ ...p, game: p.game || p.cat || "ff" }));
+    if (Array.isArray(d.games) && d.games.length > 0) {
+      allGames = d.games;
+    }
+    if (Array.isArray(d.items) && d.items.length > 0) {
+      const validItems = d.items
+        .filter(p => p && p.name && p.price)
+        .map(p => {
+          let g = String(p.game || p.cat || "ff").toLowerCase().trim();
+          if (g.includes("free") || g === "ff") g = "ff";
+          else if (g.includes("blood") || g === "bs") g = "bs";
+          return { ...p, game: g };
+        });
+      if (validItems.length > 0) {
+        allProducts = validItems;
+      }
     }
     renderGamesGrid();
     renderProducts();
@@ -1403,12 +1415,6 @@ onSnapshot(catalogRef, snap => {
   }
 }, err => console.warn("Catalog:", err));
 
-
-onSnapshot(query(collection(db, "recharges"), orderBy("createdAt", "desc")), snap => {
-  liveRecharges = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
-  refreshWalletUI();
-  renderAllAdmin();
-}, err => console.warn("Recharges:", err));
 
 onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), snap => {
   liveOrders = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
