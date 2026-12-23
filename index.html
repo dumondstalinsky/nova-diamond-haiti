@@ -817,12 +817,10 @@ window.submitRecharge = async () => {
     alert("✅ Rechaj " + amount.toLocaleString() + " HTG a konfime! Balans ou ajou.");
   } catch (e) {
     alert("Erè: " + e.message);
-  } finally {
-    btn.disabled = false;
-  }
-};
-
-};
+      } finally {
+      btn.disabled = false;
+    }
+  };
 
 function selected() {
   if (!selectedProdId) return null;
@@ -950,18 +948,16 @@ window.submitOrder = async () => {
     renderProducts();
     updateSummary();
     alert("✅ Kòmand ou an pase avèk siksè! Livrezon ap fèt nan 5 a 10 minit.");
-  } catch (e) {
-    alert("Erè: " + e.message);
-  } finally {
-    btn.disabled = false;
-  }
-};
+      } catch (e) {
+      alert("Erè: " + e.message);
+    } finally {
+      btn.disabled = false;
+    }
+  };
 
-};
-window.previewImage = (input, imgId) => {
-  const file = input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
+  window.previewImage = (input, imgId) => {
+    const file = input.files[0];
+
   reader.onload = e => {
     const img = new Image();
     img.onload = () => {
