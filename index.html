@@ -1394,7 +1394,16 @@ onSnapshot(catalogRef, snap => {
   if (snap.exists()) {
     const d = snap.data();
     if (Array.isArray(d.games) && d.games.length > 0) {
-      allGames = d.games;
+      allGames = d.games.map(g => {
+        let id = String(g.id || "").toLowerCase().trim();
+        const nm = String(g.name || "").toLowerCase();
+        if (nm.includes("free") || id.includes("free") || id === "ff") id = "ff";
+        else if (nm.includes("blood") || id.includes("blood") || id === "bs") id = "bs";
+        return { ...g, id };
+      });
+      if (!allGames.some(g => g.id === activeGame)) {
+        activeGame = allGames[0].id;
+      }
     }
     if (Array.isArray(d.items) && d.items.length > 0) {
       const validItems = d.items
@@ -1414,6 +1423,7 @@ onSnapshot(catalogRef, snap => {
     renderAllAdmin();
   }
 }, err => console.warn("Catalog:", err));
+
 
 
 onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), snap => {
