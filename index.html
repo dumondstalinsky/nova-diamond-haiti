@@ -1381,21 +1381,13 @@ window.saveCatalogPrices = async () => {
   }));
   await setDoc(catalogRef, { items: updated, games: allGames }, { merge: true });
   alert("✅ Non pake yo ak pri yo ajou!");
-onSnapshot(catalogRef, snap => {
-  if (snap.exists()) {
-    const d = snap.data();
-    if (Array.isArray(d.items) && d.items.length > 0) {
-      allProducts = d.items;
-    }
-    if (Array.isArray(d.games) && d.games.length > 0) {
-      allGames = d.games;
-    }
-    renderGamesGrid();
-    renderProducts();
-    renderAllAdmin();
-  }
-});
+};
 
+onSnapshot(siteRef, snap => {
+  if (snap.exists()) {
+    site = { ...site, ...snap.data() };
+    applySiteSettings();
+  }
 }, err => console.warn("Site settings:", err));
 
 onSnapshot(catalogRef, snap => {
@@ -1407,8 +1399,10 @@ onSnapshot(catalogRef, snap => {
     }
     renderGamesGrid();
     renderProducts();
+    renderAllAdmin();
   }
 }, err => console.warn("Catalog:", err));
+
 
 onSnapshot(query(collection(db, "recharges"), orderBy("createdAt", "desc")), snap => {
   liveRecharges = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
