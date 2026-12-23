@@ -1381,28 +1381,21 @@ window.saveCatalogPrices = async () => {
   }));
   await setDoc(catalogRef, { items: updated, games: allGames }, { merge: true });
   alert("✅ Non pake yo ak pri yo ajou!");
-};
+onSnapshot(catalogRef, snap => {
+  if (snap.exists()) {
+    const d = snap.data();
+    if (Array.isArray(d.items) && d.items.length > 0) {
+      allProducts = d.items;
+    }
+    if (Array.isArray(d.games) && d.games.length > 0) {
+      allGames = d.games;
+    }
+    renderGamesGrid();
+    renderProducts();
+    renderAllAdmin();
+  }
+});
 
-window.saveSiteSettings = async () => {
-  await setDoc(siteRef, {
-    ...site,
-    adminOnline: $("setAdminOnline").checked,
-    natcash: $("setNatcash").value.trim(),
-    whatsapp: $("setWhatsapp").value.trim(),
-    youtube: $("setYt").value.trim(),
-    tutorialVideo: $("setTutVid").value.trim(),
-    refBonus: Number($("setRefBonus").value) || 50,
-    tickerText: $("setTicker").value.trim(),
-    siteTitle: $("setTitle").value.trim()
-  }, { merge: true });
-  alert("✅ Paramèt yo anrejistre!");
-};
-
-window.savePromoSettings = async () => {
-  await setDoc(siteRef, {
-    ...site,
-    promoCode: $("setPromoCode").value.trim().toUpperCase(),
-    promoPercent: Number($("setPromoPct").value) || 0,
     promoActive: $("setPromoAct").checked
   }, { merge: true });
   alert("✅ Kòd promo anrejistre!");
